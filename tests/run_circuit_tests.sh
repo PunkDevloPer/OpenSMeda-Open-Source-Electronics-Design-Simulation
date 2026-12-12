@@ -2,6 +2,8 @@
 # Runs the reference circuits through SimulIDE batch mode (-test).
 #   tests/circuits/<suite>/  every circuit must pass      -> expect exit 0
 #   tests/circuits/negative/ each circuit must fail alone -> expect exit 1
+#   tests/circuits/known_defects/ like negative, but each one documents a real
+#       engine defect (strict xfail): if it starts passing, move it to a suite.
 # Negative controls prove the harness can still report failures.
 #
 # Isolated: temporary XDG_DATA_HOME (user config untouched), offscreen Qt,
@@ -37,13 +39,16 @@ run() { # $1 folder, $2 expected exit code
 
 failed=0
 for dir in "$CIRCS"/*/; do
-    [ "$(basename "$dir")" = "negative" ] && continue
+    case "$(basename "$dir")" in negative|known_defects) continue;; esac
     run "${dir%/}" 0
 done
-for circ in "$CIRCS"/negative/*.sim2; do  # One by one: each control must fail on its own
-    neg="$XDG_TMP/negative_$(basename "$circ" .sim2)"
-    mkdir -p "$neg" && cp "$circ" "$neg/"
-    run "$neg" 1
+for kind in negative known_defects; do
+    for circ in "$CIRCS"/$kind/*.sim2; do  # One by one: each must fail on its own
+        [ -e "$circ" ] || continue
+        neg="$XDG_TMP/${kind}_$(basename "$circ" .sim2)"
+        mkdir -p "$neg" && cp "$circ" "$neg/"
+        run "$neg" 1
+    done
 done
 
 exit $failed

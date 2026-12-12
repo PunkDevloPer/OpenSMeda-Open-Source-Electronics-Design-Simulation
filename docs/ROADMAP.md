@@ -17,15 +17,19 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      prueba de caracterización del motor.
    - [x] Redes resistivas y Kirchhoff (`tests/circuits/resistive`, generadas con
      `tests/tools/gen_resistive.py`).
-   - [ ] Simulación inválida (nodo flotante, diagonal nula), corriente, diferencia de
-     tensión, tolerancia relativa para nodos de tensión muy baja.
+   - [x] Simulación inválida: diagnóstico `circuitError()` (nodo flotante, pivote nulo)
+     con pruebas y comprobación global en el lote.
+   - [ ] Detectar fuentes ideales en conflicto (`known_defects/source_conflict_5V_3V`).
+   - [ ] Corriente, diferencia de tensión, tolerancia relativa para nodos de tensión muy
+     baja.
    - [ ] Más circuitos digitales: biestables, contador, reloj.
    - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
      (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.
 2. Pruebas de referencia de AGENTS §7 con tolerancias razonadas (RC: tolerancia derivada
    del error de backward Euler con el paso configurado, no relajada a mano).
 3. Hacer visibles los errores silenciosos ya identificados (sin cambiar la matemática):
-   diagonal nula → aviso; evento repetido descartado → contador/aviso.
+   [x] diagonal nula / nodo flotante → aviso; [ ] evento repetido descartado →
+   contador/aviso.
 4. Guardado atómico (`QSaveFile`).
 5. Hacer opcional (desactivada por defecto) la comprobación de actualizaciones por red.
 6. Resolver `qemu_linux.qrc` (o excluirlo) para que el build de plugins no se cuelgue.

@@ -55,6 +55,8 @@ class MAINMODULE_EXPORT eNode
 
         void setSingle( bool single ) { m_single = single; } // This eNode can calculate it's own Volt
 
+        bool isFloating() { return !m_firstAdmit && !m_firstSingAdm; } // Nothing stamps admittance here
+
         void updateConnectors();
         void updateCurrents();
 

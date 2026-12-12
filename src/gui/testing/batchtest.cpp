@@ -12,10 +12,12 @@
 #include "batchtest.h"
 #include "component.h"
 #include "circuitwidget.h"
+#include "simulator.h"
 
 bool BatchTest::m_running = false;
 bool BatchTest::m_circRunning = false;
 int  BatchTest::m_waitTicks = 0;
+bool BatchTest::m_expectCircError = false;
 
 static const int maxWaitTicks = 300; // 30 s per circuit, then it counts as failed
 QString BatchTest::m_currentFile;
@@ -87,6 +89,7 @@ void BatchTest::runNextCircuit()
     CircuitWidget::self()->loadCirc( m_currentFile );
 
     m_testUnits.clear();
+    m_expectCircError = false;
     m_circRunning = true;
     m_waitTicks = 0;
     CircuitWidget::self()->powerCircOn(); // Test units register while the simulation starts
@@ -124,6 +127,12 @@ void BatchTest::testCompleted( Component* c, bool ok ) // A test unit completed 
     if( !ok ){  // Test failed
         if( !m_failedTests.contains( m_currentFile) ) m_failedTests.append( m_currentFile );
     }
-    if( m_testUnits.isEmpty() ) m_circRunning = false; // All test units in this Circuit finished
+    if( !m_testUnits.isEmpty() ) return;
+
+    bool circError = Simulator::self()->circuitError(); // Valid circuits must not have undetermined nodes
+    if( circError != m_expectCircError )
+        circuitFailed( circError ? "unexpected circuit error (floating node or singular matrix)"
+                                 : "expected circuit error was not raised" );
+    m_circRunning = false; // All test units in this Circuit finished
 }
 
