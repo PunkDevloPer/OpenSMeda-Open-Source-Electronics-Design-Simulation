@@ -14,5 +14,6 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/{simulator.h,simulator.cpp,circmatrix.cpp,e-node.h}` | Diagnóstico `circuitError()`: pivote (casi) nulo en la LU o nodo aislado sin admitancia → indicador persistente y aviso "Probably Circuit Error". Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | Un circuito falla si `circuitError()` no coincide con lo declarado (`expectCircError`) |
 | 2026-12-12 | `src/components/other/analogtest.{h,cpp}` | Propiedad `ExpectError`: pasa solo si el circuito produce el diagnóstico |
+| 2026-12-12 | `src/simulator/e-node.{h,cpp}` | `checkSources()`: fuentes ideales (≥ 1e6 S a masa) con tensiones distintas en un nodo → `circuitError()`. Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/componentlist/itemlibrary.cpp` | Registra `AnalogTest` en la categoría Other |
 | 2026-12-12 | `src/gui/circuitwidget/circuit.cpp` | `~Circuit` llama a `clearCircuit()` antes de destruir el simulador y `clearCircuit()` vacía sus listas: elimina el segfault al salir con un circuito cargado (salida `-nogui`) |

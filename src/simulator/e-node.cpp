@@ -177,6 +177,7 @@ void eNode::stampMatrix()
 {
     if( m_nodeNum < 0 ) return;
     m_changed = false;
+    checkSources();
 
     if( m_admitChanged )
     {
@@ -240,6 +241,27 @@ void eNode::stampMatrix()
         m_currChanged  = false;
     }
     if( m_single ) solveSingle();
+}
+
+void eNode::checkSources() // Diagnostic only: ideal sources forcing different voltages here
+{
+    int sources = 0;
+    double vMin = 0, vMax = 0;
+
+    for( Connection* conn = m_firstAdmit; conn; conn = conn->next )
+    {
+        if( conn->nodeNum >= 0 || conn->value < 1e6 ) continue; // Ground referenced, <= 1 uOhm: ideal source
+
+        double current = 0;
+        for( Connection* c = m_firstCurrent; c; c = c->next )
+            if( c->epin == conn->epin ) { current = c->value; break; }
+
+        double volt = current/conn->value; // Norton -> source voltage
+        if( sources++ == 0 ) vMin = vMax = volt;
+        else if( volt < vMin ) vMin = volt;
+        else if( volt > vMax ) vMax = volt;
+    }
+    if( sources > 1 && vMax-vMin > 1e-6 ) Simulator::self()->setCircError(); // Over-determined node
 }
 
 void eNode::solveSingle()

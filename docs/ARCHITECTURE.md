@@ -61,7 +61,8 @@ Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: 
   (pivote ≤ 1e-12·diagonal original, o nodo aislado sin conexiones de admitancia). Ver
   `tests/circuits/README.md` §Simulación inválida.
 - Fuentes ideales en conflicto (p. ej. 5 V y 3 V unidas): el modelo Norton da la media
-  ponderada (4 V) y no se detecta [V].
+  ponderada (4 V) [V]. **En este árbol** `eNode::checkSources()` lo marca como
+  `circuitError()` sin cambiar el valor.
 
 ### 2.4 No linealidades
 - Elementos no lineales (diodo, BJT, MOSFET, JFET, LED) se registran en `m_nonLinear`

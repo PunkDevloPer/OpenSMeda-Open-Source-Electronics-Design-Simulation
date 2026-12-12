@@ -94,6 +94,7 @@ class MAINMODULE_EXPORT eNode
         };
 
         inline void changed();
+        inline void checkSources();
 
         inline void solveSingle();
 
