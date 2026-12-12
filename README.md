@@ -1,3 +1,13 @@
+# OpenSMeda-Open-Source-Electronics-Design-Simulation
+
+Derived from [SimulIDE-dev](https://github.com/Arcachofo/SimulIDE-dev) (AGPL-3.0).
+Upstream history, credits and license notices are preserved; local changes are listed in
+[MODIFICATIONS.md](MODIFICATIONS.md). The final project name is not decided yet.
+
+The original SimulIDE README follows.
+
+---
+
 # SimulIDE 
 
 Electronic Circuit Simulator
