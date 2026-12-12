@@ -31,6 +31,10 @@ offscreen y, si `unshare -rn` está disponible, se ejecuta sin red.
 | `negative/` | `no_test_units.sim2` | Circuito sin unidades de prueba | FALLA ("no test units") |
 | `negative/` | `divider_wrong_expected.sim2` | Divisor esperando 2,6 V | FALLA |
 | `negative/` | `floating_node_undeclared.sim2` | Nodo flotante sin `ExpectError` | FALLA: diagnóstico inesperado |
+| `events/` | `dac_1us_delay_drops.sim2` | Reloj 1 MHz → DAC de 1 bit con retardo 1 µs; medida a 1000,7 µs | 5 V ± 1 µV y descartes declarados (1001 hasta la medida) |
+| `events/` | `dac_10ns_delay_no_drops.sim2` | Igual con retardo 10 ns; medida a 1000,2 µs | 0 V ± 1 µV, sin descartes |
+| `negative/` | `dac_drops_undeclared.sim2` | `dac_1us_delay_drops` sin `ExpectDropped` | FALLA: descartes inesperados |
+| `known_defects/` | `dac_1us_delay_lost_transitions.sim2` | Retardo 1 µs, medida a 1000,2 µs: lo correcto es la entrada de 999,2 µs (0 V) | FALLA hoy (xfail estricto): el motor da 5 V |
 | `negative/` | `bridge_off_by_5uV.sim2` | Puente con B esperado +5 µV (tolerancia 1 µV) | FALLA: demuestra la resolución de 1 µV |
 
 Cada carpeta que no sea `negative/` ni `known_defects/` debe salir con 0. Cada circuito de
@@ -109,7 +113,28 @@ se añade el diagnóstico, que también muestra el aviso existente "Probably Cir
   modelo: una fuente con resistencia interna > 1 µΩ no cuenta como ideal. Dos salidas
   digitales unidas en estados distintos se marcan (es un cortocircuito real). Las
   fuentes conectadas a través de un componente (no en el mismo nodo) no se comparan.
-- `known_defects/` queda vacía; el script la sigue admitiendo.
+
+## Eventos descartados
+Cada elemento admite un solo evento pendiente. `Simulator::addEventAt()` ignora un
+`addEvent()` si el elemento ya tiene uno; ahora lo cuenta en `Simulator::droppedEvents()`
+(se reinicia al arrancar; al parar se imprime en el log si no es cero). No se cambia el
+comportamiento.
+- **No siempre es un error.** El DAC usa el descarte para agrupar cambios: al ejecutarse
+  lee el valor más reciente. Pero si la entrada cambia más rápido que el retardo, el DAC
+  muestrea siempre la misma fase y **pierde transiciones**: con reloj de 1 MHz y retardo de
+  1 µs la salida queda fija en 5 V en vez de seguir la onda con retardo
+  (`known_defects/dac_1us_delay_lost_transitions`). Por eso no activa `circuitError()`.
+- `AnalogTest` con `ExpectDropped="true"` declara que el circuito descarta eventos; la
+  tensión se sigue comprobando. **Todo circuito del lote** falla si descarta eventos sin
+  declararlo, o si los declara y no ocurren.
+- Los diagnósticos (`circuitError()` y descartes) se toman en el instante de la medida
+  (hilo del solver), porque la simulación sigue corriendo hasta que la GUI informa. Los
+  circuitos que solo tienen `TestUnit` usan el valor del momento del informe.
+- Las puertas lógicas (`IoComponent`) usan una cola de salidas e `IoPin` cancela antes de
+  reprogramar: no descartan eventos. Sin auditar: 555, mux analógico y modelos de
+  `components/micro`.
+- **Sabotaje verificado:** quitar el incremento del contador hace fallar
+  `events/dac_1us_delay_drops`.
 - **Falsos positivos posibles:** cualquier nodo con tensión realmente indefinida (p. ej. un
   cable que solo cuelga de un interruptor abierto) muestra el aviso. Con interruptores
   cerrados, o abiertos pero con otra referencia (LED, entrada IoPin), no aparece. Los

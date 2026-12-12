@@ -39,8 +39,10 @@ Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: 
 - Lista simplemente enlazada ordenada por tiempo (`m_firstEvent`, enlaces intrusivos
   `eElement::nextEvent`). Inserción O(n).
 - **Un solo evento pendiente por elemento.** `addEventAt()` descarta silenciosamente un
-  segundo evento del mismo elemento (solo `m_warning = 200` → `qDebug`). Riesgo de pérdida
-  de eventos (AGENTS §5).
+  segundo evento del mismo elemento (solo `m_warning = 200` → `qDebug`). **En este árbol**
+  se cuentan en `Simulator::droppedEvents()` [V]. El DAC lo usa para agrupar cambios, pero
+  pierde transiciones si la entrada es más rápida que su retardo [V] (ver
+  `tests/circuits/README.md` §Eventos descartados).
 - Eventos con igual timestamp se ejecutan en lote; después se llama a `solveCircuit()`.
 
 ### 2.3 Solver analógico
@@ -152,4 +154,5 @@ El motor **no es comprobable sin la ventana**:
 ## 7. Incertidumbres abiertas
 - Comportamiento real de los ejemplos MCU (sin firmware de referencia en repo).
 - Exactitud de BJT/MOSFET/JFET frente a ngspice: sin medir.
-- Si la pérdida de eventos repetidos ocurre en circuitos reales.
+- Qué otros modelos (555, mux analógico, `components/micro`) pierden transiciones por
+  eventos descartados.

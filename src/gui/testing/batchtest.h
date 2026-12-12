@@ -23,6 +23,8 @@ class BatchTest
         static void checkFinished();
 
         static void expectCircError() { m_expectCircError = true; } // Circuit must raise Simulator::circuitError()
+        static void expectDropped() { m_expectDropped = true; }     // Circuit must drop repeated events
+        static void reportDiagnostics( bool circError, uint64_t dropped ); // Snapshot taken by a test unit
 
     private:
         static void prepareTest( QDir dir );
@@ -34,6 +36,10 @@ class BatchTest
         static bool m_circRunning; // Current circuit still has pending test units
         static int  m_waitTicks;   // 100 ms ticks spent on current circuit
         static bool m_expectCircError;
+        static bool m_expectDropped;
+        static bool m_reported;      // Some test unit reported a diagnostics snapshot
+        static bool m_repCircError;
+        static uint64_t m_repDropped;
 
         static QString m_currentFile;
 

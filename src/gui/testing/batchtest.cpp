@@ -18,6 +18,10 @@ bool BatchTest::m_running = false;
 bool BatchTest::m_circRunning = false;
 int  BatchTest::m_waitTicks = 0;
 bool BatchTest::m_expectCircError = false;
+bool BatchTest::m_expectDropped = false;
+bool BatchTest::m_reported = false;
+bool BatchTest::m_repCircError = false;
+uint64_t BatchTest::m_repDropped = 0;
 
 static const int maxWaitTicks = 300; // 30 s per circuit, then it counts as failed
 QString BatchTest::m_currentFile;
@@ -90,6 +94,10 @@ void BatchTest::runNextCircuit()
 
     m_testUnits.clear();
     m_expectCircError = false;
+    m_expectDropped = false;
+    m_reported = false;
+    m_repCircError = false;
+    m_repDropped = 0;
     m_circRunning = true;
     m_waitTicks = 0;
     CircuitWidget::self()->powerCircOn(); // Test units register while the simulation starts
@@ -115,6 +123,13 @@ void BatchTest::circuitFailed( QString reason )
     m_circRunning = false;
 }
 
+void BatchTest::reportDiagnostics( bool circError, uint64_t dropped )
+{
+    m_reported = true;
+    m_repCircError |= circError;
+    if( dropped > m_repDropped ) m_repDropped = dropped;
+}
+
 void BatchTest::addTestUnit( Component* c )
 {
     if( !m_testUnits.contains( c ) ) m_testUnits.append( c );
@@ -129,10 +144,19 @@ void BatchTest::testCompleted( Component* c, bool ok ) // A test unit completed 
     }
     if( !m_testUnits.isEmpty() ) return;
 
-    bool circError = Simulator::self()->circuitError(); // Valid circuits must not have undetermined nodes
+    // Prefer snapshots taken at measurement time: the simulation runs on until now.
+    // shortcut: units without snapshot (TestUnit) use values at report time, add one if it matters.
+    bool     circError = m_reported ? m_repCircError : Simulator::self()->circuitError();
+    uint64_t dropped   = m_reported ? m_repDropped   : Simulator::self()->droppedEvents();
+    // Valid circuits must not have undetermined nodes
     if( circError != m_expectCircError )
         circuitFailed( circError ? "unexpected circuit error (floating node or singular matrix)"
                                  : "expected circuit error was not raised" );
+
+    // Dropped events must be declared: harmless coalescing for some models, lost transitions for others
+    if( dropped ) qDebug() << dropped << "repeated events dropped";
+    if( (dropped > 0) != m_expectDropped )
+        circuitFailed( dropped ? "unexpected dropped events" : "expected dropped events did not happen" );
     m_circRunning = false; // All test units in this Circuit finished
 }
 

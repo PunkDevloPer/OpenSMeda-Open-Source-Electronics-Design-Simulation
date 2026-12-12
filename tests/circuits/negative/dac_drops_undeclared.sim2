@@ -1,0 +1,13 @@
+<circuit version="2.1.0-RC1" rev="0" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Clock" CircId="Clock-1" mainComp="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="Clock-1" Voltage="5 V" Freq="1 MHz" Always_On="true" Running="true" />
+
+<item itemtype="DAC" CircId="DAC-2" mainComp="false" Pos="64,0" rotation="0" hflip="1" vflip="1" label="DAC-2" Num_Bits="1" Vref="5 V" Tpd_ps="1 µs" pd_n="1" />
+
+<item itemtype="AnalogTest" CircId="AnalogTest-3" mainComp="false" Pos="128,0" rotation="0" hflip="1" vflip="1" label="AnalogTest-3" TestTime="1000.7 µs" Expected="5 V" Tolerance="1 µV" />
+
+<item itemtype="Connector" uid="connector-1" startpinid="Clock-1-outnod" endpinid="DAC-2-in0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-2" startpinid="DAC-2-out0" endpinid="AnalogTest-3-inpin" pointList="0,0,0,0" />
+
+</circuit>

@@ -69,6 +69,7 @@ y `unshare -rn` (sin red).
 | Red resistiva / Kirchhoff | **PASA**: 4 redes, 11 nodos, todos ± 1 µV de la solución racional exacta (puente, DAC R-2R, dos fuentes, 10 Ω–1 MΩ); KCL acotado por tol·ΣG; 10 de 10 ejecuciones idénticas; sabotaje del solver detectado |
 | Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
 | Simulación inválida | **PASA**: nodo flotante, matriz singular, interruptor abierto colgando y fuente de corriente abierta producen el diagnóstico `circuitError()`; ningún circuito válido lo produce; dos fuentes ideales unidas con tensiones distintas también lo producen, y dos iguales no |
+| Eventos descartados | **Contados**: `droppedEvents()`; un circuito de prueba debe declararlos. Pérdida de transiciones del DAC con entrada más rápida que su retardo registrada como fallo conocido |
 | Reloj, MCU blink, UART, persistencia | Sin ejecutar |
 
 ## Harness de regresión (primer paso de F1) — corregido y verificado

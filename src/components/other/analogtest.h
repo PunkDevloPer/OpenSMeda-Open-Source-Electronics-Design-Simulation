@@ -37,6 +37,9 @@ class AnalogTest : public Component, public eElement
         bool expectError() { return m_expectError; }
         void setExpectError( bool e ) { m_expectError = e; }
 
+        bool expectDropped() { return m_expectDropped; }
+        void setExpectDropped( bool e ) { m_expectDropped = e; }
+
         virtual void stamp() override;
         virtual void runEvent() override;
         virtual void updateStep() override;
@@ -52,6 +55,9 @@ class AnalogTest : public Component, public eElement
         bool   m_armed;     // Waiting for the node to be solved at testTime
         bool   m_done;      // Measurement taken in solver thread, report in GUI thread
         bool   m_expectError; // Pass only if the simulator flags this circuit as invalid
+        bool   m_expectDropped; // Circuit is expected to drop repeated events
+        bool     m_circErrorAt; // Diagnostics captured at measurement time (solver thread):
+        uint64_t m_droppedAt;   // the simulation keeps running until the GUI reports
 
         Pin* m_inPin;
 };
