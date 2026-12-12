@@ -54,9 +54,14 @@ Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: 
   matriz densa. Los nodos aislados se resuelven solos (`V = I/G`, o 0 si `G == 0`).
 - Factorización LU de **Crout sin pivotaje**; solo se refactoriza un grupo si cambió una
   admitancia; si solo cambian corrientes, solo sustitución.
-- Diagonal nula: la columna se salta y la tensión del nodo se fuerza a **0 V**. El retorno
-  `false` de `solveMatrix()` se **ignora** (el aviso "Probably Circuit Error" está
-  comentado en `simulator.cpp`). Esto contradice AGENTS §5 ("no inventar valores").
+- Diagonal nula: la columna se salta y la tensión del nodo se fuerza a **0 V**; un nodo
+  aislado sin admitancia nunca se resuelve y se queda en 0 V. En upstream ambos casos eran
+  silenciosos (el aviso "Probably Circuit Error" estaba comentado). **En este árbol** se
+  conservan esos valores, pero se marca `Simulator::circuitError()` y se muestra el aviso
+  (pivote ≤ 1e-12·diagonal original, o nodo aislado sin conexiones de admitancia). Ver
+  `tests/circuits/README.md` §Simulación inválida.
+- Fuentes ideales en conflicto (p. ej. 5 V y 3 V unidas): el modelo Norton da la media
+  ponderada (4 V) y no se detecta [V].
 
 ### 2.4 No linealidades
 - Elementos no lineales (diodo, BJT, MOSFET, JFET, LED) se registran en `m_nonLinear`

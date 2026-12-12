@@ -17,6 +17,7 @@
 #include "pin.h"
 
 #include "doubleprop.h"
+#include "boolprop.h"
 
 #define tr(str) simulideTr("AnalogTest",str)
 
@@ -45,6 +46,7 @@ AnalogTest::AnalogTest( QString type, QString id )
     m_measured  = 0;
     m_armed = false;
     m_done  = false;
+    m_expectError = false;
 
     m_pin.resize( 1 );
     m_pin[0] = m_inPin = new Pin( 180, QPoint(-20, 0 ), id+"-inpin", 0, this );
@@ -60,6 +62,9 @@ AnalogTest::AnalogTest( QString type, QString id )
 
         new DoubProp<AnalogTest>("Tolerance", tr("Tolerance"), "V"
                                 , this, &AnalogTest::tolerance, &AnalogTest::setTolerance ),
+
+        new BoolProp<AnalogTest>("ExpectError", tr("Expect circuit error"), ""
+                                , this, &AnalogTest::expectError, &AnalogTest::setExpectError ),
     }, 0 } );
 }
 AnalogTest::~AnalogTest(){}
@@ -72,6 +77,7 @@ void AnalogTest::stamp()
     if( !BatchTest::isRunning() ) return;
 
     BatchTest::addTestUnit( this );
+    if( m_expectError ) BatchTest::expectCircError();
     Simulator::self()->addEvent( m_testTime*1e12, this );
 }
 
@@ -92,6 +98,15 @@ void AnalogTest::updateStep() // GUI thread
     if( !m_done ) return;
     m_done = false;
 
+    if( m_expectError ) // The voltage is a placeholder: only the diagnostic matters
+    {
+        bool ok = Simulator::self()->circuitError();
+        qDebug() << idLabel() << (ok ? "Analog test passed:" : "Analog test FAILED:")
+                 << "circuit error" << (ok ? "raised" : "NOT raised")
+                 << "(placeholder voltage" << QString::number( m_measured, 'g', 9 ) << "V)";
+        if( BatchTest::isRunning() ) BatchTest::testCompleted( this, ok );
+        return;
+    }
     bool ok = qFabs( m_measured-m_expected ) <= m_tolerance; // NaN fails
     qDebug() << idLabel() << (ok ? "Analog test passed:" : "Analog test FAILED:")
              << "measured" << QString::number( m_measured, 'g', 9 ) << "V"

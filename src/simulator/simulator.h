@@ -37,6 +37,7 @@ class QemuDevice;
 class MAINMODULE_EXPORT Simulator : public QObject
 {
         friend class eNode;
+        friend class CircMatrix;
 
     Q_OBJECT
     public:
@@ -90,6 +91,10 @@ class MAINMODULE_EXPORT Simulator : public QObject
 
         inline void notCorverged() { m_converged = false; }
 
+        // Sticky since last start: a node voltage was undetermined (floating node or
+        // singular matrix) and was set to a placeholder value. Diagnostic only.
+        bool circuitError() { return m_circError; }
+
         void addToEnodeList( eNode* nod );
 
         void addToElementList( eElement* el );
@@ -111,6 +116,7 @@ class MAINMODULE_EXPORT Simulator : public QObject
         inline void addToChangedNodes( eNode* nod ) { nod->nextCH = m_changedNode; m_changedNode = nod; }
         inline void addToChangedList( eElement* el ) { el->nextChanged = m_voltChanged; m_voltChanged = el; }
         inline void addToNoLinList( eElement* el ) { el->nextChanged = m_nonLinear;  m_nonLinear = el; }
+        inline void setCircError() { m_circError = true; m_warning = 2; }
 
         void createNodes();
         void resetSim();
@@ -154,6 +160,7 @@ class MAINMODULE_EXPORT Simulator : public QObject
 
         bool m_debug;
         bool m_converged;
+        bool m_circError;
         bool m_pauseCirc;
 
         int m_error;

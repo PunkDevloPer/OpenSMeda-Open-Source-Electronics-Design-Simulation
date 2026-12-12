@@ -19,14 +19,23 @@ offscreen y, si `unshare -rn` está disponible, se ejecuta sin red.
 | `resistive/` | `r2r_dac_4bit_code1011.sim2` | DAC R-2R de 4 bits (10k/20k), código 1011 | salida 5·11/16 = 3,4375 V exactos y los 3 nodos intermedios, ± 1 µV |
 | `resistive/` | `two_sources.sim2` | Dos fuentes (12 V y 5 V), valores E-series: superposición | N1 = 7,857650 V, N2 = 5,175400 V ± 1 µV |
 | `resistive/` | `wide_range_10R_1M.sim2` | Rango 10 Ω a 1 MΩ (condicionamiento de la LU sin pivotaje) | 3 nodos, de 10 V a 1e-4 V, ± 1 µV |
+| `resistive/` | `closed_switch_5V.sim2` | Rail 5 V → interruptor cerrado → AnalogTest | 5 V ± 1 µV, sin diagnóstico (descarta falsos positivos con interruptores) |
+| `invalid/` | `floating_node.sim2` | Nodo sin admitancia (2 resistencias colgando) | diagnóstico de circuito → PASA |
+| `invalid/` | `floating_loop_singular.sim2` | Lazo de 2 nodos sin referencia: matriz singular | diagnóstico → PASA |
+| `invalid/` | `open_switch_dangling.sim2` | Rail → interruptor abierto → nodo colgando | diagnóstico → PASA |
+| `invalid/` | `current_source_open.sim2` | Fuente de corriente de 1 mA en circuito abierto | diagnóstico → PASA |
 | `digital/` | `and2_truth_ok.sim2` | TestUnit recorre las 4 combinaciones de una AND de 2 entradas; tabla `0,0,0,1` | PASA |
 | `negative/` | `and2_truth_wrong.sim2` | La misma AND con la tabla incorrecta `0,0,0,0` | FALLA |
 | `negative/` | `no_test_units.sim2` | Circuito sin unidades de prueba | FALLA ("no test units") |
 | `negative/` | `divider_wrong_expected.sim2` | Divisor esperando 2,6 V | FALLA |
+| `negative/` | `floating_node_undeclared.sim2` | Nodo flotante sin `ExpectError` | FALLA: diagnóstico inesperado |
+| `known_defects/` | `source_conflict_5V_3V.sim2` | Fuentes de 5 V y 3 V unidas; el motor da 4 V | FALLA hoy (xfail estricto): el conflicto no se detecta |
 | `negative/` | `bridge_off_by_5uV.sim2` | Puente con B esperado +5 µV (tolerancia 1 µV) | FALLA: demuestra la resolución de 1 µV |
 
-Cada carpeta que no sea `negative/` debe salir con 0. Cada circuito de `negative/` se
-ejecuta por separado y debe salir con 1. Los controles negativos garantizan que el harness
+Cada carpeta que no sea `negative/` ni `known_defects/` debe salir con 0. Cada circuito de
+`negative/` y de `known_defects/` se ejecuta por separado y debe salir con 1. Un
+`known_defects/` que empiece a pasar hace fallar el script: es la señal para pasarlo a su
+suite. Los controles negativos garantizan que el harness
 sigue siendo capaz de informar de fallos.
 
 ## AnalogTest
@@ -52,7 +61,8 @@ Componente "Analog Test" (categoría Other), propiedades `TestTime` (s), `Expect
   ampliando la tolerancia.**
 
 ## Redes resistivas y Kirchhoff
-Los circuitos de `resistive/` y `negative/bridge_off_by_5uV.sim2` se **generan** con
+Los circuitos de `resistive/` (salvo `closed_switch_5V.sim2`, escrito a mano) y
+`negative/bridge_off_by_5uV.sim2` se **generan** con
 `python3 tests/tools/gen_resistive.py`; no se editan a mano.
 - **Referencia exacta:** análisis nodal con aritmética racional (`fractions`). La salida
   del generador lista, por nodo, la tensión, la desviación por parásitos, la tolerancia y la
@@ -71,6 +81,30 @@ Los circuitos de `resistive/` y `negative/bridge_off_by_5uV.sim2` se **generan**
   `eNode::stampMatrix` → fallan 11 de 14 tensiones. No lo detectan N2 y N3 de
   `wide_range` (≈1e-4 V, la tolerancia absoluta equivale a un 1 % relativo) ni el RC
   analítico (tolerancia de 1,5 mV).
+
+## Simulación inválida
+El motor marca `Simulator::circuitError()` cuando la tensión de un nodo queda
+**indeterminada** y se le asigna un valor de relleno (0 V):
+- nodo aislado sin ninguna conexión de admitancia (`CircMatrix::analyze`);
+- pivote nulo o casi nulo en la LU, |pivote| ≤ 1e-12·|diagonal original|
+  (`CircMatrix::luSolve`): grupo flotante o nodo colgado tras un interruptor abierto.
+
+Los cálculos no cambian (los valores medidos son idénticos bit a bit a los de antes); solo
+se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error".
+- `AnalogTest` con `ExpectError="true"` pasa solo si el circuito produce el diagnóstico.
+  El valor medido se trata como relleno y se ignora.
+- **Todo circuito del lote** falla si produce un diagnóstico que no ha declarado, o si
+  declara uno que no se produce. Así, cualquier circuito válido de la suite vigila también
+  que no aparezcan datos inventados.
+- **Sabotaje verificado:** desactivar la comprobación de `luSolve` hace fallar
+  `invalid/`; desactivar la de `analyze` hace fallar `invalid/` y el control
+  `negative/floating_node_undeclared`.
+- **No se detecta todavía:** dos fuentes ideales en conflicto (para el motor es un sistema
+  bien planteado: media ponderada de los Norton). Queda en `known_defects/`.
+- **Falsos positivos posibles:** cualquier nodo con tensión realmente indefinida (p. ej. un
+  cable que solo cuelga de un interruptor abierto) muestra el aviso. Con interruptores
+  cerrados, o abiertos pero con otra referencia (LED, entrada IoPin), no aparece. Los
+  circuitos MCU no están cubiertos por la suite.
 
 ## Añadir una prueba
 1. Monta el circuito en la GUI con una `TestUnit` (digital) o una `AnalogTest` (tensión

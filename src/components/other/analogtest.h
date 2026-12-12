@@ -34,6 +34,9 @@ class AnalogTest : public Component, public eElement
         double tolerance() { return m_tolerance; }
         void setTolerance( double t ) { m_tolerance = t; }
 
+        bool expectError() { return m_expectError; }
+        void setExpectError( bool e ) { m_expectError = e; }
+
         virtual void stamp() override;
         virtual void runEvent() override;
         virtual void updateStep() override;
@@ -48,6 +51,7 @@ class AnalogTest : public Component, public eElement
         double m_measured;
         bool   m_armed;     // Waiting for the node to be solved at testTime
         bool   m_done;      // Measurement taken in solver thread, report in GUI thread
+        bool   m_expectError; // Pass only if the simulator flags this circuit as invalid
 
         Pin* m_inPin;
 };

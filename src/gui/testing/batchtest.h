@@ -22,6 +22,8 @@ class BatchTest
 
         static void checkFinished();
 
+        static void expectCircError() { m_expectCircError = true; } // Circuit must raise Simulator::circuitError()
+
     private:
         static void prepareTest( QDir dir );
         static void runNextCircuit();
@@ -31,6 +33,7 @@ class BatchTest
         static bool m_running;     // Whole batch in progress
         static bool m_circRunning; // Current circuit still has pending test units
         static int  m_waitTicks;   // 100 ms ticks spent on current circuit
+        static bool m_expectCircError;
 
         static QString m_currentFile;
 

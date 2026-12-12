@@ -75,6 +75,7 @@ void CircMatrix::analyze()
         {
             eNode* enod = m_eNodeList->at( nodeGroup[0] );
             enod->setSingle( true );
+            if( enod->isFloating() ) Simulator::self()->setCircError(); // Never solved: volt stays a placeholder
             singleNode++;
         }else{
             dp_matrix_t a;
@@ -185,6 +186,7 @@ bool CircMatrix::luSolve( int n, int group ) // Solves the system to get voltage
 {
     const d_matrix_t&  a  = m_aFaList[group];
     const dp_vector_t& bp = m_bList[group];
+    const dp_matrix_t& ap = m_aList[group];
 
     /*std::cout << "\nCurrent vector:\n" << std::endl;
     for( int i=0; i<n; i++ )
@@ -222,7 +224,7 @@ bool CircMatrix::luSolve( int n, int group ) // Solves the system to get voltage
         double div = a[i][i];
         double volt = 0;
         if( div != 0 ) volt = tot/div;
-        else isOk = false;
+        if( qFabs( div ) <= 1e-12*qFabs( *ap[i][i] ) ) isOk = false; // (Near) zero pivot: node undetermined
 
         b[i] = volt;
         m_eNodeActive->at(i)->setVolt( volt );         // Set Node Voltages

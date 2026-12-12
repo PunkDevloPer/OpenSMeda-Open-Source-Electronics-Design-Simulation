@@ -68,9 +68,7 @@ inline void Simulator::solveMatrix()
         m_changedNode->stampMatrix();
         m_changedNode = m_changedNode->nextCH;
     }
-    //if( !m_matrix->solveMatrix() ) // m_matrix sets the eNode voltages
-    //    m_warning = 2;             // Warning if diagonal element = 0.
-    m_matrix->solveMatrix(); // m_matrix sets the eNode voltages
+    if( !m_matrix->solveMatrix() ) setCircError(); // m_matrix sets the eNode voltages; false: singular
 }
 
 void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (50 ms, 20 Hz max)
@@ -351,6 +349,7 @@ void Simulator::resetSim()
     m_circTime = 1;
     m_updtTime = 0;
     m_NLstep   = 0;
+    m_circError = false;
     ///m_pauseCirc = false;
     m_simPsPF = 1;
 

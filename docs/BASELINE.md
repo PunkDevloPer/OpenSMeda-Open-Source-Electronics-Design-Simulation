@@ -68,7 +68,8 @@ y `unshare -rn` (sin red).
 | RC 1 kΩ / 1 µF | **PASA**: medido 3,16152196 V (analítico 3,160603 V ± 1,5 mV; caracterización 3,161522 V ± 1 µV) |
 | Red resistiva / Kirchhoff | **PASA**: 4 redes, 11 nodos, todos ± 1 µV de la solución racional exacta (puente, DAC R-2R, dos fuentes, 10 Ω–1 MΩ); KCL acotado por tol·ΣG; 10 de 10 ejecuciones idénticas; sabotaje del solver detectado |
 | Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
-| Reloj, MCU blink, UART, persistencia, simulación inválida | Sin ejecutar |
+| Simulación inválida | **PASA**: nodo flotante, matriz singular, interruptor abierto colgando y fuente de corriente abierta producen el diagnóstico `circuitError()`; ningún circuito válido lo produce; el conflicto de fuentes sigue sin detectarse (`known_defects/`) |
+| Reloj, MCU blink, UART, persistencia | Sin ejecutar |
 
 ## Harness de regresión (primer paso de F1) — corregido y verificado
 Fallos de upstream corregidos (detalle en `MODIFICATIONS.md`):
