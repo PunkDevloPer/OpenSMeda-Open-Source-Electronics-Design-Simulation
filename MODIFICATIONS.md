@@ -14,6 +14,11 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/{simulator.h,simulator.cpp,circmatrix.cpp,e-node.h}` | Diagnóstico `circuitError()`: pivote (casi) nulo en la LU o nodo aislado sin admitancia → indicador persistente y aviso "Probably Circuit Error". Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | Un circuito falla si `circuitError()` no coincide con lo declarado (`expectCircError`) |
 | 2026-12-12 | `src/components/other/analogtest.{h,cpp}` | Propiedad `ExpectError`: pasa solo si el circuito produce el diagnóstico |
+| 2026-12-12 | `plugins/{stm32,espressif}/*.pro`, `plugins/{stm32,espressif}/build.sh`, `plugins/build_plugins.sh` | El `.qrc` de QEMU solo se incluye si existe (antes: bucle infinito de qmake); los plugins QEMU se omiten (exit 77) si faltan los archivos preparados |
+| 2026-12-12 | `src/mainwindow.cpp` | Comprobación de actualizaciones al arrancar desactivada por defecto; nueva clave `netUpdateCheck` (la antigua `autoUpdt` se guardaba siempre a 1) |
+| 2026-12-12 | `src/gui/circuitwidget/circuit.cpp`, `src/components/other/subpackage.cpp`, `src/gui/editorwidget/editorwidget.cpp` | Guardado atómico con `QSaveFile` y detección de errores de escritura; en modo lote el error va al log |
+| 2026-12-12 | `src/gui/properties/numprop.cpp` | Propiedades numéricas guardadas con 15 cifras significativas (antes 6: perdía precisión) |
+| 2026-12-12 | `src/gui/testing/batchtest.cpp` | Cada circuito se guarda, se reabre y se prueba sobre la copia |
 | 2026-12-12 | `src/components/logic/dac.{h,cpp}` | Salida retardada con la cola de `IoComponent`: ya no pierde transiciones cuando la entrada cambia más rápido que el retardo |
 | 2026-12-12 | `src/simulator/simulator.{h,cpp}` | Contador `droppedEvents()` de eventos repetidos descartados; se imprime al parar. El aviso interno de evento repetido ya no tapa un aviso pendiente para el usuario |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}`, `src/components/other/analogtest.{h,cpp}` | `ExpectDropped`; los diagnósticos se toman en el instante de la medida |

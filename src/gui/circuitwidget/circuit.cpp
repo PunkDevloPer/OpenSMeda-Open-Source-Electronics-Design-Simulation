@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QMessageBox>
+#include <QSaveFile>
 #include <QFileDialog>
 #include <QClipboard>
 #include <QMimeData>
@@ -13,6 +14,7 @@
 
 #include "circuit.h"
 #include "simulator.h"
+#include "batchtest.h"
 #include "itemlibrary.h"
 #include "analogclock.h"
 #include "mainwindow.h"
@@ -478,20 +480,26 @@ QString Circuit::circuitToString()
 
 bool Circuit::saveString( QString fileName, QString doc )
 {
-    QFile file( fileName );
-    if( !file.open( QFile::WriteOnly | QFile::Text ))
-    {
-        QApplication::restoreOverrideCursor();
-        QMessageBox::warning( nullptr, "Circuit::saveString",
-        tr("Cannot write file %1:\n%2.").arg(fileName).arg(file.errorString()));
-        return false;
-    }
-    QTextStream out( &file );
-    out.setCodec("UTF-8");
-    out << doc;
-    file.close();
+    // Atomic: write a temporary file and replace the old one only if everything was written
+    QSaveFile file( fileName );
+    file.setDirectWriteFallback( true ); // Folder not writable: write in place as before (not atomic)
 
-    return true;
+    bool ok = file.open( QFile::WriteOnly | QFile::Text );
+    if( ok ){
+        QTextStream out( &file );
+        out.setCodec("UTF-8");
+        out << doc;
+        out.flush();
+        if( out.status() != QTextStream::Ok ) file.cancelWriting();
+        ok = file.commit(); // Old file untouched if this fails
+    }
+    if( !ok ){
+        QApplication::restoreOverrideCursor();
+        QString msg = tr("Cannot write file %1:\n%2.").arg(fileName).arg(file.errorString());
+        if( BatchTest::isRunning() ) qDebug() << "Circuit::saveString" << msg; // No one to close a dialog
+        else QMessageBox::warning( nullptr, "Circuit::saveString", msg );
+    }
+    return ok;
 }
 
 bool Circuit::saveCircuit( QString filePath )

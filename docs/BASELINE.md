@@ -43,10 +43,13 @@ JOBS=12 bash plugins/<nombre>/build.sh
 | Plugin | Resultado |
 |---|---|
 | avr, pic, i51, mcs65, z80, testplugin | OK, 0 avisos, `plugins/<n>/build/bin/lib<n>.so` |
-| stm32, espressif | **FALLA**: falta `resources/qemu_linux.qrc` (nunca se ha subido a upstream); qmake regenera el Makefile en un **bucle infinito** (978 regeneraciones en 60 s) |
+| stm32, espressif | **OMITIDOS**: dependen de archivos que genera el paso de preparación de QEMU de upstream (`scripts/stage-qemu.sh`, no publicado): `resources/qemu_linux.qrc`, el binario QEMU, las ROM y `bin/esp32/esp32.efuse` (espressif) y `src/stm32assets.h` (stm32). Su `build.sh` lista lo que falta y sale con 77 |
 
-`plugins/build_plugins.sh` se bloquea en `espressif` por ese bucle: no usarlo hasta
-resolverlo, o lanzarlo con `timeout`.
+Upstream: la falta de `qemu_linux.qrc` hacía que qmake regenerase el Makefile en un
+bucle infinito (978 regeneraciones en 60 s) y `build_plugins.sh` se colgaba. Corregido:
+el `.qrc` solo se incluye si existe y `build_plugins.sh` cuenta como omitido un plugin
+que sale con 77. Verificado: el build completo termina con salida 0 (6 compilados, 2
+omitidos).
 
 ## Pruebas de humo — ejecutadas
 Aislamiento: `XDG_DATA_HOME=<tmp>` (no toca `~/.local/share`), `QT_QPA_PLATFORM=offscreen`
@@ -56,7 +59,7 @@ y `unshare -rn` (sin red).
 |---|---|
 | Arranque `-nogui` | OK, sigue en ejecución hasta el `timeout` |
 | Carga de plugins (copiados a `$XDG_DATA_HOME/simulide/data`) | OK: libavr, libi51, libmcs65, libpic, libz80 y sus conjuntos de componentes |
-| Conexión de red al arrancar | **Sí**: "Checking for Updates..." contacta con `simulide.com` sin que el usuario lo pida (va contra AGENTS §1) |
+| Conexión de red al arrancar | **No** (corregido): upstream contactaba con `simulide.com` a los 5 s. Ahora solo si el usuario activa «Check for updates at start» (`netUpdateCheck=1`); un `autoUpdt=1` heredado de upstream no cuenta. Verificado arrancando la GUI con configuración limpia, con `autoUpdt=1` y con `netUpdateCheck=1` |
 | Circuitos de placa (6 `.sim2`) | Sin probar: los 6 son STM32/ESP y dependen de los plugins QEMU, que no compilan |
 | `-test` con AND 2 entradas, versión upstream sin cambios | Carga, crea 9 eElements y 3 eNodes, simula y se detiene. **No informa ni de PASA ni de FALLA** y no termina, tanto con la tabla correcta como con la incorrecta |
 | `-test` tras corregir el harness (ver abajo) | `tests/run_circuit_tests.sh` → `digital` sale con 0, `negative` sale con 1; 10 de 10 ejecuciones idénticas; reintroduciendo el defecto, el script falla (timeout) |
@@ -72,7 +75,8 @@ y `unshare -rn` (sin red).
 | Eventos descartados | **Contados**: `droppedEvents()`; un circuito de prueba debe declararlos. El DAC perdía transiciones con entrada más rápida que su retardo: **corregido** (cola de salidas). 555 auditado: retardo inercial de 10 ns, sin cambios; monoestable 10 kΩ/100 nF dentro de ± 3,5 µs de la teoría |
 | Reloj digital, biestable, contador | **PASA**: frecuencia a 1e-4, ciclo 50 % (reloj) y 25 % (generador), divisor por 2 y contador de 4 bits |
 | Medidores | **PASA**: amperímetro (ambos sentidos) y voltímetro con referencia exacta a 1e-9 |
-| MCU blink, UART, persistencia | Sin ejecutar |
+| Persistencia | **PASA**: toda la suite se guarda, se reabre y se ejecuta sobre la copia; guardado atómico y fallo de disco lleno visible. Corregida la pérdida de precisión (6 cifras) al guardar |
+| MCU blink, UART | Sin ejecutar |
 
 ## Harness de regresión (primer paso de F1) — corregido y verificado
 Fallos de upstream corregidos (detalle en `MODIFICATIONS.md`):
@@ -103,5 +107,6 @@ Limitaciones que quedan:
   (carrera preexistente, sin cambiar).
 
 ## Otros fallos preexistentes (sin corregir)
-1. Comprobación automática de actualizaciones por red al arrancar.
-2. Plugins QEMU no compilables en Linux desde el repositorio.
+1. ~~Comprobación automática de actualizaciones por red al arrancar~~ (desactivada por defecto).
+2. Plugins QEMU no compilables desde el repositorio (faltan los archivos preparados de
+   upstream); ya no cuelgan el build, se omiten con la lista de lo que falta.

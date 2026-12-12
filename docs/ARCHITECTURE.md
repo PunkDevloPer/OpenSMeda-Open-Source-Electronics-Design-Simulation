@@ -121,9 +121,11 @@ El motor **no es comprobable sin la ventana**:
 - Formato `.sim2` (y lectura de `.sim1`): XML plano con raíz
   `<circuit version=... stepSize stepsPS NLsteps reaStep ...>` y `<item itemtype=... >`
   con propiedades como atributos. Pueden incrustarse imágenes en hex (`BckGndData`).
-- `Circuit::saveString()` escribe con `QFile` directamente: **no atómico** (riesgo de
-  corrupción si falla a mitad). Copia de respaldo periódica `backup.sim2` en la ruta de
-  configuración.
+- `Circuit::saveString()` escribía con `QFile` directamente, sin comprobar errores. **En
+  este árbol** usa `QSaveFile` (atómico). Copia de respaldo periódica `backup.sim2` en la
+  ruta de configuración.
+- Las propiedades numéricas se serializan con `NumProp::getStr()`: 15 cifras
+  significativas en este árbol (upstream: 6, perdía precisión).
 - Firmware: carga `.hex` (y otros según depurador/compilador configurado).
 
 ## 5. Pruebas existentes [V]
@@ -143,12 +145,15 @@ El motor **no es comprobable sin la ventana**:
   alguien quita el `-O2`, entraría `-ffast-math`, que rompe la detección de NaN/Inf.
 - El paso `runLrelease` ejecuta `lrelease` y mueve los `.qm` a `resources/qm`.
 - Plugins: `plugins/build_plugins.sh` → cada `plugins/<n>/build.sh` (salida en
-  `plugins/<n>/build/bin`). `stm32` y `espressif` referencian `resources/qemu_linux.qrc`,
-  que no existe en el repositorio → qmake entra en un bucle infinito [V].
+  `plugins/<n>/build/bin`). `stm32` y `espressif` dependen de archivos de
+  la preparación de QEMU de upstream que no están en el repositorio [V]; se omiten (exit
+  77 en su `build.sh`) en vez de colgar qmake.
 - Los plugins se cargan desde `$XDG_DATA_HOME/simulide/data`, la carpeta de usuario o las
   carpetas del instalador (`ComponentList::LoadCompSetAt`), no desde la carpeta del
   ejecutable [V].
-- Al arrancar, `Installer` consulta `simulide.com` para buscar actualizaciones [V].
+- Al arrancar, `Installer` consultaba `simulide.com` para buscar actualizaciones [V]. En
+  este árbol solo lo hace si el usuario lo activa (`netUpdateCheck`); instalar o actualizar
+  desde el panel sigue siendo una acción manual.
 - Bloqueos Qt 6 detectados: `QTextStream::setCodec` (7 ficheros), `QStringRef` (1),
   Qt Multimedia (2). Migración = F1, tras paridad.
 

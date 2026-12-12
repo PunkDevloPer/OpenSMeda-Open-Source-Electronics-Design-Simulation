@@ -17,6 +17,7 @@
 #include <QSettings>
 #include <QFileSystemWatcher>
 #include <QFileInfo>
+#include <QSaveFile>
 
 #include "editorwidget.h"
 #include "docpage.h"
@@ -427,7 +428,8 @@ bool EditorWidget::saveFile( QString fileName )
     m_savingFile = true;
     if( !m_fileWatcher->files().isEmpty() ) m_fileWatcher->removePaths( m_fileWatcher->files() );
 
-    QFile file( fileName );
+    QSaveFile file( fileName ); // Atomic: old file kept unless all is written
+    file.setDirectWriteFallback( true );
     if( !file.open( QFile::WriteOnly | QFile::Text) )
     {
         m_savingFile = false;
@@ -445,7 +447,19 @@ bool EditorWidget::saveFile( QString fileName )
 
     CodeEditor* ce = getCodeEditor();
     out << ce->toPlainText();
-    file.close();
+    out.flush();
+    if( out.status() != QTextStream::Ok ) file.cancelWriting();
+    if( !file.commit() )
+    {
+        m_savingFile = false;
+        syncWatchedFiles();
+        QApplication::restoreOverrideCursor();
+        QMessageBox::warning(this, "EditorWindow::saveFile",
+                             tr("Cannot write file %1:\n%2.")
+                             .arg(fileName)
+                             .arg(file.errorString()));
+        return false; // Document stays modified
+    }
 
     //ce->saveConfig();
     ce->document()->setModified( false );

@@ -9,6 +9,7 @@
 
 #include <QApplication>
 #include <QMessageBox>
+#include <QSaveFile>
 #include <QFileDialog>
 #include <QLineEdit>
 #include <QTextStream>
@@ -618,7 +619,8 @@ void SubPackage::savePackage( QString fileName )
 {
     if( !fileName.endsWith(".package") ) fileName.append(".package");
 
-    QFile file( fileName );
+    QSaveFile file( fileName ); // Atomic: old file kept unless all is written
+    file.setDirectWriteFallback( true );
 
     if( !file.open(QFile::WriteOnly | QFile::Text) )
     {
@@ -650,8 +652,15 @@ void SubPackage::savePackage( QString fileName )
     out << "    \n";
     out << "</packageB>\n";
 
-    file.close();
+    out.flush();
+    if( out.status() != QTextStream::Ok ) file.cancelWriting();
+    bool ok = file.commit();
     QApplication::restoreOverrideCursor();
+    if( !ok ){
+        QMessageBox::warning(0l, "Circuit::saveCircuit",
+        tr("Cannot write file %1:\n%2.").arg(fileName).arg(file.errorString()));
+        return;
+    }
 
     QDir dir = QFileInfo( Circuit::self()->getFilePath() ).absoluteDir();
 
