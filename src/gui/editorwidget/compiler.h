@@ -23,6 +23,9 @@ class Compiler : public QObject, public CompBase
         Compiler( CodeEditor* editor, OutPanelText* outPane );
         ~Compiler();
 
+        // Runs a whole command line, split as Qt 5's QProcess::start(QString), removed in Qt 6
+        static void startCommand( QProcess& process, const QString& command );
+
         QString compName() { return m_compName; }
         void setCompName( QString ) {;}
 

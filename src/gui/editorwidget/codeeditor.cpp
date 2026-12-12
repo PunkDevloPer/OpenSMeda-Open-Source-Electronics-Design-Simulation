@@ -833,7 +833,9 @@ void CodeEditor::saveConfig()
         return;
     }
     QTextStream out( &file );
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
     out.setCodec("UTF-8");
+#endif
     out << config;
     file.close();
 }

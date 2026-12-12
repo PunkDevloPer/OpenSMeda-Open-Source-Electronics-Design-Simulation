@@ -487,7 +487,9 @@ bool Circuit::saveString( QString fileName, QString doc )
     bool ok = file.open( QFile::WriteOnly | QFile::Text );
     if( ok ){
         QTextStream out( &file );
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
         out.setCodec("UTF-8");
+#endif
         out << doc;
         out.flush();
         if( out.status() != QTextStream::Ok ) file.cancelWriting();
@@ -977,7 +979,9 @@ void Circuit::deleteNewConnector()
     bom.sort();
 
     QTextStream out(&file);
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
     out.setCodec("UTF-8");
+#endif
     out <<  "\nCircuit: ";
     out <<  QFileInfo( m_filePath ).fileName();
     out <<  "\n\n";

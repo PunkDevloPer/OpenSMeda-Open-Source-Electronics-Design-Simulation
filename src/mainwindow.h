@@ -9,6 +9,7 @@
 
 #include <QMainWindow>
 #include <QDir>
+#include <QHash>
 
 class ComponentList;
 class CircuitWidget;

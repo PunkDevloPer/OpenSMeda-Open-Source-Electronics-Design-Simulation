@@ -189,7 +189,9 @@ QString fileToString( QString fileName, QString caller )
         return "";
     }
     QTextStream in(&file);
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
     in.setCodec("UTF-8");
+#endif
     QString text = in.readAll();
     file.close();
 

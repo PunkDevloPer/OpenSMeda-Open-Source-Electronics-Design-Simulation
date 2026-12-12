@@ -156,7 +156,7 @@ void InoDebugger::setToolPath( QString path )
         Scommand += " --get-pref sketchbook.path";
 
         QProcess getSkBook( this );  // Get sketchBook Path
-        getSkBook.start( Scommand );
+        startCommand( getSkBook, Scommand );
         getSkBook.waitForFinished();
         m_sketchBook = getSkBook.readAllStandardOutput();
         m_sketchBook = m_sketchBook.remove("\r").remove("\n");
@@ -180,7 +180,7 @@ void InoDebugger::setToolPath( QString path )
             command += " config dump";
 
             QProcess getConfig( this );  // Get config
-            getConfig.start( command );
+            startCommand( getConfig, command );
             getConfig.waitForFinished();
             QString config = getConfig.readAllStandardOutput();
             getConfig.close();
@@ -220,7 +220,7 @@ void InoDebugger::setToolPath( QString path )
             command += " board listall";
 
             QProcess getBoards( this );  // Get config
-            getBoards.start( command );
+            startCommand( getBoards, command );
             getBoards.waitForFinished();
             QString boards = getBoards.readAllStandardOutput();
             getBoards.close();
@@ -363,7 +363,7 @@ int InoDebugger::compile( bool debug )
     m_firmware = "";
 
     m_outPane->appendLine( "\nExecuting:\n"+command+"\n" );
-    m_compProcess.start( command );
+    startCommand( m_compProcess, command );
     m_compProcess.waitForFinished(-1);
 
     m_outPane->appendLine( "Build folder: "+m_buildPath );

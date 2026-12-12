@@ -443,7 +443,9 @@ bool EditorWidget::saveFile( QString fileName )
     QApplication::setOverrideCursor( Qt::WaitCursor );
 
     QTextStream out( &file );
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
     out.setCodec("UTF-8");
+#endif
 
     CodeEditor* ce = getCodeEditor();
     out << ce->toPlainText();

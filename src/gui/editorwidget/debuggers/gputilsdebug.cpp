@@ -51,7 +51,7 @@ bool GputilsDebug::getVariables( BaseDebugger* debugger )
     QProcess getVars( nullptr );      // Get var addresses from Symbol Table
     getVars.setWorkingDirectory( debugger->buildPath() );
     QString command  = gpvc+" -s "+codPath;
-    getVars.start( command );
+    Compiler::startCommand( getVars, command );
     getVars.waitForFinished(-1);
 
     QString  p_stdout = getVars.readAllStandardOutput();
@@ -114,7 +114,7 @@ bool GputilsDebug::mapFlashToSource( BaseDebugger* debugger )
     QProcess flashToLine( nullptr );      // Get var addresses from Symbol Table
     flashToLine.setWorkingDirectory( debugger->buildPath() );
     QString command  = gpvc+" -l "+codPath;
-    flashToLine.start( command );
+    Compiler::startCommand( flashToLine, command );
     flashToLine.waitForFinished(-1);
     QString  p_stdout = flashToLine.readAllStandardOutput();
 
@@ -181,7 +181,7 @@ bool GputilsDebug::mapFlashToSource( BaseDebugger* debugger )
     QProcess flashToLine( nullptr );      // Get var addresses from Symbol Table
     flashToLine.setWorkingDirectory( debugger->buildPath() );
     QString command  = gpvc+" -l "+codPath;
-    flashToLine.start( command );
+    Compiler::startCommand( flashToLine, command );
     flashToLine.waitForFinished(-1);
     QString  p_stdout = flashToLine.readAllStandardOutput();
 

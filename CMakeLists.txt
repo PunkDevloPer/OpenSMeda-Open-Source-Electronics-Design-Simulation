@@ -18,8 +18,16 @@ if( NOT CMAKE_BUILD_TYPE )
     set( CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE )
 endif()
 
-# Same language mode as qmake (CONFIG += c++11 -> -std=gnu++11)
-set( CMAKE_CXX_STANDARD 11 )
+# Qt 5 (default, as qmake) or Qt 6: cmake -DSIMULIDE_QT_MAJOR=6 (docs/adr/0003-qt6.md)
+set( SIMULIDE_QT_MAJOR 5 CACHE STRING "Qt major version: 5 or 6" )
+set_property( CACHE SIMULIDE_QT_MAJOR PROPERTY STRINGS 5 6 )
+
+# Qt 5: same language mode as qmake (CONFIG += c++11 -> -std=gnu++11). Qt 6 needs C++17.
+if( SIMULIDE_QT_MAJOR EQUAL 6 )
+    set( CMAKE_CXX_STANDARD 17 )
+else()
+    set( CMAKE_CXX_STANDARD 11 )
+endif()
 set( CMAKE_CXX_STANDARD_REQUIRED ON )
 set( CMAKE_CXX_EXTENSIONS ON )
 # No CMAKE_POSITION_INDEPENDENT_CODE: it adds -fPIE; qmake builds with Qt's -fPIC only
@@ -33,7 +41,7 @@ set( CMAKE_CXX_FLAGS_DEBUG   "-O0 -g -D_GLIBCXX_ASSERTIONS" )
 set( CMAKE_AUTOMOC ON )
 set( CMAKE_AUTOUIC ON )
 
-find_package( Qt5 5.15 REQUIRED COMPONENTS
+find_package( Qt${SIMULIDE_QT_MAJOR} REQUIRED COMPONENTS
               Core Gui Widgets Svg Xml Concurrent SerialPort Multimedia Network )
 find_package( ZLIB REQUIRED )
 
@@ -43,7 +51,9 @@ file( GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
 # Translations: lrelease writes the .qm files into resources/qm, where
 # src/application.qrc expects them (same as qmake's runLrelease step).
 # Debian ships no Qt5LinguistTools CMake package, so call lrelease directly.
-find_program( LRELEASE NAMES lrelease lrelease-qt5 HINTS /usr/lib/qt5/bin REQUIRED )
+find_program( LRELEASE NAMES lrelease lrelease-qt${SIMULIDE_QT_MAJOR}
+              HINTS /usr/lib/qt${SIMULIDE_QT_MAJOR}/bin NO_DEFAULT_PATH )
+find_program( LRELEASE NAMES lrelease lrelease-qt${SIMULIDE_QT_MAJOR} REQUIRED )
 file( GLOB TS_FILES CONFIGURE_DEPENDS
       resources/translations/*.ts resources/translations/qt/*.ts )
 set( QM_FILES )
@@ -56,9 +66,9 @@ foreach( ts ${TS_FILES} )
     list( APPEND QM_FILES ${qm} )
 endforeach()
 
-# Not AUTORCC: qt5_add_resources makes rcc depend on the files listed in the .qrc,
+# Not AUTORCC: qt_add_resources makes rcc depend on the files listed in the .qrc,
 # so the .qm files above are generated first.
-qt5_add_resources( APP_RESOURCES src/application.qrc )
+qt_add_resources( APP_RESOURCES src/application.qrc )
 
 add_executable( simulide ${APP_SOURCES} ${APP_RESOURCES} ${QM_FILES} )
 
@@ -148,8 +158,8 @@ set( HOST_COMPILE_OPTIONS
 target_compile_options( simulide PRIVATE ${HOST_COMPILE_OPTIONS} )
 
 target_link_libraries( simulide PRIVATE
-    Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Svg Qt5::Xml Qt5::Concurrent
-    Qt5::SerialPort Qt5::Multimedia Qt5::Network ZLIB::ZLIB )
+    Qt::Core Qt::Gui Qt::Widgets Qt::Svg Qt::Xml Qt::Concurrent
+    Qt::SerialPort Qt::Multimedia Qt::Network ZLIB::ZLIB )
 
 if( WIN32 )
     # shortcut: Windows icon and the plugin import library (libsimulide.a) of the qmake build are not ported yet.

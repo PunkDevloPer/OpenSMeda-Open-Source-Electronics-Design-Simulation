@@ -67,7 +67,7 @@ bool AvrGccDebugger::getVariables()
 
     QProcess getBss( nullptr );      // Get var addresses from .bss section
     QString command  = objdump+" -t -j.bss "+m_elfPath;
-    getBss.start( command );
+    startCommand( getBss, command );
     getBss.waitForFinished(-1);
 
     QString  p_stdout = getBss.readAllStandardOutput();
@@ -134,7 +134,7 @@ bool AvrGccDebugger::getFunctions()
 
     QProcess getFunctions( nullptr );      //
     QString command  = readelf+" -s "+m_elfPath;
-    getFunctions.start( command );
+    startCommand( getFunctions, command );
     getFunctions.waitForFinished(-1);
 
     QString  p_stdout = getFunctions.readAllStandardOutput();
@@ -199,7 +199,7 @@ bool AvrGccDebugger::mapFlashToSource()
     addr2li = addQuotes( addr2li );
 
     QProcess getSize( 0 );  // Get Firmware size
-    getSize.start( avrSize + " " + m_elfPath );
+    startCommand( getSize, avrSize + " " + m_elfPath );
     getSize.waitForFinished();
     QString lines = getSize.readAllStandardOutput();
 
@@ -215,7 +215,7 @@ bool AvrGccDebugger::mapFlashToSource()
     if( !ok || flashSize == 0 ) flashSize = 35000;
 
     QProcess flashToLine( 0 );
-    flashToLine.start( addr2li + " -e " + m_elfPath );
+    startCommand( flashToLine, addr2li + " -e " + m_elfPath );
     ok = flashToLine.waitForStarted( 1000 );
     if( ok )
     {
