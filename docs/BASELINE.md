@@ -56,7 +56,7 @@ y `unshare -rn` (sin red).
 |---|---|
 | Arranque `-nogui` | OK, sigue en ejecución hasta el `timeout` |
 | Carga de plugins (copiados a `$XDG_DATA_HOME/simulide/data`) | OK: libavr, libi51, libmcs65, libpic, libz80 y sus conjuntos de componentes |
-| Conexión de red al arrancar | **Sí**: "Checking for Updates..." contacta con `simulide.com` sin que el usuario lo pida (va contra AGENTS §1) |
+| Conexión de red al arrancar | **No** (corregido): upstream contactaba con `simulide.com` a los 5 s. Ahora solo si el usuario activa «Check for updates at start» (`netUpdateCheck=1`); un `autoUpdt=1` heredado de upstream no cuenta. Verificado arrancando la GUI con configuración limpia, con `autoUpdt=1` y con `netUpdateCheck=1` |
 | Circuitos de placa (6 `.sim2`) | Sin probar: los 6 son STM32/ESP y dependen de los plugins QEMU, que no compilan |
 | `-test` con AND 2 entradas, versión upstream sin cambios | Carga, crea 9 eElements y 3 eNodes, simula y se detiene. **No informa ni de PASA ni de FALLA** y no termina, tanto con la tabla correcta como con la incorrecta |
 | `-test` tras corregir el harness (ver abajo) | `tests/run_circuit_tests.sh` → `digital` sale con 0, `negative` sale con 1; 10 de 10 ejecuciones idénticas; reintroduciendo el defecto, el script falla (timeout) |
@@ -104,5 +104,5 @@ Limitaciones que quedan:
   (carrera preexistente, sin cambiar).
 
 ## Otros fallos preexistentes (sin corregir)
-1. Comprobación automática de actualizaciones por red al arrancar.
+1. ~~Comprobación automática de actualizaciones por red al arrancar~~ (desactivada por defecto).
 2. Plugins QEMU no compilables en Linux desde el repositorio.

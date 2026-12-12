@@ -156,8 +156,9 @@ void MainWindow::readSettings()
     if( m_settings->contains("autoBck") ) m_autoBck = m_settings->value("autoBck").toInt();
     Circuit::self()->setAutoBck( m_autoBck );
 
-    m_autoUpdt = 1;
-    if( m_settings->contains("autoUpdt") ) m_autoUpdt = m_settings->value("autoUpdt").toInt();
+    // No network access unless the user enables it in Settings. New key: upstream saved
+    // "autoUpdt"=1 on every exit, so it does not reflect a choice.
+    m_autoUpdt = m_settings->value("netUpdateCheck", 0 ).toInt();
 
     Theme theme = Theme::Light;
     if ( m_settings->contains("theme") ) theme = (Theme)m_settings->value("theme").toInt();
@@ -166,7 +167,7 @@ void MainWindow::readSettings()
 
 void MainWindow::writeSettings()
 {
-    m_settings->setValue("autoUpdt",  m_autoUpdt );
+    m_settings->setValue("netUpdateCheck", m_autoUpdt );
     m_settings->setValue("autoBck",   m_autoBck );
     m_settings->setValue("fontName",  m_fontName );
     m_settings->setValue("fontScale", m_fontScale );

@@ -150,7 +150,9 @@ El motor **no es comprobable sin la ventana**:
 - Los plugins se cargan desde `$XDG_DATA_HOME/simulide/data`, la carpeta de usuario o las
   carpetas del instalador (`ComponentList::LoadCompSetAt`), no desde la carpeta del
   ejecutable [V].
-- Al arrancar, `Installer` consulta `simulide.com` para buscar actualizaciones [V].
+- Al arrancar, `Installer` consultaba `simulide.com` para buscar actualizaciones [V]. En
+  este árbol solo lo hace si el usuario lo activa (`netUpdateCheck`); instalar o actualizar
+  desde el panel sigue siendo una acción manual.
 - Bloqueos Qt 6 detectados: `QTextStream::setCodec` (7 ficheros), `QStringRef` (1),
   Qt Multimedia (2). Migración = F1, tras paridad.
 
