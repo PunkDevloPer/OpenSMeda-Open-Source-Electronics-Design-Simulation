@@ -5,6 +5,8 @@
 #   tests/circuits/known_defects/ like negative, but each one documents a real
 #       engine defect (strict xfail): if it starts passing, move it to a suite.
 # Negative controls prove the harness can still report failures.
+# Every circuit is saved and reopened before it runs (BatchTest persistence check);
+# persist_disk_full makes that save fail on a full disk and expects a reported failure.
 #
 # Isolated: temporary XDG_DATA_HOME (user config untouched), offscreen Qt,
 # and no network when 'unshare -rn' is available.
@@ -50,5 +52,22 @@ for kind in negative known_defects; do
         run "$neg" 1
     done
 done
+
+# Save on a full disk: the temporary folder sits on a full 64 KiB tmpfs (user namespace)
+if unshare -rmn true 2>/dev/null; then
+    one="$XDG_TMP/persist_disk_full"; full="$XDG_TMP/full"; log="$XDG_TMP/persist_disk_full.log"
+    mkdir -p "$one" "$full" && cp "$CIRCS/analog/divider_5V_2x1k.sim2" "$one/"
+    XDG_DATA_HOME="$XDG_TMP" QT_QPA_PLATFORM=offscreen timeout 120 unshare -rmn sh -c \
+        'mount -t tmpfs -o size=64k tmpfs "$1" && dd if=/dev/zero of="$1/fill" bs=1k count=63 2>/dev/null
+         TMPDIR="$1" "$2" -nogui -test "$3"' sh "$full" "$BIN" "$one" > "$log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 1 ] && grep -q '"save failed"' "$log"; then
+        echo "OK    persist_disk_full (exit 1, save failure reported)"
+    else
+        echo "FAIL  persist_disk_full (exit $rc, expected 1 with \"save failed\")"; failed=1
+    fi
+else
+    echo "SKIP  persist_disk_full (needs 'unshare -rm')"
+fi
 
 exit $failed

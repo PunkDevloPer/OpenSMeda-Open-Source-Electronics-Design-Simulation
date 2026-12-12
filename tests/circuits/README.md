@@ -180,6 +180,27 @@ comportamiento.
   cerrados, o abiertos pero con otra referencia (LED, entrada IoPin), no aparece. Los
   circuitos MCU no están cubiertos por la suite.
 
+## Persistencia
+- **Cada circuito del lote se guarda y se reabre antes de ejecutarse:** BatchTest lo
+  guarda en una carpeta temporal con el `Circuit::saveString` real, lo reabre, exige que
+  `circuitToString()` no cambie y ejecuta la prueba sobre la copia. Toda la suite comprueba
+  así que guardar y reabrir conserva componentes, conexiones y propiedades.
+- **Hallazgo:** upstream guardaba las propiedades numéricas con 6 cifras significativas
+  (`NumProp::getStr`, `QString::number` por defecto): 3,161522 V pasaba a 3,16152 V y
+  1000,008 µs a 1000,01 µs. Ahora se escriben con 15 cifras; los valores cortos quedan
+  igual (`1 kΩ`). Sabotaje: volver a 6 cifras hace fallar `analog/`, `events/`, `meters/` y
+  `resistive/`.
+- **Guardado atómico:** circuitos (y su copia de seguridad), paquetes de subcircuito y
+  código del editor usan `QSaveFile`: se escribe un temporal y solo sustituye al original
+  si toda la escritura fue bien. Si la carpeta no admite crear archivos se escribe en el
+  sitio como antes (`setDirectWriteFallback`), sin atomicidad.
+- `persist_disk_full` (en el script): la carpeta temporal está en un tmpfs lleno; el
+  guardado debe fallar con "save failed". Con el código de upstream el guardado se daba por
+  bueno y el fallo aparecía después, de forma engañosa. En modo lote el error va al log en
+  vez de abrir un diálogo modal, que colgaba la ejecución `-nogui`.
+- Limitación: rutas relativas a archivos externos (firmware, subcircuitos) cambian al
+  guardar en otra carpeta; la suite no tiene circuitos con archivos externos.
+
 ## Añadir una prueba
 1. Monta el circuito en la GUI con una `TestUnit` (digital) o una `AnalogTest` (tensión
    con tolerancia justificada por el modelo), y guarda el `.sim2` en

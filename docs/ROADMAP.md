@@ -33,7 +33,9 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    [x] DAC: perdía transiciones si la entrada cambiaba más rápido que su retardo.
    [x] Auditar 555 (retardo inercial, sin cambios; pruebas de monoestable y reset).
    [ ] Auditar `components/micro` por el mismo patrón.
-4. Guardado atómico (`QSaveFile`).
+4. [x] Guardado atómico (`QSaveFile`) y prueba de persistencia en todo el lote; corregida
+   la pérdida de precisión al guardar. [ ] El editor de propiedades (`NumVal`) también
+   convierte con 6 cifras al editar: revisar en la GUI.
 5. Hacer opcional (desactivada por defecto) la comprobación de actualizaciones por red.
 6. Resolver `qemu_linux.qrc` (o excluirlo) para que el build de plugins no se cuelgue.
 7. Solo después: migración CMake, luego Qt 6, en cambios pequeños con paridad.

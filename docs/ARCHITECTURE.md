@@ -121,9 +121,11 @@ El motor **no es comprobable sin la ventana**:
 - Formato `.sim2` (y lectura de `.sim1`): XML plano con raíz
   `<circuit version=... stepSize stepsPS NLsteps reaStep ...>` y `<item itemtype=... >`
   con propiedades como atributos. Pueden incrustarse imágenes en hex (`BckGndData`).
-- `Circuit::saveString()` escribe con `QFile` directamente: **no atómico** (riesgo de
-  corrupción si falla a mitad). Copia de respaldo periódica `backup.sim2` en la ruta de
-  configuración.
+- `Circuit::saveString()` escribía con `QFile` directamente, sin comprobar errores. **En
+  este árbol** usa `QSaveFile` (atómico). Copia de respaldo periódica `backup.sim2` en la
+  ruta de configuración.
+- Las propiedades numéricas se serializan con `NumProp::getStr()`: 15 cifras
+  significativas en este árbol (upstream: 6, perdía precisión).
 - Firmware: carga `.hex` (y otros según depurador/compilador configurado).
 
 ## 5. Pruebas existentes [V]

@@ -8,11 +8,14 @@
 #include <QTimer>
 #include <QDebug>
 #include <QCoreApplication>
+#include <QTemporaryDir>
+#include <QFileInfo>
 
 #include "batchtest.h"
 #include "component.h"
 #include "circuitwidget.h"
 #include "simulator.h"
+#include "circuit.h"
 
 bool BatchTest::m_running = false;
 bool BatchTest::m_circRunning = false;
@@ -92,6 +95,17 @@ void BatchTest::runNextCircuit()
     qDebug() << "Testing" << m_currentFile;
     CircuitWidget::self()->loadCirc( m_currentFile );
 
+    // Persistence: save with the real save path, reopen and run the test on the copy
+    static QTemporaryDir tmpDir;
+    QString doc  = Circuit::self()->circuitToString();
+    QString copy = tmpDir.filePath( QFileInfo( m_currentFile ).fileName() );
+    QString persistError;
+    if( !tmpDir.isValid() || !Circuit::self()->saveString( copy, doc ) ) persistError = "save failed";
+    else{
+        CircuitWidget::self()->loadCirc( copy );
+        if( Circuit::self()->circuitToString() != doc ) persistError = "save and reopen changed the circuit";
+    }
+
     m_testUnits.clear();
     m_expectCircError = false;
     m_expectDropped = false;
@@ -100,6 +114,7 @@ void BatchTest::runNextCircuit()
     m_repDropped = 0;
     m_circRunning = true;
     m_waitTicks = 0;
+    if( !persistError.isEmpty() ){ circuitFailed( persistError ); checkFinished(); return; }
     CircuitWidget::self()->powerCircOn(); // Test units register while the simulation starts
 
     if( m_testUnits.isEmpty() ) circuitFailed("no test units");

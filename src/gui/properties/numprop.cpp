@@ -39,7 +39,9 @@ double NumProp::getVal( const QString &val )
 QString NumProp::getStr( double val )
 {
     double multiplier = getMultiplier( m_unit );
-    QString  valStr = QString::number( val/multiplier );
+    // 15 significant digits: any decimal value up to 15 digits survives save/reload
+    // (the default, 6, lost precision); short values are written as before.
+    QString  valStr = QString::number( val/multiplier, 'g', 15 );
     if( !m_unit.isEmpty() ) valStr.append(" "+m_unit );
     return valStr;
 }
