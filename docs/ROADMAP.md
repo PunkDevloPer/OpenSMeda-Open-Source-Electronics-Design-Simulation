@@ -41,7 +41,12 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 6. [x] El build de plugins ya no se cuelga: los plugins QEMU se omiten mientras falten los
    archivos de preparación de upstream. [ ] Obtener o reconstruir esa preparación (QEMU de
    SimulIDE, ROM con licencia verificada) para STM32/ESP.
-7. Solo después: migración CMake, luego Qt 6, en cambios pequeños con paridad.
+7. Migración CMake, luego Qt 6, en cambios pequeños con paridad:
+   - [x] Aplicación principal con CMake + Ninja en paralelo a qmake, resultados idénticos
+     (ADR 0001).
+   - [ ] Plugins con CMake.
+   - [ ] Retirar qmake.
+   - [ ] Qt 6.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
