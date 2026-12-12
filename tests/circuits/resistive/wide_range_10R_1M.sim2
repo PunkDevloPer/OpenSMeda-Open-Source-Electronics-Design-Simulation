@@ -20,19 +20,19 @@
 
 <item itemtype="Ground" CircId="Ground-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="Ground-10"  />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-11" mainComp="false" Pos="64,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-11" TestTime="1 ms" Expected="9.999800005 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-11" mainComp="false" Pos="64,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-11" TestTime="1 ms" Expected="9.999800005 V" Tolerance="1e-08 V" />
 
 <item itemtype="Node" CircId="Node-12" Pos="128,64" />
 
 <item itemtype="Node" CircId="Node-13" Pos="192,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-14" mainComp="false" Pos="256,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-14" TestTime="1 ms" Expected="9.999600023e-05 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-14" mainComp="false" Pos="256,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-14" TestTime="1 ms" Expected="9.999600023e-05 V" Tolerance="1e-08 V" />
 
 <item itemtype="Node" CircId="Node-15" Pos="320,64" />
 
 <item itemtype="Node" CircId="Node-16" Pos="384,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-17" mainComp="false" Pos="448,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-17" TestTime="1 ms" Expected="9.99860016298e-05 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-17" mainComp="false" Pos="448,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-17" TestTime="1 ms" Expected="9.99860016298e-05 V" Tolerance="1e-08 V" />
 
 <item itemtype="Node" CircId="Node-18" Pos="512,64" />
 

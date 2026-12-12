@@ -1,0 +1,33 @@
+<circuit version="2.1.0-RC1" rev="0" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Rail" CircId="Rail-1" mainComp="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="Rail-1" Voltage="10 V" />
+
+<item itemtype="Resistor" CircId="Resistor-2" mainComp="false" Pos="64,0" rotation="0" hflip="1" vflip="1" label="Resistor-2" Resistance="1 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-3" mainComp="false" Pos="128,64" rotation="0" hflip="1" vflip="1" label="Resistor-3" Resistance="3 kΩ" />
+
+<item itemtype="Ground" CircId="Ground-4" mainComp="false" Pos="128,128" rotation="0" hflip="1" vflip="1" label="Ground-4"  />
+
+<item itemtype="Voltimeter" CircId="Voltimeter-5" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="Voltimeter-5"  />
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Pos="192,128" rotation="0" hflip="1" vflip="1" label="Ground-6"  />
+
+<item itemtype="Node" CircId="Node-7" Pos="128,0" />
+
+<item itemtype="AnalogTest" CircId="AnalogTest-9" mainComp="false" Pos="256,0" rotation="0" hflip="1" vflip="1" label="AnalogTest-9" TestTime="300 ms" Expected="7.49943754131 V" Tolerance="7.5e-09 V" />
+
+<item itemtype="Connector" uid="connector-1" startpinid="Rail-1-outnod" endpinid="Resistor-2-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-2" startpinid="Resistor-2-rPin" endpinid="Node-7-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-3" startpinid="Node-7-1" endpinid="Resistor-3-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-4" startpinid="Node-7-2" endpinid="Voltimeter-5-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-5" startpinid="Resistor-3-rPin" endpinid="Ground-4-Gnd" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-6" startpinid="Voltimeter-5-rPin" endpinid="Ground-6-Gnd" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-7" startpinid="Voltimeter-5-outnod" endpinid="AnalogTest-9-inpin" pointList="0,0,0,0" />
+
+</circuit>

@@ -70,7 +70,9 @@ y `unshare -rn` (sin red).
 | Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
 | Simulación inválida | **PASA**: nodo flotante, matriz singular, interruptor abierto colgando y fuente de corriente abierta producen el diagnóstico `circuitError()`; ningún circuito válido lo produce; dos fuentes ideales unidas con tensiones distintas también lo producen, y dos iguales no |
 | Eventos descartados | **Contados**: `droppedEvents()`; un circuito de prueba debe declararlos. El DAC perdía transiciones con entrada más rápida que su retardo: **corregido** (cola de salidas). 555 auditado: retardo inercial de 10 ns, sin cambios; monoestable 10 kΩ/100 nF dentro de ± 3,5 µs de la teoría |
-| Reloj, MCU blink, UART, persistencia | Sin ejecutar |
+| Reloj digital, biestable, contador | **PASA**: frecuencia a 1e-4, ciclo 50 % (reloj) y 25 % (generador), divisor por 2 y contador de 4 bits |
+| Medidores | **PASA**: amperímetro (ambos sentidos) y voltímetro con referencia exacta a 1e-9 |
+| MCU blink, UART, persistencia | Sin ejecutar |
 
 ## Harness de regresión (primer paso de F1) — corregido y verificado
 Fallos de upstream corregidos (detalle en `MODIFICATIONS.md`):

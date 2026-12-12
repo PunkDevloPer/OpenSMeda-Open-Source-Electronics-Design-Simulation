@@ -5,7 +5,9 @@ References come from exact rational nodal analysis (fractions.Fraction):
 - ideal solution: rails are ideal sources, ground is exactly 0 V
 - parasitic solution: worst-case source model of the engine (IoPin source:
   series resistance <= 1e-7 ohm; Ground output at cero_doub = 1e-9 V)
-Tolerance per node = max(1 uV, 10 * |ideal - parasitic|).
+Tolerance per node = max(1e-9*|V| + 1 pV, 10 * |ideal - parasitic|). The floor is
+relative: double-precision LU on these small, well-scaled systems is far below 1e-9
+relative, and a fixed 1 uV floor was 1 % of a 0.1 mV node.
 
 KVL holds by construction in nodal analysis (one potential per node). KCL is
 checked exactly on the reference, and the script prints the bound on the KCL
@@ -19,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2] / "tests" / "circuits"
 RS = F(1, 10**7)      # worst-case rail/ground series resistance (ohm)
 VGND = F(1, 10**9)    # Ground pin output voltage (cero_doub)
-TOL_MIN = F(1, 10**6)
+def tol_floor(v):
+    return abs(v) / 10**9 + F(1, 10**12)
 
 def solve(nodes, res, rails, rs, vgnd):
     """Nodal analysis. res: [(n1,n2,R)], node 'rail:V' / 'gnd' are sources."""
@@ -101,7 +104,7 @@ def build(name, folder, nodes, res, rails, expect_override=None):
     report = []
     for nd in nodes:
         dev = abs(para[nd] - ideal[nd])
-        tol = max(TOL_MIN, 10 * dev)
+        tol = max(tol_floor(ideal[nd]), 10 * dev)
         exp = ideal[nd] if not expect_override or nd not in expect_override else expect_override[nd]
         tid = item("AnalogTest", {"TestTime": "1 ms", "Expected": f"{fmt(exp, 12)} V",
                                   "Tolerance": f"{fmt(tol, 3)} V"})

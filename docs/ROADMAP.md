@@ -2,12 +2,12 @@
 
 Fases según `AGENTS.md` §6. Son hitos, no fechas.
 
-## F0 — Auditoría y línea base (en curso)
+## F0 — Auditoría y línea base (completada)
 - [x] Checkout upstream fijado (`582f315`), licencias e inventario inicial (`THIRD_PARTY.md`).
 - [x] Mapa de arquitectura y del motor (`ARCHITECTURE.md`).
 - [x] Build reproducible en Debian 13 documentado (`BASELINE.md`); plugins QEMU pendientes.
 - [x] Smoke test: arranque y plugins OK; `-test` ejecutado → no informa (defecto).
-- [ ] Circuitos de referencia mínimos: puerta AND creada (`tests/circuits`); divisor, RC y reloj pendientes de una vía de medición headless.
+- [x] Circuitos de referencia mínimos (ver `tests/circuits/README.md`).
 
 ## F1 — Antes de tocar el motor (orden obligatorio)
 1. **Harness de regresión del núcleo** que no dependa de la ventana:
@@ -20,9 +20,9 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Simulación inválida: diagnóstico `circuitError()` (nodo flotante, pivote nulo)
      con pruebas y comprobación global en el lote.
    - [x] Detectar fuentes ideales en conflicto (`eNode::checkSources`).
-   - [ ] Corriente, diferencia de tensión, tolerancia relativa para nodos de tensión muy
-     baja.
-   - [ ] Más circuitos digitales: biestables, contador, reloj.
+   - [x] Corriente y diferencia de tensión (amperímetro y voltímetro, `meters/`);
+     tolerancia relativa en las redes resistivas.
+   - [x] Digital secuencial: reloj, duty de generador, biestable D, contador de 4 bits.
    - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
      (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.
 2. Pruebas de referencia de AGENTS §7 con tolerancias razonadas (RC: tolerancia derivada

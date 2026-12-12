@@ -18,13 +18,13 @@
 
 <item itemtype="Ground" CircId="Ground-9" mainComp="false" Pos="576,0" rotation="0" hflip="1" vflip="1" label="Ground-9"  />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-10" TestTime="1 ms" Expected="7.85764963033 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-10" TestTime="1 ms" Expected="7.85764963033 V" Tolerance="7.86e-09 V" />
 
 <item itemtype="Node" CircId="Node-11" Pos="64,64" />
 
 <item itemtype="Node" CircId="Node-12" Pos="128,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-13" TestTime="1 ms" Expected="5.17539983039 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-13" TestTime="1 ms" Expected="5.17539983039 V" Tolerance="5.18e-09 V" />
 
 <item itemtype="Node" CircId="Node-14" Pos="256,64" />
 

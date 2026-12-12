@@ -26,25 +26,25 @@
 
 <item itemtype="Resistor" CircId="Resistor-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="Resistor-13" Resistance="10000 Ω" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-14" mainComp="false" Pos="256,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-14" TestTime="1 ms" Expected="2.8515625 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-14" mainComp="false" Pos="256,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-14" TestTime="1 ms" Expected="2.8515625 V" Tolerance="4.3e-09 V" />
 
 <item itemtype="Node" CircId="Node-15" Pos="320,64" />
 
 <item itemtype="Node" CircId="Node-16" Pos="384,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-17" mainComp="false" Pos="448,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-17" TestTime="1 ms" Expected="3.203125 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-17" mainComp="false" Pos="448,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-17" TestTime="1 ms" Expected="3.203125 V" Tolerance="3.58e-09 V" />
 
 <item itemtype="Node" CircId="Node-18" Pos="512,64" />
 
 <item itemtype="Node" CircId="Node-19" Pos="576,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-20" mainComp="false" Pos="0,128" rotation="0" hflip="1" vflip="1" label="AnalogTest-20" TestTime="1 ms" Expected="2.65625 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-20" mainComp="false" Pos="0,128" rotation="0" hflip="1" vflip="1" label="AnalogTest-20" TestTime="1 ms" Expected="2.65625 V" Tolerance="4.7e-09 V" />
 
 <item itemtype="Node" CircId="Node-21" Pos="64,128" />
 
 <item itemtype="Node" CircId="Node-22" Pos="128,128" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-23" mainComp="false" Pos="192,128" rotation="0" hflip="1" vflip="1" label="AnalogTest-23" TestTime="1 ms" Expected="3.4375 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-23" mainComp="false" Pos="192,128" rotation="0" hflip="1" vflip="1" label="AnalogTest-23" TestTime="1 ms" Expected="3.4375 V" Tolerance="3.44e-09 V" />
 
 <item itemtype="Node" CircId="Node-24" Pos="256,128" />
 
