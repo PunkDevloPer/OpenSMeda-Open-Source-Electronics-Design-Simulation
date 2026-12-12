@@ -35,6 +35,11 @@ offscreen y, si `unshare -rn` está disponible, se ejecuta sin red.
 | `events/` | `dac_1us_delay_low_phase.sim2` | Igual, medida a 1000,2 µs = entrada de 999,2 µs | 0 V ± 1 µV, sin descartes (upstream daba 5 V) |
 | `events/` | `dac_10ns_delay_no_drops.sim2` | Igual con retardo 10 ns; medida a 1000,2 µs | 0 V ± 1 µV, sin descartes |
 | `events/` | `mux_analog_100MHz_drops.sim2` | Reloj 100 MHz en la dirección de un mux analógico (retardo fijo 10 ns); se mide el Rail de 5 V | 5 V ± 1 µV y descartes declarados (1000 en 10 µs). La tensión no depende del mux: la prueba vigila el contador |
+| `analog/` | `lm555_monostable_high_1096us.sim2` | 555 monoestable, 10 kΩ y 100 nF, disparo al encender; salida a 1096 µs | 3,7 V ± 1 µV (aún en alto) |
+| `analog/` | `lm555_monostable_low_1103us.sim2` | Igual, salida a 1103 µs | 0 V ± 1 µV (ya en bajo) |
+| `events/` | `lm555_reset_1MHz_before_delay.sim2` | 555 con Trigger a masa y Reset desde reloj de 1 MHz; salida 8 ns tras el flanco de bajada de 1000 µs | 3,7 V ± 1 µV, sin descartes |
+| `events/` | `lm555_reset_1MHz_after_delay.sim2` | Igual, 12 ns tras el flanco | 0 V ± 1 µV: retardo de propagación de 10 ns |
+| `events/` | `lm555_reset_100MHz_rejected.sim2` | Igual con reloj de 100 MHz (semiperiodos de 5 ns) | 3,7 V ± 1 µV y descartes declarados: pulsos más cortos que el retardo rechazados |
 | `negative/` | `mux_drops_undeclared.sim2` | `mux_analog_100MHz_drops` sin `ExpectDropped` | FALLA: descartes inesperados |
 | `negative/` | `bridge_off_by_5uV.sim2` | Puente con B esperado +5 µV (tolerancia 1 µV) | FALLA: demuestra la resolución de 1 µV |
 
@@ -69,7 +74,8 @@ Componente "Analog Test" (categoría Other), propiedades `TestTime` (s), `Expect
 ## Redes resistivas y Kirchhoff
 Los circuitos de `resistive/` (salvo `closed_switch_5V.sim2` y `equal_sources_tied.sim2`, escritos a mano) y
 `negative/bridge_off_by_5uV.sim2` se **generan** con
-`python3 tests/tools/gen_resistive.py`; no se editan a mano.
+`python3 tests/tools/gen_resistive.py`; los `lm555_*` con
+`python3 -I tests/tools/gen_lm555.py`. No se editan a mano.
 - **Referencia exacta:** análisis nodal con aritmética racional (`fractions`). La salida
   del generador lista, por nodo, la tensión, la desviación por parásitos, la tolerancia y la
   cota de KCL.
@@ -127,6 +133,14 @@ comportamiento.
 - **DAC (corregido en este árbol):** con reloj de 1 MHz y retardo de 1 µs, upstream dejaba
   la salida fija en 5 V. Ahora usa la cola de salidas de `IoComponent` (como las puertas):
   cada cambio se aplica exactamente un retardo después y no descarta eventos.
+- **555 (auditado, sin cambios):** mismo patrón con retardo fijo de 10 ns, pero el estado
+  lógico se actualiza al instante y el evento aplica el último. Efecto: un pulso más corto
+  que 10 ns se rechaza y un cambio puede salir hasta 10 ns antes de tiempo. Equivale a un
+  retardo inercial y no afecta al uso normal: el monoestable y el reset a 1 MHz no
+  descartan eventos. Ancho del monoestable: teoría 1099,5 µs (incluye los 10 MΩ que el
+  modelo deja en Descarga); el motor conmuta entre 1100 y 1101 µs por el paso reactivo de
+  1 µs. Ventana de prueba ± 3,5 µs. Sabotajes detectados: retardo de 20 ns y umbral de
+  0,6·Vcc.
 - **Mux analógico:** mismo patrón con retardo fijo de 10 ns; descarta con direcciones de
   más de 50 MHz. No corregido (fuera del uso realista del modelo).
 - `AnalogTest` con `ExpectDropped="true"` declara que el circuito descarta eventos; la
@@ -136,7 +150,7 @@ comportamiento.
   (hilo del solver), porque la simulación sigue corriendo hasta que la GUI informa. Los
   circuitos que solo tienen `TestUnit` usan el valor del momento del informe.
 - Las puertas lógicas (`IoComponent`) usan una cola de salidas e `IoPin` cancela antes de
-  reprogramar: no descartan eventos. Sin auditar: 555 y modelos de
+  reprogramar: no descartan eventos. Sin auditar: modelos de
   `components/micro`.
 - **Sabotaje verificado:** quitar el incremento del contador hace fallar
   `events/mux_analog_100MHz_drops`; volver al DAC de upstream hace fallar
