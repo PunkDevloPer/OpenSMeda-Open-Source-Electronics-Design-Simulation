@@ -13,8 +13,9 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 1. **Harness de regresión del núcleo** que no dependa de la ventana:
    - [x] Corregido `TestUnit`/`BatchTest`; `tests/run_circuit_tests.sh` con controles
      positivo y negativo (ver BASELINE).
-   - [ ] Unidad de prueba **analógica** (tensión en un nodo, en un instante dado, con
-     tolerancia) para automatizar el divisor y el RC sin tocar el solver.
+   - [x] Unidad de prueba analógica `AnalogTest`; divisor y RC automatizados, con una
+     prueba de caracterización del motor.
+   - [ ] Red resistiva (Kirchhoff), corriente, diferencia de tensión, simulación inválida.
    - [ ] Más circuitos digitales: biestables, contador, reloj.
    - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
      (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.

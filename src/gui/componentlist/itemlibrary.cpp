@@ -117,6 +117,7 @@
 #include "switchdip.h"
 #include "thermistor.h"
 #include "testunit.h"
+#include "analogtest.h"
 #include "textcomponent.h"
 #include "touchpad.h"
 #include "transformer.h"
@@ -327,6 +328,7 @@ void ItemLibrary::loadItems()
     addItem( new LibraryItem( QObject::tr("Other"), "", "","Other", nullptr ) );
     addItem( SubPackage::libraryItem() );
     addItem( TestUnit::libraryItem() );
+    addItem( AnalogTest::libraryItem() );
     addItem( Dial::libraryItem() );
 }
 

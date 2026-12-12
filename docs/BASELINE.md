@@ -64,9 +64,9 @@ y `unshare -rn` (sin red).
 ## Pruebas de referencia de AGENTS §7
 | Prueba | Estado |
 |---|---|
-| Divisor 5 V con 2×1 kΩ | Sin ejecutar: no hay vía headless para leer tensiones |
-| RC 1 kΩ / 1 µF | Sin ejecutar (valor esperado con backward Euler y dt = 1 µs: ≈ 3,1597 V) |
-| Puertas lógicas | Circuito creado; resultado no observable (ver arriba) |
+| Divisor 5 V con 2×1 kΩ | **PASA**: medido 2,5 V (esperado 2,5 V ± 1 µV) |
+| RC 1 kΩ / 1 µF | **PASA**: medido 3,16152196 V (analítico 3,160603 V ± 1,5 mV; caracterización 3,161522 V ± 1 µV) |
+| Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
 | Reloj, MCU blink, UART, persistencia, simulación inválida | Sin ejecutar |
 
 ## Harness de regresión (primer paso de F1) — corregido y verificado
@@ -87,9 +87,13 @@ tests/run_circuit_tests.sh
 ```
 El motor (`src/simulator`) no se ha modificado.
 
+Unidad de prueba analógica `AnalogTest` (nueva, ver `tests/circuits/README.md`):
+- El divisor y el RC pasan; las tolerancias se derivan del modelo, no de la observación.
+- 10 de 10 ejecuciones dan valores idénticos.
+- Sabotajes detectados: leer antes de resolver → falla la caracterización; `dt/C` ×1,001
+  en el condensador → fallan el RC analítico y el de caracterización.
+
 Limitaciones que quedan:
-- Solo hay pruebas digitales (TestUnit). No existe una unidad de prueba analógica con
-  tolerancia, así que el divisor y el RC siguen pendientes.
 - `PlotBase::runEvent()` llama a `BatchTest::testCompleted()` desde el hilo del solver
   (carrera preexistente, sin cambiar).
 

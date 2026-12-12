@@ -70,8 +70,15 @@ Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: 
   `runEvent()` de cada `eReactive`.
 - Condensador: `R = dt/C`, `Ieq = V·G` → **Euler implícito (backward Euler)** con paso fijo.
   Bobina: `R = L/dt`. Sin control de error ni paso adaptativo.
-- Consecuencia esperada para RC 1 kΩ/1 µF, 5 V, dt = 1 µs: V(1 ms) = 5·(1−1.001⁻¹⁰⁰⁰) ≈
-  3,1597 V frente a 3,1606 V analítico (−0,03 %). [H, a confirmar con prueba]
+- **Desfase de un paso [V]:** `eReactive::stamp()` deja el condensador como resistencia
+  `dt/C` con `Ieq = 0`, y la primera resolución en t = 0 ya equivale a un paso de Euler
+  implícito. Por eso la tensión en el instante t corresponde a `t/dt + 1` pasos: el estado
+  reactivo va `reaStep` por delante del tiempo de simulación. RC 1 kΩ/1 µF a 1 ms: medido
+  3,16152196 V = 5·(1−1,001⁻¹⁰⁰¹), frente a 3,160603 V analítico (+0,03 %). Lo fija
+  `tests/circuits/analog/rc_*_engine_characterization.sim2`.
+- **Orden de eventos y resolución [V]:** los eventos de un mismo instante se ejecutan
+  antes de `solveCircuit()`, así que un elemento que lee tensiones en su `runEvent()` en T
+  ve la solución de T − paso, no la de T.
 
 ### 2.6 Digital y MCU
 - Lógica: `IoPin` cambia estado ajustando impedancia/tensión de salida; las
