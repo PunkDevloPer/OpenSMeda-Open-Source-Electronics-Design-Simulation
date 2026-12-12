@@ -46,7 +46,8 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      (ADR 0001).
    - [x] Plugins con CMake, símbolos idénticos a qmake (ADR 0002).
    - [x] Qt 6 con CMake (`-DSIMULIDE_QT_MAJOR=6`), resultados idénticos a Qt 5 (ADR 0003).
-   - [ ] Prueba manual de la GUI con Qt 6 y hacerlo el valor por defecto.
+   - [x] Prueba manual de la GUI con Qt 6 (propietario, 2026-12-12): funciona.
+   - [ ] Hacer Qt 6 el valor por defecto de CMake.
    - [ ] Retirar qmake, después de la nueva UI (decisión del propietario).
 
 ## F2 / F3

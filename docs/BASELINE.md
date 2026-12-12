@@ -56,7 +56,7 @@ cmake --build build_qt6
 tests/run_circuit_tests.sh build_qt6/executables/SimulIDE_2.1.0-RC1/simulide
 ```
 - Qt 6.8.2 (Debian 13). App y 6 plugins; resultados de la suite idénticos a Qt 5, valor a
-  valor. 17 avisos de APIs obsoletas en Qt 6. GUI interactiva sin probar. Detalle en
+  valor. 17 avisos de APIs obsoletas en Qt 6. GUI probada a mano en pantalla: funciona. Detalle en
   `docs/adr/0003-qt6.md`.
 
 ## Compilación de los plugins
