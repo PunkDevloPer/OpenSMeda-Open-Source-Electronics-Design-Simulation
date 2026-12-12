@@ -12,7 +12,7 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <QMessageBox>
-#include <QSplitter>
+#include <QDockWidget>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QTextStream>
@@ -118,10 +118,13 @@ MainWindow::MainWindow()
 }
 MainWindow::~MainWindow(){ }
 
+// Version of the saved dock layout: a layout saved by an older version is ignored
+static const int kDockStateVersion = 1;
+
 void MainWindow::hideGui()
 {
-    m_sidepanel->hide();
-    m_editor->hide();
+    m_sideDock->hide();
+    m_editorDock->hide();
     m_circuitW->hideGui();
     Circuit::self()->setAutoBck( -1 );
 }
@@ -148,8 +151,7 @@ void MainWindow::closeEvent( QCloseEvent *event )
 void MainWindow::readSettings()
 {
     restoreGeometry( m_settings->value("geometry" ).toByteArray());
-    restoreState(    m_settings->value("windowState" ).toByteArray());
-    m_mainSplitter->restoreState( m_settings->value("Centralsplitter/geometry").toByteArray());
+    restoreState(    m_settings->value("windowState" ).toByteArray(), kDockStateVersion );
     CircuitWidget::self()->splitter()->restoreState( m_settings->value("Circsplitter/geometry").toByteArray());
 
     m_autoBck = 15;
@@ -172,8 +174,7 @@ void MainWindow::writeSettings()
     m_settings->setValue("fontName",  m_fontName );
     m_settings->setValue("fontScale", m_fontScale );
     m_settings->setValue("geometry",  saveGeometry() );
-    m_settings->setValue("windowState", saveState() );
-    m_settings->setValue("Centralsplitter/geometry", m_mainSplitter->saveState() );
+    m_settings->setValue("windowState", saveState( kDockStateVersion ) );
     m_settings->setValue("Circsplitter/geometry", CircuitWidget::self()->splitter()->saveState() );
     m_settings->setValue( "theme", (int)ThemeManager::self()->theme() );
 
@@ -250,22 +251,11 @@ void MainWindow::setState( QString state )
 
 void MainWindow::createWidgets()
 {
-    QWidget *centralWidget = new QWidget( this );
-    setCentralWidget(centralWidget);
-
-    QGridLayout *baseWidgetLayout = new QGridLayout( centralWidget );
-    baseWidgetLayout->setSpacing( 0 );
-    baseWidgetLayout->setContentsMargins(0, 0, 0, 0);
-
-    m_mainSplitter = new QSplitter( this );
-    m_mainSplitter->setOrientation( Qt::Horizontal );
-
     m_sidepanel = new QTabWidget( this );
     m_sidepanel->setTabPosition( QTabWidget::North );
     m_sidepanel->setIconSize( QSize( 20*m_fontScale, 20*m_fontScale ) );
     //QString fontSize = QString::number( int(11*m_fontScale) );
     //m_sidepanel->tabBar()->setStyleSheet("QTabBar { font-size:"+fontSize+"px; }");
-    m_mainSplitter->addWidget( m_sidepanel );
 
     m_listWidget = new QWidget( this );
     QVBoxLayout* listLayout = new QVBoxLayout( m_listWidget );
@@ -311,14 +301,24 @@ void MainWindow::createWidgets()
     m_sidepanel->setTabToolTip( 1, tr("Libraries") );
     m_sidepanel->setTabToolTip( 2, tr("Files") );
 
-    m_mainSplitter->addWidget( m_circuitW );
+    // Circuit in the center; side panel and editor in docks the user can move, float,
+    // close and reopen from the "Panels" toolbar menu. objectNames key the saved layout.
+    setCentralWidget( m_circuitW );
+
+    m_sideDock = new QDockWidget( tr("Components"), this );
+    m_sideDock->setObjectName("ComponentsDock");
+    m_sideDock->setWidget( m_sidepanel );
+    addDockWidget( Qt::LeftDockWidgetArea, m_sideDock );
 
     m_editor = new EditorWindow( this );
-    m_mainSplitter->addWidget( m_editor );
+    m_editorDock = new QDockWidget( tr("Editor"), this );
+    m_editorDock->setObjectName("EditorDock");
+    m_editorDock->setWidget( m_editor );
+    addDockWidget( Qt::RightDockWidgetArea, m_editorDock );
 
-    baseWidgetLayout->addWidget( m_mainSplitter, 0, 0 );
+    resizeDocks( {m_sideDock, m_editorDock}, {int(250*m_fontScale), int(500*m_fontScale)}, Qt::Horizontal );
 
-    m_mainSplitter->setSizes( {150, 350, 500} );
+    m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
 
     this->showMaximized();
 }

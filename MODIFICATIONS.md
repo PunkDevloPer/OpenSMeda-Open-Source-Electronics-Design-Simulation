@@ -14,6 +14,8 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/{simulator.h,simulator.cpp,circmatrix.cpp,e-node.h}` | Diagnóstico `circuitError()`: pivote (casi) nulo en la LU o nodo aislado sin admitancia → indicador persistente y aviso "Probably Circuit Error". Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | Un circuito falla si `circuitError()` no coincide con lo declarado (`expectCircError`) |
 | 2026-12-12 | `src/components/other/analogtest.{h,cpp}` | Propiedad `ExpectError`: pasa solo si el circuito produce el diagnóstico |
+| 2026-12-13 | `src/mainwindow.{h,cpp}`, `src/gui/circuitwidget/circuitwidget.{h,cpp}` | Paneles acoplables: lienzo central, panel lateral y editor en `QDockWidget`, menú «Panels», disposición guardada con versión |
+| 2026-12-13 | `src/simulator/simulator.cpp`, `src/gui/circuitwidget/updatable.cpp`, `src/components/connectors/socket.cpp` | `Simulator::self()` pasa a nulo al destruirse y los destructores que lo usan lo comprueban: cierre con violación de segmento intermitente (upstream) |
 | 2026-12-12 | `CMakeLists.txt` | Qt 6 como valor por defecto de CMake |
 | 2026-12-12 | `CMakeLists.txt`, `plugins/CMakeLists.txt`, `compiler.{h,cpp}` y depuradores, `audio_out.{h,cpp}`, `setCodec` en 6 archivos, includes, `docs/adr/0003-qt6.md` | Compilación con Qt 6 manteniendo Qt 5 |
 | 2026-12-12 | `plugins/CMakeLists.txt` (nuevo), `CMakeLists.txt`, `docs/adr/0002-cmake-plugins.md` | Plugins con CMake, en paralelo a qmake |

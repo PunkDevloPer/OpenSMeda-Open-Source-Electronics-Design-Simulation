@@ -23,6 +23,13 @@ Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente d
 Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: `-nogui`,
 `-test <carpeta>` (test por lotes), o ruta a `.sim1/.sim2`.
 
+Ventana (`MainWindow`, desde 2026-12-13): `CircuitWidget` es el widget central; el panel
+lateral (`QTabWidget`: componentes, bibliotecas, archivos) y `EditorWindow` van en
+`QDockWidget` (`ComponentsDock`, `EditorDock`). La disposición se guarda en
+`simulide.ini` (`windowState`, versión 1). `-nogui` oculta los paneles y no guarda nada.
+`Simulator::self()` vale nulo tras destruirse el simulador; los objetos que pueden
+sobrevivirle al cerrar (`eElement`, `Updatable`, `Socket`) lo comprueban [V].
+
 ## 2. Motor de simulación [V]
 
 ### 2.1 Modelo de tiempo

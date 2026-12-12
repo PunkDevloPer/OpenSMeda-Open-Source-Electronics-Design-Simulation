@@ -50,6 +50,16 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Qt 6 como valor por defecto de CMake (Qt 5 con `-DSIMULIDE_QT_MAJOR=5`).
    - [ ] Retirar qmake, después de la nueva UI (decisión del propietario).
 
+8. Nueva UI (AGENTS §4 «Experiencia de usuario»), un PR por paso y con la suite como red:
+   - [x] Paneles acoplables: lienzo central; panel lateral (componentes, bibliotecas,
+     archivos) y editor en `QDockWidget`, menú «Panels» para reabrirlos, disposición
+     guardada (versionada). Probado en pantalla con Qt 6 por el propietario (2026-12-13).
+   - [ ] Inspector de propiedades acoplado (reutilizando los editores de `PropDialog`).
+   - [ ] Tema oscuro propio por defecto, con opción clara.
+   - [ ] Barra de simulación con tiempo simulado frente a tiempo real.
+   - [ ] Iconos propios con licencia clara, atajos configurables, traducciones es/en
+     (incluidas las cadenas nuevas «Components», «Editor», «Panels») y HiDPI.
+
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
 

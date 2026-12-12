@@ -200,6 +200,18 @@ void CircuitWidget::createActions()
                    qApp, &QApplication::aboutQt ); // Qt 6 refuses UniqueConnection to a static function
 }
 
+void CircuitWidget::addPanelMenu( const QList<QAction*>& actions ) // Show/hide the main window docks
+{
+    m_panelMenu.addActions( actions );
+
+    m_panelButton = new QToolButton( this );
+    m_panelButton->setToolTip( tr("Panels") );
+    m_panelButton->setMenu( &m_panelMenu );
+    m_panelButton->setIcon( QIcon(":/list.svg") );
+    m_panelButton->setPopupMode( QToolButton::InstantPopup );
+    m_circToolBar.insertWidget( m_infoButtonAct, m_panelButton );
+}
+
 void CircuitWidget::createToolBars()
 {
     m_circToolBar.setObjectName( "m_circToolBar" );
@@ -262,7 +274,7 @@ void CircuitWidget::createToolBars()
     m_infoButton->setMenu( &m_infoMenu );
     m_infoButton->setIcon( QIcon(":/help.svg") );
     m_infoButton->setPopupMode( QToolButton::InstantPopup );
-    m_circToolBar.addWidget( m_infoButton );
+    m_infoButtonAct = m_circToolBar.addWidget( m_infoButton );
     
     m_circToolBar.addSeparator();//..........................
 }
@@ -570,6 +582,7 @@ void CircuitWidget::updateIcons()
 
     m_fileButton->setIcon( ThemeManager::self()->icon(":/lastfiles.svg") );
     m_infoButton->setIcon( ThemeManager::self()->icon(":/help.svg") );
+    if( m_panelButton ) m_panelButton->setIcon( ThemeManager::self()->icon(":/list.svg") );
 
     // Restore power/pause icons based on current simulation state
     ///QString state = powerCircAct->iconText();

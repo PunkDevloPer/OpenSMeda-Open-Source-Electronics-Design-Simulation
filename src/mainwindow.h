@@ -17,6 +17,7 @@ class EditorWindow;
 class FileWidget;
 class Installer;
 class QVBoxLayout;
+class QDockWidget;
 class QLineEdit;
 class QPushButton;
 class QSplitter;
@@ -141,8 +142,9 @@ class MainWindow : public QMainWindow
         FileWidget*    m_fileTree;
         EditorWindow*  m_editor;
         QTabWidget*    m_sidepanel;
-        
-        QSplitter*  m_mainSplitter;
+
+        QDockWidget* m_sideDock;
+        QDockWidget* m_editorDock;
 
  static MainWindow* m_pSelf;
 };
