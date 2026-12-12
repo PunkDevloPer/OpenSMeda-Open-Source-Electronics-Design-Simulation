@@ -9,6 +9,7 @@
 #include <QFile>
 #include <QDebug>
 #include <QMap>
+#include <QPainter>
 
 #include "thememanager.h"
 #include "mainwindow.h"
@@ -117,8 +118,20 @@ uint32_t* ThemeManager::getColorPtr( uint index )
 
 QIcon ThemeManager::icon( QString iconFile )
 {
-    if( m_isDark ) return invertPixmap( QPixmap(iconFile) );
-    else           return QIcon( iconFile );
+    // Monochrome icons take the theme's icon color, rendered at 64 px for HiDPI;
+    // colored icons (simulation state) are kept as they are.
+    QImage image = QIcon( iconFile ).pixmap( 64, 64 ).toImage().convertToFormat( QImage::Format_ARGB32 );
+    for( int y=0; y<image.height(); ++y )
+        for( int x=0; x<image.width(); ++x ){
+            QRgb pixel = image.pixel( x, y );
+            if( qAlpha( pixel ) && !qIsGray( pixel ) ) return QIcon( iconFile );
+        }
+    QPixmap pixmap = QPixmap::fromImage( image );
+    QPainter painter( &pixmap );
+    painter.setCompositionMode( QPainter::CompositionMode_SourceIn );
+    painter.fillRect( pixmap.rect(), QColor( m_isDark ? 0xFFC9CCD3 : 0xFF3B4048 ) );
+    painter.end();
+    return QIcon( pixmap );
 }
 
 QPixmap ThemeManager::invertPixmap( QPixmap pixmap )

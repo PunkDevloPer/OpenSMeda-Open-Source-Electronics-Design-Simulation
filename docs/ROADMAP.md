@@ -58,7 +58,8 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      defecto y claro opcional (`src/gui/theme/ui.qss` + paletas en `ThemeManager`, clave
      `uiTheme`), lienzo con rejilla de puntos, barra plana con la simulación centrada,
      barra de estado (estado, tiempo simulado, velocidad real), consola en grafito.
-   - [ ] Iconos propios con licencia clara (propuesta: Tabler Icons, MIT).
+   - [x] Iconos de la interfaz: Tabler Icons 3.58.0 (MIT), tintados con el color del tema.
+     Los iconos de upstream en `src/icons/mainwindow/` quedan sin usar por la interfaz.
    - [ ] Inspector de propiedades acoplado (reutilizando los editores de `PropDialog`).
    - [ ] Iconos propios con licencia clara, atajos configurables, traducciones es/en
      (incluidas las cadenas nuevas «Components», «Editor», «Panels») y HiDPI.
