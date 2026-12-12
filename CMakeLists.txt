@@ -18,8 +18,9 @@ if( NOT CMAKE_BUILD_TYPE )
     set( CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE )
 endif()
 
-# Qt 5 (default, as qmake) or Qt 6: cmake -DSIMULIDE_QT_MAJOR=6 (docs/adr/0003-qt6.md)
-set( SIMULIDE_QT_MAJOR 5 CACHE STRING "Qt major version: 5 or 6" )
+# Qt 6 (default) or Qt 5, as the qmake build: cmake -DSIMULIDE_QT_MAJOR=5 (docs/adr/0003-qt6.md).
+# Cached: an existing build folder keeps the version it was configured with.
+set( SIMULIDE_QT_MAJOR 6 CACHE STRING "Qt major version: 5 or 6" )
 set_property( CACHE SIMULIDE_QT_MAJOR PROPERTY STRINGS 5 6 )
 
 # Qt 5: same language mode as qmake (CONFIG += c++11 -> -std=gnu++11). Qt 6 needs C++17.

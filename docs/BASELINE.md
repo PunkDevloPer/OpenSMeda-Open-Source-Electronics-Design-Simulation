@@ -38,7 +38,7 @@ cd build_XX && qmake && make -j12
 
 ## Compilación de la aplicación con CMake + Ninja — OK (en paralelo a qmake)
 ```bash
-cmake -S . -B build_cmake -G Ninja
+cmake -S . -B build_cmake -G Ninja -DSIMULIDE_QT_MAJOR=5
 cmake --build build_cmake
 tests/run_circuit_tests.sh build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
 ```
@@ -51,7 +51,7 @@ tests/run_circuit_tests.sh build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
 ## Compilación con Qt 6 (CMake) — OK
 ```bash
 sudo apt-get install -y qt6-base-dev qt6-svg-dev qt6-serialport-dev qt6-multimedia-dev qt6-tools-dev qt6-l10n-tools
-cmake -S . -B build_qt6 -G Ninja -DSIMULIDE_QT_MAJOR=6
+cmake -S . -B build_qt6 -G Ninja     # Qt 6 es el valor por defecto desde 2026-12-12
 cmake --build build_qt6
 tests/run_circuit_tests.sh build_qt6/executables/SimulIDE_2.1.0-RC1/simulide
 ```
