@@ -54,6 +54,13 @@ Compiler::Compiler( CodeEditor* editor, OutPanelText* outPane )
                              , this, &Compiler::toolPath, &Compiler::setToolPath, 0,"path"),
     }, 0} );
 }
+void Compiler::startCommand( QProcess& process, const QString& command )
+{
+    QStringList args = QProcess::splitCommand( command );
+    QString program = args.isEmpty() ? QString() : args.takeFirst(); // Empty: FailedToStart, as Qt 5
+    process.start( program, args );
+}
+
 Compiler::~Compiler(){}
 
 void Compiler::clearCompiler()
@@ -239,7 +246,7 @@ int Compiler::runBuildStep( QString fullCommand )
 {
     m_outPane->appendLine( "Executing:\n"+fullCommand+"\n" );
     m_compProcess.setWorkingDirectory( m_fileDir );
-    m_compProcess.start( fullCommand  );
+    startCommand( m_compProcess, fullCommand );
     m_compProcess.waitForFinished(-1);
 
     return getErrors();
@@ -353,7 +360,7 @@ bool Compiler::checkCommand( QString executable )
     if( QFile::exists( executable ) ) return true;
 
     QProcess check;
-    check.start( executable  );
+    startCommand( check, executable );
     bool started = check.waitForStarted();
     if( started && !check.waitForFinished(1000) ) check.kill();
     check.readAllStandardError();

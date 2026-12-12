@@ -8,8 +8,9 @@
 #include <QCoreApplication>
 #include <QPainter>
 #include <QtMath>
-//#include <QMediaDevices>
-//#include <QAudioSink>
+#if QT_VERSION_MAJOR >= 6
+#include <QMediaDevices>
+#endif
 
 #include "audio_out.h"
 #include "connector.h"
@@ -65,6 +66,36 @@ AudioOut::AudioOut( QString type, QString id )
     m_buzzer = false;
     m_audioOutput = nullptr;
 
+#if QT_VERSION_MAJOR >= 6
+    m_deviceinfo = QMediaDevices::defaultAudioOutput();
+    if( m_deviceinfo.isNull() )
+    {
+        const auto deviceInfos = QMediaDevices::audioOutputs();
+        if( deviceInfos.isEmpty() )
+        {
+            qDebug() <<"   Error: No Audio Output Devices Found at all";
+            qDebug() <<"Check that Qt6 multimedia packages are installed";
+        }else{
+            qDebug() <<"   Error: No default Audio Output Device Found";
+            qDebug() <<"Audio Output Devices available:";
+
+            for( const QAudioDevice &deviceInfo : deviceInfos )
+                qDebug() << "Device name: " << deviceInfo.description();
+        }
+        qDebug() <<" ";
+        return;
+    }
+    m_format = m_deviceinfo.preferredFormat();
+    m_format.setChannelCount( 1 );
+    m_format.setSampleFormat( QAudioFormat::UInt8 );
+
+    if( m_deviceinfo.isFormatSupported( m_format ) )
+        m_audioOutput = new QAudioSink( m_deviceinfo, m_format );
+    else{ // Qt 6 has no nearestFormat(), and runEvent() writes 8-bit samples: no audio
+        qDebug() << "   Error: Audio Output Device does not support 8-bit mono";
+        m_deviceinfo = QAudioDevice();
+    }
+#else
     m_deviceinfo = QAudioDeviceInfo::defaultOutputDevice();
     if( m_deviceinfo.isNull() )
     {
@@ -100,6 +131,7 @@ AudioOut::AudioOut( QString type, QString id )
         qDebug() << m_format.sampleRate() << m_format.channelCount()<<m_format.sampleSize();
     }
     m_audioOutput = new QAudioOutput( m_deviceinfo, m_format );
+#endif
 
     addPropGroup( { tr("Main"), {
         new BoolProp<AudioOut>("Buzzer", tr("Buzzer"), ""
@@ -140,7 +172,12 @@ void AudioOut::stamp()
     if( m_deviceinfo.isNull() ) return;
 
     m_audioBuffer = m_audioOutput->start();
+#if QT_VERSION_MAJOR >= 6
+    // shortcut: QAudioSink has no periodSize(); 10 ms chunks, tune if audio stutters.
+    m_dataSize    = m_format.bytesForDuration( 10000 );
+#else
     m_dataSize    = m_audioOutput->periodSize();
+#endif
     m_dataBuffer.reserve( m_dataSize );
 
     if( m_ePin[0]->isConnected() && m_ePin[1]->isConnected() )

@@ -240,7 +240,9 @@ void RamTable::saveVarSet()
         file.flush();
 
         QTextStream out(&file);
+#if QT_VERSION_MAJOR < 6 // Qt 6 streams are always UTF-8
         out.setCodec("UTF-8");
+#endif
         QApplication::setOverrideCursor(Qt::WaitCursor);
 
         for( int row=0; row<m_numRegs; row++ )

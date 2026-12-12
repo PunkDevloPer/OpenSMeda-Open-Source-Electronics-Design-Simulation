@@ -7,7 +7,14 @@
 
 #pragma once
 
+#include <QtGlobal>
+#if QT_VERSION_MAJOR >= 6
+#include <QAudioDevice>
+#include <QAudioFormat>
+#include <QAudioSink>
+#else
 #include <QAudioOutput>
+#endif
 
 #include "e-resistor.h"
 #include "component.h"
@@ -46,10 +53,15 @@ class AudioOut : public Component, public eResistor
         void updtProperties();
 
     private:
+#if QT_VERSION_MAJOR >= 6
+        QAudioDevice     m_deviceinfo;
+        QAudioFormat     m_format;
+        QAudioSink*      m_audioOutput;
+#else
         QAudioDeviceInfo m_deviceinfo;
         QAudioFormat     m_format;
-
-        QAudioOutput* m_audioOutput;
+        QAudioOutput*    m_audioOutput;
+#endif
         QIODevice*    m_audioBuffer;
         QByteArray    m_dataBuffer;
 

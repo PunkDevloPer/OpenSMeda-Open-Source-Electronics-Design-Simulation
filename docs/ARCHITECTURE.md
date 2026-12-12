@@ -140,7 +140,8 @@ El motor **no es comprobable sin la ventana**:
   ejemplo en el repositorio (solo 6 `.sim2` de placas dentro de `plugins/`).
 
 ## 6. Build [V]
-- qmake + Qt 5 (`SimulIDE.pri`), `CONFIG *= c++11`. Se pide `-Ofast`, pero qmake añade
+- qmake + Qt 5 (`SimulIDE.pri`), `CONFIG *= c++11`. CMake admite además Qt 6 (C++17,
+  `-DSIMULIDE_QT_MAJOR=6`, ADR 0003). Se pide `-Ofast`, pero qmake añade
   `-O2` detrás y lo anula: **sin fast-math** en release [V, `__FAST_MATH__` ausente]. Si
   alguien quita el `-O2`, entraría `-ffast-math`, que rompe la detección de NaN/Inf.
 - El paso `runLrelease` ejecuta `lrelease` y mueve los `.qm` a `resources/qm`.

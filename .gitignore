@@ -17,3 +17,4 @@ plugins/*/build/
 
 # CMake build folder
 build_cmake/
+build_qt6/

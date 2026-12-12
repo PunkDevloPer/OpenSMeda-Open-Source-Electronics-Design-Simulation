@@ -48,6 +48,17 @@ tests/run_circuit_tests.sh build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
 - El mismo build compila los plugins (`<build>/plugins/bin/lib<n>.so`), con tablas de
   símbolos idénticas a las de qmake (`docs/adr/0002-cmake-plugins.md`).
 
+## Compilación con Qt 6 (CMake) — OK
+```bash
+sudo apt-get install -y qt6-base-dev qt6-svg-dev qt6-serialport-dev qt6-multimedia-dev qt6-tools-dev qt6-l10n-tools
+cmake -S . -B build_qt6 -G Ninja -DSIMULIDE_QT_MAJOR=6
+cmake --build build_qt6
+tests/run_circuit_tests.sh build_qt6/executables/SimulIDE_2.1.0-RC1/simulide
+```
+- Qt 6.8.2 (Debian 13). App y 6 plugins; resultados de la suite idénticos a Qt 5, valor a
+  valor. 17 avisos de APIs obsoletas en Qt 6. GUI probada a mano en pantalla: funciona. Detalle en
+  `docs/adr/0003-qt6.md`.
+
 ## Compilación de los plugins
 ```bash
 JOBS=12 bash plugins/<nombre>/build.sh
