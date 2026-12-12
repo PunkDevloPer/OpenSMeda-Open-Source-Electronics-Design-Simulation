@@ -28,8 +28,10 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 2. Pruebas de referencia de AGENTS §7 con tolerancias razonadas (RC: tolerancia derivada
    del error de backward Euler con el paso configurado, no relajada a mano).
 3. Hacer visibles los errores silenciosos ya identificados (sin cambiar la matemática):
-   [x] diagonal nula / nodo flotante → aviso; [ ] evento repetido descartado →
-   contador/aviso.
+   [x] diagonal nula / nodo flotante → aviso; [x] evento repetido descartado →
+   contador (`droppedEvents()`) y declaración obligatoria en las pruebas.
+   [ ] DAC: pierde transiciones si la entrada cambia más rápido que su retardo
+   (`known_defects/dac_1us_delay_lost_transitions`).
 4. Guardado atómico (`QSaveFile`).
 5. Hacer opcional (desactivada por defecto) la comprobación de actualizaciones por red.
 6. Resolver `qemu_linux.qrc` (o excluirlo) para que el build de plugins no se cuelgue.

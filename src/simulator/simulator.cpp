@@ -350,6 +350,7 @@ void Simulator::resetSim()
     m_updtTime = 0;
     m_NLstep   = 0;
     m_circError = false;
+    m_droppedEvents = 0;
     ///m_pauseCirc = false;
     m_simPsPF = 1;
 
@@ -479,6 +480,7 @@ void Simulator::stopSim()
     m_state = SIM_STOPPED;
     if( !m_CircuitFuture.isFinished() ) m_CircuitFuture.waitForFinished();
 
+    if( m_droppedEvents ) qDebug() << "    Warning:" << m_droppedEvents << "repeated events dropped";
     qDebug() << "\n    Simulation Stopped ";
     qDebug() << "\n-------------------------------------------------\n ";
 
@@ -545,7 +547,8 @@ void Simulator::addEventAt( uint64_t time, eElement* el )
     if( m_state < SIM_STARTING ) return;
 
     if( el->eventTime ){
-        m_warning = 200; //
+        m_droppedEvents++;
+        if( m_warning <= 0 ) m_warning = 200; // Don't hide a pending user warning (e.g. circuit error)
         //qDebug() << "Warning: Simulator::addEvent Repeated event"<<el->getId()<<el->eventTime<<time + m_circTime;
         return;
     }

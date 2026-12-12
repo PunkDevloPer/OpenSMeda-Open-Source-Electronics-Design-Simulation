@@ -96,6 +96,10 @@ class MAINMODULE_EXPORT Simulator : public QObject
         // with different voltages on one node). Diagnostic only.
         bool circuitError() { return m_circError; }
 
+        // Since last start: addEvent() calls ignored because the element already had a
+        // pending event (one pending event per element). Diagnostic only.
+        uint64_t droppedEvents() { return m_droppedEvents; }
+
         void addToEnodeList( eNode* nod );
 
         void addToElementList( eElement* el );
@@ -130,6 +134,7 @@ class MAINMODULE_EXPORT Simulator : public QObject
         //inline void stopTimer();
         //inline void initTimer();
         eElement* m_firstEvent;
+        uint64_t m_droppedEvents;
 
 #ifdef DEBUG_EVENTS
         uint64_t m_events;

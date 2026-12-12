@@ -47,6 +47,7 @@ AnalogTest::AnalogTest( QString type, QString id )
     m_armed = false;
     m_done  = false;
     m_expectError = false;
+    m_expectDropped = false;
 
     m_pin.resize( 1 );
     m_pin[0] = m_inPin = new Pin( 180, QPoint(-20, 0 ), id+"-inpin", 0, this );
@@ -65,6 +66,9 @@ AnalogTest::AnalogTest( QString type, QString id )
 
         new BoolProp<AnalogTest>("ExpectError", tr("Expect circuit error"), ""
                                 , this, &AnalogTest::expectError, &AnalogTest::setExpectError ),
+
+        new BoolProp<AnalogTest>("ExpectDropped", tr("Expect dropped events"), ""
+                                , this, &AnalogTest::expectDropped, &AnalogTest::setExpectDropped ),
     }, 0 } );
 }
 AnalogTest::~AnalogTest(){}
@@ -78,6 +82,7 @@ void AnalogTest::stamp()
 
     BatchTest::addTestUnit( this );
     if( m_expectError ) BatchTest::expectCircError();
+    if( m_expectDropped ) BatchTest::expectDropped();
     Simulator::self()->addEvent( m_testTime*1e12, this );
 }
 
@@ -90,6 +95,8 @@ void AnalogTest::runEvent()
         return;
     }
     m_measured = m_inPin->getVoltage();
+    m_circErrorAt = Simulator::self()->circuitError();
+    m_droppedAt   = Simulator::self()->droppedEvents();
     m_done = true;
 }
 
@@ -97,10 +104,11 @@ void AnalogTest::updateStep() // GUI thread
 {
     if( !m_done ) return;
     m_done = false;
+    if( BatchTest::isRunning() ) BatchTest::reportDiagnostics( m_circErrorAt, m_droppedAt );
 
     if( m_expectError ) // The voltage is a placeholder: only the diagnostic matters
     {
-        bool ok = Simulator::self()->circuitError();
+        bool ok = m_circErrorAt;
         qDebug() << idLabel() << (ok ? "Analog test passed:" : "Analog test FAILED:")
                  << "circuit error" << (ok ? "raised" : "NOT raised")
                  << "(placeholder voltage" << QString::number( m_measured, 'g', 9 ) << "V)";
