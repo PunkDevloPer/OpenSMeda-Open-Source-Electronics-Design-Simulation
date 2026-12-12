@@ -2,155 +2,213 @@
 
 ### Open Source Electronics Design & Simulation
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)
-![Language](https://img.shields.io/badge/Language-C%2B%2B-00599C?logo=cplusplus)
-![Framework](https://img.shields.io/badge/Framework-Qt-41CD52?logo=qt&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Early_Development-orange)
+[![Licencia](https://img.shields.io/badge/Licencia-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+![Linux](https://img.shields.io/badge/Plataforma-Linux-FCC624?logo=linux&logoColor=black)
+![C++](https://img.shields.io/badge/Lenguaje-C%2B%2B-00599C?logo=cplusplus)
+![Qt](https://img.shields.io/badge/Framework-Qt-41CD52?logo=qt&logoColor=white)
+![Estado](https://img.shields.io/badge/Estado-En_desarrollo-orange)
 
-## Overview
+## Acerca del proyecto
 
-**OpenSMeda** is a free and open-source electronics design
-and simulation environment focused on performance,
-extensibility and accessibility.
+**OpenSMeda** es una plataforma libre y de código abierto
+para el diseño electrónico y la simulación de circuitos,
+orientada al rendimiento, la extensibilidad y la facilidad de uso.
 
-Based on the SimulIDE project, OpenSMeda aims to evolve
-into a modern electronics engineering platform combining
-real-time circuit simulation, embedded systems development,
-virtual instrumentation and electronic design automation.
+Nace como un fork de SimulIDE con el objetivo de evolucionar
+hacia un entorno moderno de ingeniería electrónica que integre
+simulación de circuitos en tiempo real, desarrollo de sistemas
+embebidos, instrumentación virtual y automatización del
+diseño electrónico (EDA).
 
-Our goal is to provide a powerful, native and open
-electronics laboratory for Linux users, engineers,
-developers, students and electronics enthusiasts.
+Nuestro objetivo es construir un laboratorio electrónico
+virtual, potente y nativo para Linux, destinado a ingenieros,
+desarrolladores, estudiantes y aficionados a la electrónica.
 
-## Project Philosophy
+## Filosofía del proyecto
 
-- Free and open-source software.
-- Linux-first development.
-- Native performance and low resource consumption.
-- Modern and intuitive user interface.
-- Accurate and reproducible simulation.
-- Modular and extensible architecture.
-- Community-driven development.
-- No mandatory cloud services.
-- No proprietary subscription requirements.
+- Software libre y de código abierto.
+- Linux como plataforma principal.
+- Alto rendimiento y bajo consumo de recursos.
+- Interfaz moderna, intuitiva y personalizable.
+- Simulación precisa y reproducible.
+- Arquitectura modular y extensible.
+- Desarrollo impulsado por la comunidad.
+- Sin servicios obligatorios en la nube.
+- Sin suscripciones propietarias.
+- Independencia tecnológica.
 
-## Current Features
+## Características actuales
 
-Inherited from SimulIDE:
+Funcionalidades heredadas de SimulIDE:
 
-- Real-time analog and digital circuit simulation.
-- Interactive schematic editor.
-- Electronic component libraries.
-- PIC, AVR and Arduino simulation.
-- Embedded firmware debugging.
-- Virtual oscilloscope.
-- Logic analyzer.
-- Serial monitor.
-- Custom components and subcircuits.
-- Integrated code editor.
-- Breakpoints and register inspection.
+- Simulación de circuitos analógicos y digitales en tiempo real.
+- Editor interactivo de esquemáticos.
+- Bibliotecas de componentes electrónicos.
+- Simulación de PIC, AVR y Arduino.
+- Depuración de firmware.
+- Osciloscopio virtual.
+- Analizador lógico.
+- Monitor de puerto serie.
+- Componentes personalizados.
+- Creación de subcircuitos.
+- Editor de código integrado.
+- Puntos de interrupción e inspección de registros.
 
-## Development Roadmap
+## Hoja de ruta
 
-### Phase 1 — Foundation
+### Fase 1 — Fundamentos
 
-- [ ] Audit the original SimulIDE architecture.
-- [ ] Establish a reproducible Linux build.
-- [ ] Implement OpenSMeda branding.
-- [ ] Establish automated testing.
-- [ ] Document the simulation engine.
-- [ ] Improve code organization and maintainability.
+- [ ] Auditar la arquitectura original de SimulIDE.
+- [ ] Establecer una compilación reproducible en Linux.
+- [ ] Implementar la identidad visual de OpenSMeda.
+- [ ] Documentar el motor de simulación.
+- [ ] Establecer pruebas automatizadas.
+- [ ] Mejorar la organización del código.
+- [ ] Preparar una arquitectura modular.
 
-### Phase 2 — Modern User Interface
+### Fase 2 — Modernización de la interfaz
 
-- [ ] Migrate to Qt 6.
-- [ ] Introduce a modern visual design system.
-- [ ] Dark and light themes.
-- [ ] Improved schematic editor.
-- [ ] Dockable and customizable panels.
-- [ ] Enhanced component search.
-- [ ] Multiple project tabs.
-- [ ] Improved virtual instruments.
+- [ ] Migración a Qt 6.
+- [ ] Implementación de un sistema de diseño propio.
+- [ ] Temas oscuro y claro.
+- [ ] Iconografía vectorial SVG.
+- [ ] Paneles acoplables y personalizables.
+- [ ] Modernización del editor de esquemáticos.
+- [ ] Buscador avanzado de componentes.
+- [ ] Gestión de múltiples proyectos mediante pestañas.
+- [ ] Modernización de instrumentos virtuales.
+- [ ] Soporte para pantallas de alta resolución.
+- [ ] Soporte para múltiples monitores.
 
-### Phase 3 — Simulation Engine
+### Fase 3 — Motor de simulación
 
-- [ ] Further decouple simulation logic from the UI.
-- [ ] Improve simulation accuracy and stability.
-- [ ] Introduce a headless simulation mode.
-- [ ] Evaluate ngspice integration.
-- [ ] Evaluate Rust for future core development.
-- [ ] Improve mixed-signal simulation.
-- [ ] Establish electrical simulation benchmarks.
+- [ ] Desacoplar el motor de la interfaz gráfica.
+- [ ] Mejorar la precisión y estabilidad numérica.
+- [ ] Simulación sin interfaz gráfica (headless).
+- [ ] Evaluar la integración con ngspice.
+- [ ] Evaluar Rust para la evolución futura del núcleo.
+- [ ] Mejorar la simulación de señales mixtas.
+- [ ] Optimizar el rendimiento y consumo de memoria.
+- [ ] Implementar pruebas comparativas de simulación.
+- [ ] Mejorar el sistema de gestión de eventos.
 
-### Phase 4 — Component Ecosystem
+### Fase 4 — Bibliotecas de componentes
 
-- [ ] Extensible component library architecture.
-- [ ] Integrated library manager.
-- [ ] SPICE model import.
-- [ ] Community component repositories.
-- [ ] Component development SDK.
-- [ ] Component model validation tools.
-- [ ] KiCad symbol and footprint interoperability.
+- [ ] Sistema extensible de componentes electrónicos.
+- [ ] Gestor integrado de bibliotecas.
+- [ ] Importación de modelos SPICE.
+- [ ] Repositorios comunitarios de componentes.
+- [ ] Editor de componentes personalizados.
+- [ ] SDK para desarrolladores.
+- [ ] Gestión de versiones de bibliotecas.
+- [ ] Validación automática de modelos eléctricos.
+- [ ] Compatibilidad con símbolos y huellas de KiCad.
+- [ ] Documentación técnica de componentes.
 
-### Phase 5 — Embedded Systems
+### Fase 5 — Sistemas embebidos
 
-- [ ] Expand existing microcontroller support.
-- [ ] Evaluate ESP32 and ESP32-S3 simulation.
-- [ ] Evaluate STM32 simulation.
-- [ ] Improve UART, SPI and I2C simulation.
-- [ ] Extend virtual sensor and peripheral libraries.
-- [ ] Improve firmware debugging tools.
+- [ ] Ampliar el soporte de microcontroladores existentes.
+- [ ] Evaluar la simulación de ESP32.
+- [ ] Evaluar la simulación de ESP32-S3.
+- [ ] Evaluar la simulación de STM32.
+- [ ] Mejorar la simulación de UART, SPI e I2C.
+- [ ] Ampliar las bibliotecas de sensores y periféricos.
+- [ ] Mejorar las herramientas de depuración.
+- [ ] Integración con herramientas externas de desarrollo.
 
-### Phase 6 — Automation and EDA Integration
+### Fase 6 — Instrumentación virtual
 
-- [ ] Python API.
-- [ ] Command-line interface.
-- [ ] Model Context Protocol (MCP) server.
-- [ ] Automated circuit generation and testing.
-- [ ] KiCad integration.
-- [ ] Native Linux application packages.
+- [ ] Osciloscopio avanzado multicanal.
+- [ ] Analizador lógico avanzado.
+- [ ] Generador de funciones.
+- [ ] Multímetro digital.
+- [ ] Analizador de espectro.
+- [ ] Fuentes de alimentación configurables.
+- [ ] Exportación de mediciones.
+- [ ] Captura y almacenamiento de señales.
+- [ ] Evaluar la integración con instrumentos físicos.
 
-## Technology Stack
+### Fase 7 — Automatización e integración
 
-| Component | Technology |
+- [ ] API de automatización.
+- [ ] API para Python.
+- [ ] Interfaz de línea de comandos (CLI).
+- [ ] Servidor Model Context Protocol (MCP).
+- [ ] Integración con agentes de inteligencia artificial.
+- [ ] Generación automatizada de circuitos.
+- [ ] Pruebas automatizadas de diseños electrónicos.
+- [ ] Integración con KiCad.
+- [ ] Evaluar herramientas propias de diseño PCB.
+
+### Fase 8 — Distribución
+
+- [ ] Paquetes DEB.
+- [ ] AppImage.
+- [ ] Flatpak.
+- [ ] Integración continua (CI/CD).
+- [ ] Compilaciones automatizadas.
+- [ ] Documentación para usuarios y desarrolladores.
+- [ ] Evaluar compatibilidad con Windows y otras plataformas.
+
+## Tecnologías
+
+| Componente | Tecnología |
 |---|---|
-| Application | C++ |
-| Graphical interface | Qt |
-| Target UI framework | Qt 6 |
-| Current simulation engine | SimulIDE |
-| Planned SPICE backend | ngspice |
-| Potential future core | Rust |
-| Automation | Python |
-| AI integration | MCP |
-| Build system | qmake / planned CMake |
-| License | GNU AGPL-3.0 |
+| Lenguaje principal | C++ |
+| Interfaz gráfica | Qt |
+| Framework gráfico objetivo | Qt 6 |
+| Motor de simulación actual | SimulIDE |
+| Backend SPICE previsto | ngspice |
+| Evolución potencial del núcleo | Rust |
+| Automatización | Python |
+| Integración con IA | MCP |
+| Sistema de compilación | qmake / futuro CMake |
+| Plataforma principal | Linux |
+| Licencia | GNU AGPL-3.0 |
 
-## Building from Source
+## Compilación desde el código fuente
 
-### Requirements
+### Dependencias
 
-- C++ compiler
-- Make
-- Qt 5 development packages
-- Qt SVG
-- Qt Multimedia
-- Qt Serial Port
-- qmake
+Actualmente, OpenSMeda conserva las dependencias originales
+de SimulIDE hasta completar y validar la migración a Qt 6.
 
-Qt 5 remains the current build framework until the
-Qt 6 migration is completed and validated.
+- Compilador C++.
+- Make.
+- Qt 5 Core.
+- Qt 5 GUI.
+- Qt 5 XML.
+- Qt 5 Widgets.
+- Qt 5 Concurrent.
+- Qt 5 SVG.
+- Qt 5 Multimedia.
+- Qt 5 Serial Port.
+- qmake.
 
-### Compilation
+### Instalación de dependencias en Debian
 
-Clone the repository:
+```bash
+sudo apt update
+
+sudo apt install \
+    build-essential \
+    git \
+    qtbase5-dev \
+    qt5-qmake \
+    libqt5svg5-dev \
+    qtmultimedia5-dev \
+    libqt5serialport5-dev
+```
+
+### Clonar el repositorio
 
 ```bash
 git clone https://github.com/PunkDevloPer/OpenSMeda-Open-Source-Electronics-Design-Simulation.git
+
 cd OpenSMeda-Open-Source-Electronics-Design-Simulation
 ```
 
-Build the application:
+### Compilar
 
 ```bash
 cd build_XX
@@ -158,71 +216,77 @@ qmake
 make -j$(nproc)
 ```
 
-The compiled application and its required resources
-will be available in the `build_XX/executables/` directory.
+Los archivos compilados estarán disponibles en:
 
-During early development, build directory and executable
-names may retain their original SimulIDE identifiers.
+```text
+build_XX/executables/
+```
 
-## Contributing
+Durante las primeras etapas del desarrollo, algunos
+directorios y ejecutables podrán conservar los nombres
+originales de SimulIDE.
 
-Contributions are welcome!
+## Contribuciones
 
-You can contribute through:
+¡Todas las contribuciones son bienvenidas!
 
-- C++ and Qt development.
-- Circuit simulation research.
-- Electronic component modeling.
-- User interface design.
-- Documentation and translations.
-- Bug reports.
-- Automated testing.
-- Performance optimization.
+Puedes colaborar en las siguientes áreas:
 
-Please document your changes and respect the licensing
-requirements of the project and its dependencies.
+- Desarrollo en C++ y Qt.
+- Investigación de motores de simulación.
+- Desarrollo de componentes electrónicos.
+- Programación de sistemas embebidos.
+- Diseño de interfaces gráficas.
+- Documentación técnica.
+- Traducciones.
+- Optimización del rendimiento.
+- Pruebas automatizadas.
+- Reporte y corrección de errores.
 
-Development agents and contributors should follow the
-project guidelines in `AGENTS.md` when available.
+Los desarrolladores y agentes de inteligencia artificial
+deberán seguir las directrices establecidas en `AGENTS.md`,
+cuando esté disponible.
 
-## Project Status
+## Estado del proyecto
 
-OpenSMeda is currently in early development.
+OpenSMeda se encuentra actualmente en una etapa temprana
+de desarrollo.
 
-The existing simulation capabilities are inherited from
-SimulIDE. Features listed in the roadmap are planned
-objectives, not necessarily implemented functionality.
+Las características actuales proceden de SimulIDE.
+Las funcionalidades descritas en la hoja de ruta representan
+objetivos futuros y no necesariamente funciones implementadas.
 
-Stability, accuracy and maintainability take priority
-over the number of available features.
+La estabilidad, la precisión y la mantenibilidad tienen
+prioridad sobre la cantidad de funcionalidades.
 
-## Credits
+## Créditos y reconocimientos
 
-OpenSMeda is an independent fork of
+OpenSMeda es un fork independiente de
 [SimulIDE](https://github.com/Arcachofo/SimulIDE-dev),
-originally developed by Santiago González Rodríguez.
+desarrollado originalmente por Santiago González Rodríguez.
 
-The original project history, copyright notices,
-license information and contributor credits are preserved.
+Se conservan el historial original del proyecto, los avisos
+de copyright, las licencias y los créditos de sus colaboradores.
 
-- [Original SimulIDE Repository](https://github.com/Arcachofo/SimulIDE-dev)
-- [SimulIDE Official Website](https://simulide.com/)
-- [OpenSMeda Modifications](MODIFICATIONS.md)
+- [Repositorio original de SimulIDE](https://github.com/Arcachofo/SimulIDE-dev)
+- [Sitio web oficial de SimulIDE](https://simulide.com/)
+- [Modificaciones de OpenSMeda](MODIFICATIONS.md)
 
-OpenSMeda is not affiliated with or endorsed by the
-original SimulIDE project.
+OpenSMeda es un proyecto independiente y no está afiliado
+oficialmente con el equipo original de SimulIDE.
 
-## License
+## Licencia
 
-OpenSMeda is free and open-source software distributed
-under the GNU Affero General Public License v3.0
-(AGPL-3.0), subject to the license notices of inherited
-code and third-party dependencies.
+OpenSMeda es software libre distribuido bajo los términos
+de la licencia GNU Affero General Public License v3.0
+(AGPL-3.0), respetando las licencias y avisos del código
+original y de sus dependencias.
 
-See [COPYING](COPYING) for the complete license text.
+Consulta el archivo [COPYING](COPYING) para obtener
+el texto completo de la licencia.
 
 ---
 
 **OpenSMeda — Open Source Electronics Design & Simulation**
 
-Built for engineers, makers and the open-source community.
+Desarrollado para la comunidad, por la comunidad.
