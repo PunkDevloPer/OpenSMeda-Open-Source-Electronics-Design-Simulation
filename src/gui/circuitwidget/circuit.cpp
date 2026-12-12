@@ -1221,17 +1221,18 @@ void Circuit::drawBackground( QPainter* painter, const QRectF &rect )
     int scnEndY = scnStrY+rect.height()+32;
     if( scnEndY > endy ) scnEndY = endy;
 
-    for( int i=4; i<endx; i+=8 ){
-        if( i > scnEndX && -i < scnStrX) break;
-        if(  i < scnEndX ) painter->drawLine( i, scnStrY, i, scnEndY );
-        if( -i > scnStrX ) painter->drawLine(-i, scnStrY,-i, scnEndY );
-    }
-    for( int i=4; i<endy; i+=8 ){
-        if( i > scnEndY && -i < scnStrY) break;
-        if( i < scnEndY ) painter->drawLine( scnStrX, i, scnEndX, i);
-        if(-i > scnStrY ) painter->drawLine( scnStrX,-i, scnEndX,-i);
-    }
-    QPen pen( QColor( 60, 60, 70 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
+    // Dot grid at the same snap points as the old line grid: x,y = 4 + 8*n (and negatives)
+    QPen dotPen( QColor( *m_foreground ), 1.5, Qt::SolidLine, Qt::RoundCap );
+    dotPen.setCosmetic( true ); // Same dot size at any zoom
+    painter->setPen( dotPen );
+    auto firstGrid = []( int v ){ int r = ((v-4)%8+8)%8; return r ? v+8-r : v; }; // First 4+8n >= v
+    QVector<QPointF> dots;
+    for( int x = firstGrid( scnStrX ); x <= scnEndX; x += 8 )
+        for( int y = firstGrid( scnStrY ); y <= scnEndY; y += 8 )
+            dots.append( QPointF( x, y ) );
+    painter->drawPoints( dots.data(), dots.size() );
+
+    QPen pen( QColor( *m_foreground ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     painter->setPen( pen );
     painter->setBrush( Qt::transparent );
     painter->drawRect( m_scenerect );

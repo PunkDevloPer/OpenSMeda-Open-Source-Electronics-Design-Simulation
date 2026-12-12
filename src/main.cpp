@@ -96,6 +96,21 @@ int main( int argc, char *argv[] )
             window.hideGui();
             noGui = true;
         }
+        else if( arg == "-screenshot" ) // Save an image of the window and quit (docs, UI smoke test)
+        {
+            i++;
+            if( i >= argc ){
+                qDebug() <<"ERROR: missing argument for"<< arg;
+                break;
+            }
+            QString file = QString::fromStdString( argv[i] );
+            window.showNormal();
+            window.resize( 1440, 900 );
+            QTimer::singleShot( 1500, &window, [&window, file](){
+                bool ok = window.grab().save( file );
+                if( !ok ) qDebug() <<"ERROR: can't save screenshot"<< file;
+                QCoreApplication::exit( ok ? 0 : 1 ); } );
+        }
         else if( arg == "-test" )
         {
             i++;

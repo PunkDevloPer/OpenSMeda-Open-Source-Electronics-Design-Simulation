@@ -18,8 +18,8 @@ OutPanelText::OutPanelText( QWidget* parent )
     m_highlighter = new OutHighlighter( document() );
 
     QPalette p;
-    p.setColor( QPalette::Base, QColor( 35, 30, 60 ) );
-    p.setColor( QPalette::Text, QColor( 190, 190, 150) );
+    p.setColor( QPalette::Base, QColor( 0x12, 0x14, 0x18 ) ); // Console: dark in both themes,
+    p.setColor( QPalette::Text, QColor( 0xC9, 0xCC, 0xD3 ) ); // its highlight colors need it
     setPalette(p);
     
     QFont font;

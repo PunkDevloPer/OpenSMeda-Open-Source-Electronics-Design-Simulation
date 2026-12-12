@@ -13,6 +13,8 @@
 #include <QGuiApplication>
 #include <QMessageBox>
 #include <QDockWidget>
+#include <QStatusBar>
+#include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QTextStream>
@@ -29,6 +31,7 @@
 #include "filewidget.h"
 #include "installer.h"
 #include "thememanager.h"
+#include "infowidget.h"
 #include "utils.h"
 
 MainWindow* MainWindow::m_pSelf = nullptr;
@@ -125,6 +128,7 @@ void MainWindow::hideGui()
 {
     m_sideDock->hide();
     m_editorDock->hide();
+    statusBar()->hide();
     m_circuitW->hideGui();
     Circuit::self()->setAutoBck( -1 );
 }
@@ -162,8 +166,8 @@ void MainWindow::readSettings()
     // "autoUpdt"=1 on every exit, so it does not reflect a choice.
     m_autoUpdt = m_settings->value("netUpdateCheck", 0 ).toInt();
 
-    Theme theme = Theme::Light;
-    if ( m_settings->contains("theme") ) theme = (Theme)m_settings->value("theme").toInt();
+    // Dark by default. New key: upstream saved "theme" on every exit, so it is no choice.
+    Theme theme = (Theme)m_settings->value("uiTheme", (int)Theme::Dark ).toInt();
     ThemeManager::self()->setTheme( theme );
 }
 
@@ -176,7 +180,7 @@ void MainWindow::writeSettings()
     m_settings->setValue("geometry",  saveGeometry() );
     m_settings->setValue("windowState", saveState( kDockStateVersion ) );
     m_settings->setValue("Circsplitter/geometry", CircuitWidget::self()->splitter()->saveState() );
-    m_settings->setValue( "theme", (int)ThemeManager::self()->theme() );
+    m_settings->setValue( "uiTheme", (int)ThemeManager::self()->theme() );
 
     m_installer->writeSettings();
     ComponentList::self()->writeSettings();
@@ -308,6 +312,7 @@ void MainWindow::createWidgets()
     m_sideDock = new QDockWidget( tr("Components"), this );
     m_sideDock->setObjectName("ComponentsDock");
     m_sideDock->setWidget( m_sidepanel );
+    m_sidepanel->setMinimumWidth( 200*m_fontScale ); // Readable component names
     addDockWidget( Qt::LeftDockWidgetArea, m_sideDock );
 
     m_editor = new EditorWindow( this );
@@ -319,6 +324,11 @@ void MainWindow::createWidgets()
     resizeDocks( {m_sideDock, m_editorDock}, {int(250*m_fontScale), int(500*m_fontScale)}, Qt::Horizontal );
 
     m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
+
+    statusBar()->setSizeGripEnabled( false );
+    statusBar()->addWidget( m_circuitW->msgLabel() );
+    statusBar()->addWidget( InfoWidget::self()->statusTime() );
+    statusBar()->addWidget( InfoWidget::self()->statusSpeed() );
 
     this->showMaximized();
 }

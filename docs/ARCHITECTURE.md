@@ -21,7 +21,13 @@ Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente d
 | `build_XX/` | — | `SimulIDE_Build.pro` → incluye `SimulIDE.pri` | Build |
 
 Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: `-nogui`,
-`-test <carpeta>` (test por lotes), o ruta a `.sim1/.sim2`.
+`-test <carpeta>` (test por lotes), `-screenshot <png>` (guarda la ventana a 1440×900 y
+sale; funciona con `QT_QPA_PLATFORM=offscreen`), o ruta a `.sim1/.sim2`.
+
+Tema: `ThemeManager` define los colores de cada modo (oscuro por defecto, clave
+`uiTheme` en `simulide.ini`), la paleta Qt y los colores del lienzo, y aplica
+`src/gui/theme/ui.qss` sustituyendo sus marcadores `@nombre@`. Las formas son las mismas
+en los dos modos.
 
 Ventana (`MainWindow`, desde 2026-12-13): `CircuitWidget` es el widget central; el panel
 lateral (`QTabWidget`: componentes, bibliotecas, archivos) y `EditorWindow` van en

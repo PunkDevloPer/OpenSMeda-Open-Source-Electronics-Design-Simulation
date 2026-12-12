@@ -54,6 +54,7 @@ class CircuitWidget : public QWidget
         QSplitter* splitter() { return m_mainSplitter; }
 
         void addPanelMenu( const QList<QAction*>& actions );
+        QLabel* msgLabel() { return m_msgLabel; } // Simulation state, shown in the status bar
         QSplitter* panelSplitter() { return m_panelSplitter; }
         
     public slots:

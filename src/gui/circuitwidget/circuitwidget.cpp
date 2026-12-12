@@ -86,7 +86,7 @@ CircuitWidget::CircuitWidget( QWidget *parent  )
     font.setPixelSize( 14*scale );
     m_msgLabel = new QLabel( this );
     m_msgLabel->setFont( font );
-    m_msgLabel->setMaximumSize( 200*scale, 20*scale );
+    m_msgLabel->setMaximumHeight( 20*scale );
 
     createActions();
     updateRecentFileActions();
@@ -212,19 +212,18 @@ void CircuitWidget::addPanelMenu( const QList<QAction*>& actions ) // Show/hide 
     m_circToolBar.insertWidget( m_infoButtonAct, m_panelButton );
 }
 
-void CircuitWidget::createToolBars()
+void CircuitWidget::createToolBars() // Files and view on the left, simulation centered, app on the right
 {
     m_circToolBar.setObjectName( "m_circToolBar" );
 
     double fs = MainWindow::self()->fontScale()*20;
     m_circToolBar.setIconSize( QSize( fs, fs ) );
 
-    m_circToolBar.addAction( settAppAct );
-    QWidget* spacer = new QWidget();
-    spacer->setFixedWidth( 15 );
-    m_circToolBar.addWidget( spacer );
-    m_circToolBar.addSeparator();//..........................
-
+    auto addSpacer = [this](){
+        QWidget* spacer = new QWidget( this );
+        spacer->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Preferred );
+        m_circToolBar.addWidget( spacer );
+    };
     for( int i=0; i<MaxRecentFiles; i++ ) m_fileMenu.addAction( recentFileActs[i] );
     m_fileButton = new QToolButton( this );
     m_fileButton->setToolTip( tr("Last Circuits") );
@@ -234,36 +233,19 @@ void CircuitWidget::createToolBars()
     m_circToolBar.addWidget( m_fileButton );
 
     m_circToolBar.addAction( newCircAct );
-
     m_circToolBar.addAction( openCircAct );
     m_circToolBar.addAction( saveCircAct );
     m_circToolBar.addAction( saveCircAsAct );
-    spacer = new QWidget();
-    spacer->setFixedWidth( 15 );
-    m_circToolBar.addWidget( spacer );
     m_circToolBar.addSeparator();//..........................
 
     m_circToolBar.addAction( zoomFitAct );
     m_circToolBar.addAction( zoomSelAct );
     m_circToolBar.addAction( zoomOneAct );
-    spacer = new QWidget();
-    spacer->setFixedWidth( 20 );
-    m_circToolBar.addWidget( spacer );
-    m_circToolBar.addSeparator();//..........................
 
+    addSpacer();
     m_circToolBar.addAction( powerCircAct );
     m_circToolBar.addAction( pauseSimAct );
-    m_circToolBar.addSeparator();//..........................
-
-    spacer = new QWidget();
-    spacer->setFixedWidth( 15 );
-    m_circToolBar.addWidget( spacer );
-    m_circToolBar.addWidget( m_msgLabel );
-
-    spacer = new QWidget( this );
-    spacer->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Preferred );
-    spacer->setVisible( true );
-    m_circToolBar.addWidget( spacer );
+    addSpacer();
 
     m_infoMenu.addAction( infoAct );
     m_infoMenu.addAction( aboutAct );
@@ -275,8 +257,7 @@ void CircuitWidget::createToolBars()
     m_infoButton->setIcon( QIcon(":/help.svg") );
     m_infoButton->setPopupMode( QToolButton::InstantPopup );
     m_infoButtonAct = m_circToolBar.addWidget( m_infoButton );
-    
-    m_circToolBar.addSeparator();//..........................
+    m_circToolBar.addAction( settAppAct );
 }
 
 bool CircuitWidget::newCircuit()
@@ -529,12 +510,13 @@ void CircuitWidget::setError( QString error )
 
 void CircuitWidget::setMsg( QString msg, int type )
 {
-    if     ( type == 0 ) m_msgLabel->setStyleSheet("QLabel { background-color: lightgreen; color: black;  font-weight: bold;}");
-    else if( type == 1 ) m_msgLabel->setStyleSheet("QLabel { background-color: orange;     color: white;  font-weight: bold;}");
-    else if( type == 2 ) m_msgLabel->setStyleSheet("QLabel { background-color: red;        color: yellow; font-weight: bold;}");
-    else if( type == 3 ) m_msgLabel->setStyleSheet("QLabel { background-color: blue;       color: white;  font-weight: bold;}");
-    else if( type == 4 ) m_msgLabel->setStyleSheet("QLabel { background-color: lightblue;  color: black;  font-weight: bold;}");
-    m_msgLabel->setText( "   "+msg+"   " );
+    // Status pill: 0 running, 1 stopped/paused, 2 error/warning, 3 debug paused, 4 debug running
+    static const char* colors[5][2] = { {"#1D9E75","#FFFFFF"}, {"#5F6670","#FFFFFF"}, {"#E24B4A","#FFFFFF"},
+                                        {"#185FA5","#FFFFFF"}, {"#378ADD","#FFFFFF"} };
+    if( type < 0 || type > 4 ) type = 1;
+    m_msgLabel->setStyleSheet( QString("QLabel { background-color: %1; color: %2; border-radius: 6px; padding: 1px 8px; }")
+                               .arg( colors[type][0] ).arg( colors[type][1] ) );
+    m_msgLabel->setText( msg.trimmed() );
 }
 
 void CircuitWidget::updateRecentFiles()

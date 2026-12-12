@@ -54,9 +54,12 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Paneles acoplables: lienzo central; panel lateral (componentes, bibliotecas,
      archivos) y editor en `QDockWidget`, menú «Panels» para reabrirlos, disposición
      guardada (versionada). Probado en pantalla con Qt 6 por el propietario (2026-12-13).
+   - [x] Aspecto moderno (adelantado a petición del propietario): tema oscuro propio por
+     defecto y claro opcional (`src/gui/theme/ui.qss` + paletas en `ThemeManager`, clave
+     `uiTheme`), lienzo con rejilla de puntos, barra plana con la simulación centrada,
+     barra de estado (estado, tiempo simulado, velocidad real), consola en grafito.
+   - [ ] Iconos propios con licencia clara (propuesta: Tabler Icons, MIT).
    - [ ] Inspector de propiedades acoplado (reutilizando los editores de `PropDialog`).
-   - [ ] Tema oscuro propio por defecto, con opción clara.
-   - [ ] Barra de simulación con tiempo simulado frente a tiempo real.
    - [ ] Iconos propios con licencia clara, atajos configurables, traducciones es/en
      (incluidas las cadenas nuevas «Components», «Editor», «Panels») y HiDPI.
 

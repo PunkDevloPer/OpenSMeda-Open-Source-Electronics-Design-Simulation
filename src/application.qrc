@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
     
+        <file alias="ui.qss">../src/gui/theme/ui.qss</file>
         <file alias="Ubuntu-R.ttf">../resources/fonts/Ubuntu-R.ttf</file>
         <file alias="Ubuntu-B.ttf">../resources/fonts/Ubuntu-B.ttf</file>
         <file alias="UbuntuMono-B.ttf">../resources/fonts/UbuntuMono-B.ttf</file>
