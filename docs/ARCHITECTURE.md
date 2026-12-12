@@ -155,5 +155,5 @@ El motor **no es comprobable sin la ventana**:
 ## 7. Incertidumbres abiertas
 - Comportamiento real de los ejemplos MCU (sin firmware de referencia en repo).
 - Exactitud de BJT/MOSFET/JFET frente a ngspice: sin medir.
-- Qué otros modelos (555, `components/micro`) pierden transiciones por
+- Qué modelos de `components/micro` pierden transiciones por
   eventos descartados.

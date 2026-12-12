@@ -1,0 +1,77 @@
+<circuit version="2.1.0-RC1" rev="0" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Rail" CircId="Rail-1" mainComp="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="Rail-1" Voltage="5 V" />
+
+<item itemtype="Ground" CircId="Ground-2" mainComp="false" Pos="0,320" rotation="0" hflip="1" vflip="1" label="Ground-2"  />
+
+<item itemtype="Lm555" CircId="Lm555-3" mainComp="false" Pos="160,160" rotation="0" hflip="1" vflip="1" label="Lm555-3"  />
+
+<item itemtype="Resistor" CircId="Resistor-4" mainComp="false" Pos="256,64" rotation="0" hflip="1" vflip="1" label="Resistor-4" Resistance="10 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-5" mainComp="false" Pos="96,64" rotation="0" hflip="1" vflip="1" label="Resistor-5" Resistance="10 kΩ" />
+
+<item itemtype="Capacitor" CircId="Capacitor-6" mainComp="false" Pos="256,256" rotation="0" hflip="1" vflip="1" label="Capacitor-6" Capacitance="100 nF" />
+
+<item itemtype="Capacitor" CircId="Capacitor-7" mainComp="false" Pos="96,256" rotation="0" hflip="1" vflip="1" label="Capacitor-7" Capacitance="1 nF" />
+
+<item itemtype="Node" CircId="Node-10" Pos="0,32" />
+
+<item itemtype="Node" CircId="Node-11" Pos="32,32" />
+
+<item itemtype="Node" CircId="Node-12" Pos="64,32" />
+
+<item itemtype="Node" CircId="Node-13" Pos="96,32" />
+
+<item itemtype="Node" CircId="Node-14" Pos="128,32" />
+
+<item itemtype="Node" CircId="Node-15" Pos="160,32" />
+
+<item itemtype="Node" CircId="Node-16" Pos="192,32" />
+
+<item itemtype="Node" CircId="Node-17" Pos="224,32" />
+
+<item itemtype="AnalogTest" CircId="AnalogTest-30" mainComp="false" Pos="400,160" rotation="0" hflip="1" vflip="1" label="AnalogTest-30" TestTime="1096 µs" Expected="3.7 V" Tolerance="1 µV" />
+
+<item itemtype="Connector" uid="connector-1" startpinid="Rail-1-outnod" endpinid="Node-10-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-2" startpinid="Node-10-1" endpinid="Lm555-3-ePin7" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-3" startpinid="Node-10-2" endpinid="Node-11-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-4" startpinid="Node-11-1" endpinid="Lm555-3-ePin3" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-5" startpinid="Node-11-2" endpinid="Node-12-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-6" startpinid="Node-12-1" endpinid="Resistor-4-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-7" startpinid="Node-12-2" endpinid="Resistor-5-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-8" startpinid="Resistor-4-rPin" endpinid="Node-13-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-9" startpinid="Node-13-1" endpinid="Lm555-3-ePin5" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-10" startpinid="Node-13-2" endpinid="Node-14-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-11" startpinid="Node-14-1" endpinid="Lm555-3-ePin6" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-12" startpinid="Node-14-2" endpinid="Capacitor-6-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-13" startpinid="Resistor-5-rPin" endpinid="Node-15-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-14" startpinid="Node-15-1" endpinid="Lm555-3-ePin1" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-15" startpinid="Node-15-2" endpinid="Capacitor-7-lPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-16" startpinid="Lm555-3-ePin0" endpinid="Node-16-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-17" startpinid="Node-16-1" endpinid="Capacitor-6-rPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-18" startpinid="Node-16-2" endpinid="Node-17-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-19" startpinid="Node-17-1" endpinid="Capacitor-7-rPin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-20" startpinid="Node-17-2" endpinid="Ground-2-Gnd" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-21" startpinid="Lm555-3-ePin2" endpinid="AnalogTest-30-inpin" pointList="0,0,0,0" />
+
+</circuit>
