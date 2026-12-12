@@ -24,12 +24,13 @@ offscreen y, si `unshare -rn` está disponible, se ejecuta sin red.
 | `invalid/` | `floating_loop_singular.sim2` | Lazo de 2 nodos sin referencia: matriz singular | diagnóstico → PASA |
 | `invalid/` | `open_switch_dangling.sim2` | Rail → interruptor abierto → nodo colgando | diagnóstico → PASA |
 | `invalid/` | `current_source_open.sim2` | Fuente de corriente de 1 mA en circuito abierto | diagnóstico → PASA |
+| `invalid/` | `source_conflict_5V_3V.sim2` | Fuentes de 5 V y 3 V unidas (el motor da 4 V) | diagnóstico → PASA |
+| `resistive/` | `equal_sources_tied.sim2` | Dos rails de 5 V unidos y dos masas unidas, 1 kΩ | 5 V ± 1 µV, sin diagnóstico (falso positivo descartado) |
 | `digital/` | `and2_truth_ok.sim2` | TestUnit recorre las 4 combinaciones de una AND de 2 entradas; tabla `0,0,0,1` | PASA |
 | `negative/` | `and2_truth_wrong.sim2` | La misma AND con la tabla incorrecta `0,0,0,0` | FALLA |
 | `negative/` | `no_test_units.sim2` | Circuito sin unidades de prueba | FALLA ("no test units") |
 | `negative/` | `divider_wrong_expected.sim2` | Divisor esperando 2,6 V | FALLA |
 | `negative/` | `floating_node_undeclared.sim2` | Nodo flotante sin `ExpectError` | FALLA: diagnóstico inesperado |
-| `known_defects/` | `source_conflict_5V_3V.sim2` | Fuentes de 5 V y 3 V unidas; el motor da 4 V | FALLA hoy (xfail estricto): el conflicto no se detecta |
 | `negative/` | `bridge_off_by_5uV.sim2` | Puente con B esperado +5 µV (tolerancia 1 µV) | FALLA: demuestra la resolución de 1 µV |
 
 Cada carpeta que no sea `negative/` ni `known_defects/` debe salir con 0. Cada circuito de
@@ -61,7 +62,7 @@ Componente "Analog Test" (categoría Other), propiedades `TestTime` (s), `Expect
   ampliando la tolerancia.**
 
 ## Redes resistivas y Kirchhoff
-Los circuitos de `resistive/` (salvo `closed_switch_5V.sim2`, escrito a mano) y
+Los circuitos de `resistive/` (salvo `closed_switch_5V.sim2` y `equal_sources_tied.sim2`, escritos a mano) y
 `negative/bridge_off_by_5uV.sim2` se **generan** con
 `python3 tests/tools/gen_resistive.py`; no se editan a mano.
 - **Referencia exacta:** análisis nodal con aritmética racional (`fractions`). La salida
@@ -84,10 +85,14 @@ Los circuitos de `resistive/` (salvo `closed_switch_5V.sim2`, escrito a mano) y
 
 ## Simulación inválida
 El motor marca `Simulator::circuitError()` cuando la tensión de un nodo queda
-**indeterminada** y se le asigna un valor de relleno (0 V):
+**indeterminada** (se le asigna un valor de relleno, 0 V) o **sobredeterminada**:
 - nodo aislado sin ninguna conexión de admitancia (`CircMatrix::analyze`);
 - pivote nulo o casi nulo en la LU, |pivote| ≤ 1e-12·|diagonal original|
-  (`CircMatrix::luSolve`): grupo flotante o nodo colgado tras un interruptor abierto.
+  (`CircMatrix::luSolve`): grupo flotante o nodo colgado tras un interruptor abierto;
+- dos o más fuentes ideales en el mismo nodo con tensiones distintas en más de 1 µV
+  (`eNode::checkSources`, en cada `stampMatrix`). Fuente ideal = conexión a la masa
+  interna con admitancia ≥ 1e6 S (≤ 1 µΩ); su tensión es corriente Norton / admitancia.
+  Cubre Rail, Ground, fuentes fijas y salidas IoPin (puertas, pines de MCU en salida).
 
 Los cálculos no cambian (los valores medidos son idénticos bit a bit a los de antes); solo
 se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error".
@@ -98,9 +103,13 @@ se añade el diagnóstico, que también muestra el aviso existente "Probably Cir
   que no aparezcan datos inventados.
 - **Sabotaje verificado:** desactivar la comprobación de `luSolve` hace fallar
   `invalid/`; desactivar la de `analyze` hace fallar `invalid/` y el control
-  `negative/floating_node_undeclared`.
-- **No se detecta todavía:** dos fuentes ideales en conflicto (para el motor es un sistema
-  bien planteado: media ponderada de los Norton). Queda en `known_defects/`.
+  `negative/floating_node_undeclared`; desactivar `checkSources` hace fallar
+  `invalid/source_conflict_5V_3V`.
+- **Límites de `checkSources`:** el umbral de 1e6 S es un criterio de diagnóstico, no del
+  modelo: una fuente con resistencia interna > 1 µΩ no cuenta como ideal. Dos salidas
+  digitales unidas en estados distintos se marcan (es un cortocircuito real). Las
+  fuentes conectadas a través de un componente (no en el mismo nodo) no se comparan.
+- `known_defects/` queda vacía; el script la sigue admitiendo.
 - **Falsos positivos posibles:** cualquier nodo con tensión realmente indefinida (p. ej. un
   cable que solo cuelga de un interruptor abierto) muestra el aviso. Con interruptores
   cerrados, o abiertos pero con otra referencia (LED, entrada IoPin), no aparece. Los

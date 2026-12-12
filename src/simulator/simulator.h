@@ -92,7 +92,8 @@ class MAINMODULE_EXPORT Simulator : public QObject
         inline void notCorverged() { m_converged = false; }
 
         // Sticky since last start: a node voltage was undetermined (floating node or
-        // singular matrix) and was set to a placeholder value. Diagnostic only.
+        // singular matrix, set to a placeholder value) or over-determined (ideal sources
+        // with different voltages on one node). Diagnostic only.
         bool circuitError() { return m_circError; }
 
         void addToEnodeList( eNode* nod );

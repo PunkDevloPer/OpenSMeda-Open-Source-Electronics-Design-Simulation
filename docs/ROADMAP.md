@@ -19,7 +19,7 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      `tests/tools/gen_resistive.py`).
    - [x] Simulación inválida: diagnóstico `circuitError()` (nodo flotante, pivote nulo)
      con pruebas y comprobación global en el lote.
-   - [ ] Detectar fuentes ideales en conflicto (`known_defects/source_conflict_5V_3V`).
+   - [x] Detectar fuentes ideales en conflicto (`eNode::checkSources`).
    - [ ] Corriente, diferencia de tensión, tolerancia relativa para nodos de tensión muy
      baja.
    - [ ] Más circuitos digitales: biestables, contador, reloj.
