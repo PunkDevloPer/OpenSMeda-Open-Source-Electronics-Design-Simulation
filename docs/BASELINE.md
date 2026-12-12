@@ -44,7 +44,9 @@ tests/run_circuit_tests.sh build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
 ```
 - cmake 3.31.6, ninja (Debian 13). 70 s, los mismos 17 avisos que qmake.
 - Resultados de la suite idénticos a los del binario de qmake, valor a valor. Detalle y
-  decisión en `docs/adr/0001-cmake-build.md`. Los plugins siguen con qmake.
+  decisión en `docs/adr/0001-cmake-build.md`.
+- El mismo build compila los plugins (`<build>/plugins/bin/lib<n>.so`), con tablas de
+  símbolos idénticas a las de qmake (`docs/adr/0002-cmake-plugins.md`).
 
 ## Compilación de los plugins
 ```bash
@@ -52,7 +54,7 @@ JOBS=12 bash plugins/<nombre>/build.sh
 ```
 | Plugin | Resultado |
 |---|---|
-| avr, pic, i51, mcs65, z80, testplugin | OK, 0 avisos, `plugins/<n>/build/bin/lib<n>.so` |
+| avr, pic, i51, mcs65, z80, testplugin | OK, `plugins/<n>/build/bin/lib<n>.so`. En build limpio, 5 avisos `-Wmaybe-uninitialized` en avr (`avradc.cpp`, `avrtimer.cpp`); el «0 avisos» anterior venía de un build incremental |
 | stm32, espressif | **OMITIDOS**: dependen de archivos que genera el paso de preparación de QEMU de upstream (`scripts/stage-qemu.sh`, no publicado): `resources/qemu_linux.qrc`, el binario QEMU, las ROM y `bin/esp32/esp32.efuse` (espressif) y `src/stm32assets.h` (stm32). Su `build.sh` lista lo que falta y sale con 77 |
 
 Upstream: la falta de `qemu_linux.qrc` hacía que qmake regenerase el Makefile en un
@@ -68,7 +70,7 @@ y `unshare -rn` (sin red).
 | Comprobación | Resultado |
 |---|---|
 | Arranque `-nogui` | OK, sigue en ejecución hasta el `timeout` |
-| Carga de plugins (copiados a `$XDG_DATA_HOME/simulide/data`) | OK: libavr, libi51, libmcs65, libpic, libz80 y sus conjuntos de componentes |
+| Carga de plugins (copiados a `$XDG_DATA_HOME/simulide/data`) | OK: libavr, libi51, libmcs65, libpic, libz80 y sus conjuntos de componentes (también los `.so` de CMake en el binario de CMake) |
 | Conexión de red al arrancar | **No** (corregido): upstream contactaba con `simulide.com` a los 5 s. Ahora solo si el usuario activa «Check for updates at start» (`netUpdateCheck=1`); un `autoUpdt=1` heredado de upstream no cuenta. Verificado arrancando la GUI con configuración limpia, con `autoUpdt=1` y con `netUpdateCheck=1` |
 | Circuitos de placa (6 `.sim2`) | Sin probar: los 6 son STM32/ESP y dependen de los plugins QEMU, que no compilan |
 | `-test` con AND 2 entradas, versión upstream sin cambios | Carga, crea 9 eElements y 3 eNodes, simula y se detiene. **No informa ni de PASA ni de FALLA** y no termina, tanto con la tabla correcta como con la incorrecta |

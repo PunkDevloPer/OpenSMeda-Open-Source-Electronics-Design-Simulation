@@ -147,7 +147,8 @@ El motor **no es comprobable sin la ventana**:
 - Plugins: `plugins/build_plugins.sh` → cada `plugins/<n>/build.sh` (salida en
   `plugins/<n>/build/bin`). `stm32` y `espressif` dependen de archivos de
   la preparación de QEMU de upstream que no están en el repositorio [V]; se omiten (exit
-  77 en su `build.sh`) en vez de colgar qmake.
+  77 en su `build.sh`) en vez de colgar qmake. Con CMake: `plugins/CMakeLists.txt`,
+  salida en `<build>/plugins/bin` (ADR 0002).
 - Los plugins se cargan desde `$XDG_DATA_HOME/simulide/data`, la carpeta de usuario o las
   carpetas del instalador (`ComponentList::LoadCompSetAt`), no desde la carpeta del
   ejecutable [V].
