@@ -66,6 +66,7 @@ y `unshare -rn` (sin red).
 |---|---|
 | Divisor 5 V con 2×1 kΩ | **PASA**: medido 2,5 V (esperado 2,5 V ± 1 µV) |
 | RC 1 kΩ / 1 µF | **PASA**: medido 3,16152196 V (analítico 3,160603 V ± 1,5 mV; caracterización 3,161522 V ± 1 µV) |
+| Red resistiva / Kirchhoff | **PASA**: 4 redes, 11 nodos, todos ± 1 µV de la solución racional exacta (puente, DAC R-2R, dos fuentes, 10 Ω–1 MΩ); KCL acotado por tol·ΣG; 10 de 10 ejecuciones idénticas; sabotaje del solver detectado |
 | Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
 | Reloj, MCU blink, UART, persistencia, simulación inválida | Sin ejecutar |
 

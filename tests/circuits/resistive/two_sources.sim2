@@ -1,0 +1,61 @@
+<circuit version="2.1.0-RC1" rev="0" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Resistor" CircId="Resistor-1" mainComp="false" Pos="64,0" rotation="0" hflip="1" vflip="1" label="Resistor-1" Resistance="1000 Ω" />
+
+<item itemtype="Rail" CircId="Rail-2" mainComp="false" Pos="128,0" rotation="0" hflip="1" vflip="1" label="Rail-2" Voltage="12 V" />
+
+<item itemtype="Resistor" CircId="Resistor-3" mainComp="false" Pos="192,0" rotation="0" hflip="1" vflip="1" label="Resistor-3" Resistance="2200 Ω" />
+
+<item itemtype="Ground" CircId="Ground-4" mainComp="false" Pos="256,0" rotation="0" hflip="1" vflip="1" label="Ground-4"  />
+
+<item itemtype="Resistor" CircId="Resistor-5" mainComp="false" Pos="320,0" rotation="0" hflip="1" vflip="1" label="Resistor-5" Resistance="4700 Ω" />
+
+<item itemtype="Resistor" CircId="Resistor-6" mainComp="false" Pos="384,0" rotation="0" hflip="1" vflip="1" label="Resistor-6" Resistance="3300 Ω" />
+
+<item itemtype="Rail" CircId="Rail-7" mainComp="false" Pos="448,0" rotation="0" hflip="1" vflip="1" label="Rail-7" Voltage="5 V" />
+
+<item itemtype="Resistor" CircId="Resistor-8" mainComp="false" Pos="512,0" rotation="0" hflip="1" vflip="1" label="Resistor-8" Resistance="10000 Ω" />
+
+<item itemtype="Ground" CircId="Ground-9" mainComp="false" Pos="576,0" rotation="0" hflip="1" vflip="1" label="Ground-9"  />
+
+<item itemtype="AnalogTest" CircId="AnalogTest-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-10" TestTime="1 ms" Expected="7.85764963033 V" Tolerance="1e-06 V" />
+
+<item itemtype="Node" CircId="Node-11" Pos="64,64" />
+
+<item itemtype="Node" CircId="Node-12" Pos="128,64" />
+
+<item itemtype="AnalogTest" CircId="AnalogTest-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-13" TestTime="1 ms" Expected="5.17539983039 V" Tolerance="1e-06 V" />
+
+<item itemtype="Node" CircId="Node-14" Pos="256,64" />
+
+<item itemtype="Node" CircId="Node-15" Pos="320,64" />
+
+<item itemtype="Connector" uid="connector-1" startpinid="Resistor-1-lPin" endpinid="Rail-2-outnod" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-2" startpinid="Resistor-3-rPin" endpinid="Ground-4-Gnd" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-3" startpinid="Resistor-6-lPin" endpinid="Rail-7-outnod" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-4" startpinid="Resistor-8-rPin" endpinid="Ground-9-Gnd" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-5" startpinid="Resistor-1-rPin" endpinid="Node-11-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-6" startpinid="Resistor-3-lPin" endpinid="Node-11-1" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-7" startpinid="Node-11-2" endpinid="Node-12-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-8" startpinid="Resistor-5-lPin" endpinid="Node-12-1" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-9" startpinid="Node-12-2" endpinid="AnalogTest-10-inpin" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-10" startpinid="Resistor-5-rPin" endpinid="Node-14-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-11" startpinid="Resistor-6-rPin" endpinid="Node-14-1" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-12" startpinid="Node-14-2" endpinid="Node-15-0" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-13" startpinid="Resistor-8-lPin" endpinid="Node-15-1" pointList="0,0,0,0" />
+
+<item itemtype="Connector" uid="connector-14" startpinid="Node-15-2" endpinid="AnalogTest-13-inpin" pointList="0,0,0,0" />
+
+</circuit>

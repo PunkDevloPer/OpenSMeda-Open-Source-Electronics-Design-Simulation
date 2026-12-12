@@ -95,7 +95,7 @@ void AnalogTest::updateStep() // GUI thread
     bool ok = qFabs( m_measured-m_expected ) <= m_tolerance; // NaN fails
     qDebug() << idLabel() << (ok ? "Analog test passed:" : "Analog test FAILED:")
              << "measured" << QString::number( m_measured, 'g', 9 ) << "V"
-             << "expected" << m_expected << "V ±" << m_tolerance << "V"
+             << "expected" << QString::number( m_expected, 'g', 9 ) << "V ±" << m_tolerance << "V"
              << "at" << m_testTime << "s";
 
     if( BatchTest::isRunning() ) BatchTest::testCompleted( this, ok );
