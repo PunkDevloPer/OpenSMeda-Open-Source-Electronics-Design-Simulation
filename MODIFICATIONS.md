@@ -14,6 +14,7 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/{simulator.h,simulator.cpp,circmatrix.cpp,e-node.h}` | Diagnóstico `circuitError()`: pivote (casi) nulo en la LU o nodo aislado sin admitancia → indicador persistente y aviso "Probably Circuit Error". Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | Un circuito falla si `circuitError()` no coincide con lo declarado (`expectCircError`) |
 | 2026-12-12 | `src/components/other/analogtest.{h,cpp}` | Propiedad `ExpectError`: pasa solo si el circuito produce el diagnóstico |
+| 2026-12-12 | `plugins/CMakeLists.txt` (nuevo), `CMakeLists.txt`, `docs/adr/0002-cmake-plugins.md` | Plugins con CMake, en paralelo a qmake |
 | 2026-12-12 | `CMakeLists.txt` (nuevo), `docs/adr/0001-cmake-build.md` | Build de la aplicación con CMake + Ninja, en paralelo a qmake |
 | 2026-12-12 | `plugins/{stm32,espressif}/*.pro`, `plugins/{stm32,espressif}/build.sh`, `plugins/build_plugins.sh` | El `.qrc` de QEMU solo se incluye si existe (antes: bucle infinito de qmake); los plugins QEMU se omiten (exit 77) si faltan los archivos preparados |
 | 2026-12-12 | `src/mainwindow.cpp` | Comprobación de actualizaciones al arrancar desactivada por defecto; nueva clave `netUpdateCheck` (la antigua `autoUpdt` se guardaba siempre a 1) |

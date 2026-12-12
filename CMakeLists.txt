@@ -3,7 +3,7 @@
 #
 # CMake build of the main application, kept in parallel with the qmake build
 # (build_XX/SimulIDE_Build.pro + SimulIDE.pri) until parity is proven. See
-# docs/adr/0001-cmake-build.md. Plugins still build with qmake.
+# docs/adr/0001-cmake-build.md. Plugins: plugins/CMakeLists.txt (ADR 0002).
 #
 #   cmake -S . -B build_cmake -G Ninja
 #   cmake --build build_cmake
@@ -67,7 +67,8 @@ if( CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64" )
     target_sources( simulide PRIVATE src/angel/src/as_callfunc_arm64_gcc.S )
 endif()
 
-target_include_directories( simulide PRIVATE
+# Host include dirs, also used by the plugins built against the host sources
+set( HOST_INCLUDE_DIRS
     src
     src/components
     src/components/active
@@ -123,6 +124,8 @@ target_include_directories( simulide PRIVATE
     src/angel/include
     src/angel/JIT
     src/angel/src )
+list( TRANSFORM HOST_INCLUDE_DIRS PREPEND ${CMAKE_SOURCE_DIR}/ )
+target_include_directories( simulide PRIVATE ${HOST_INCLUDE_DIRS} )
 
 # Same build stamps as qmake (they make builds non-reproducible, kept for parity)
 string( TIMESTAMP REV_NO "%y%m%d" )
@@ -134,7 +137,7 @@ target_compile_definitions( simulide PRIVATE
     QT_NO_DEBUG
     _REENTRANT )
 
-target_compile_options( simulide PRIVATE
+set( HOST_COMPILE_OPTIONS
     -Wall -Wextra
     -Wno-unused-parameter
     -Wno-implicit-fallthrough
@@ -142,6 +145,7 @@ target_compile_options( simulide PRIVATE
     -Wno-cast-function-type   # AngelScript
     -Wno-deprecated-copy      # AngelScript
     -Wno-invalid-offsetof )   # AngelScript
+target_compile_options( simulide PRIVATE ${HOST_COMPILE_OPTIONS} )
 
 target_link_libraries( simulide PRIVATE
     Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Svg Qt5::Xml Qt5::Concurrent
@@ -158,3 +162,8 @@ endif()
 
 set_target_properties( simulide PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/executables/${TARGET_NAME} )
+
+option( SIMULIDE_BUILD_PLUGINS "Build the MCU plugins" ON )
+if( SIMULIDE_BUILD_PLUGINS )
+    add_subdirectory( plugins )
+endif()

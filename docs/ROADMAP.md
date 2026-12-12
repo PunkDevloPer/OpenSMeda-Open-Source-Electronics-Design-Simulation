@@ -44,7 +44,7 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 7. Migración CMake, luego Qt 6, en cambios pequeños con paridad:
    - [x] Aplicación principal con CMake + Ninja en paralelo a qmake, resultados idénticos
      (ADR 0001).
-   - [ ] Plugins con CMake.
+   - [x] Plugins con CMake, símbolos idénticos a qmake (ADR 0002).
    - [ ] Retirar qmake.
    - [ ] Qt 6.
 
