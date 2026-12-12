@@ -153,6 +153,10 @@ El motor **no es comprobable sin la ventana**:
   Qt Multimedia (2). Migración = F1, tras paridad.
 
 ## 7. Incertidumbres abiertas
+- Reproducibilidad: los biestables (`FlipFlopBase::stamp`) arrancan en un estado
+  aleatorio con `std::rand()` sin semilla [V]; el resultado depende del historial del
+  proceso. Decidir si fijar una semilla por simulación.
+- Los medidores calculan su lectura en el hilo de la GUI, sin sincronización con el solver.
 - Comportamiento real de los ejemplos MCU (sin firmware de referencia en repo).
 - Exactitud de BJT/MOSFET/JFET frente a ngspice: sin medir.
 - Qué modelos de `components/micro` pierden transiciones por

@@ -18,13 +18,13 @@
 
 <item itemtype="Resistor" CircId="Resistor-9" mainComp="false" Pos="576,0" rotation="0" hflip="1" vflip="1" label="Resistor-9" Resistance="5000 Ω" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-10" TestTime="1 ms" Expected="7.41176470588 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-10" mainComp="false" Pos="0,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-10" TestTime="1 ms" Expected="7.41176470588 V" Tolerance="7.41e-09 V" />
 
 <item itemtype="Node" CircId="Node-11" Pos="64,64" />
 
 <item itemtype="Node" CircId="Node-12" Pos="128,64" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-13" TestTime="1 ms" Expected="6.82352941176 V" Tolerance="1e-06 V" />
+<item itemtype="AnalogTest" CircId="AnalogTest-13" mainComp="false" Pos="192,64" rotation="0" hflip="1" vflip="1" label="AnalogTest-13" TestTime="1 ms" Expected="6.82352941176 V" Tolerance="6.82e-09 V" />
 
 <item itemtype="Node" CircId="Node-14" Pos="256,64" />
 
