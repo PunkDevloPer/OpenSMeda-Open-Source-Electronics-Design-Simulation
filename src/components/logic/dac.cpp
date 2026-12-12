@@ -6,6 +6,7 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <math.h>
+#include <climits>
 
 #include "dac.h"
 #include "itemlibrary.h"
@@ -68,22 +69,42 @@ void DAC::stamp()
     for( uint i=0; i<m_inpPin.size(); ++i ) m_inpPin[i]->changeCallBack( this );
 
     m_outPin[0]->setOutState( true );
-    m_val = -1;
+    m_outValue = UINT_MAX; // First input change always reaches the output
+    while( !m_outQueue.empty()  ) m_outQueue.pop();
+    while( !m_timeQueue.empty() ) m_timeQueue.pop();
 }
 
 void DAC::voltChanged()
 {
-    m_val = 0;
+    uint val = 0;
 
     for( uint i=0; i<m_inpPin.size(); ++i )
-        if( m_inpPin[i]->getInpState() ) m_val += pow( 2, i );
+        if( m_inpPin[i]->getInpState() ) val += 1<<i;
 
-    Simulator::self()->addEvent( m_delayBase*m_delayMult, this );
+    // Queue every change with its own due time: one pending event per element, so
+    // re-scheduling would drop changes faster than the delay (lost transitions)
+    if( m_outQueue.empty() )
+    {
+        if( val == m_outValue ) return;
+        Simulator::self()->addEvent( m_delayBase*m_delayMult, this );
+    }else{
+        if( val == m_outQueue.back() ) return;
+        m_timeQueue.push( Simulator::self()->circTime()+m_delayBase*m_delayMult );
+    }
+    m_outQueue.push( val );
 }
 
 void DAC::runEvent()
 {
-    double v = m_maxVolt*m_val/m_maxValue;
+    m_outValue = m_outQueue.front();
+    m_outQueue.pop();
+
+    if( !m_timeQueue.empty() ) // Next queued change
+    {
+        Simulator::self()->addEvent( m_timeQueue.front()-Simulator::self()->circTime(), this );
+        m_timeQueue.pop();
+    }
+    double v = m_maxVolt*m_outValue/m_maxValue;
 
     m_outPin[0]->setOutHighV( v );
     m_outPin[0]->setOutState( true );

@@ -14,6 +14,7 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/{simulator.h,simulator.cpp,circmatrix.cpp,e-node.h}` | Diagnóstico `circuitError()`: pivote (casi) nulo en la LU o nodo aislado sin admitancia → indicador persistente y aviso "Probably Circuit Error". Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | Un circuito falla si `circuitError()` no coincide con lo declarado (`expectCircError`) |
 | 2026-12-12 | `src/components/other/analogtest.{h,cpp}` | Propiedad `ExpectError`: pasa solo si el circuito produce el diagnóstico |
+| 2026-12-12 | `src/components/logic/dac.{h,cpp}` | Salida retardada con la cola de `IoComponent`: ya no pierde transiciones cuando la entrada cambia más rápido que el retardo |
 | 2026-12-12 | `src/simulator/simulator.{h,cpp}` | Contador `droppedEvents()` de eventos repetidos descartados; se imprime al parar. El aviso interno de evento repetido ya no tapa un aviso pendiente para el usuario |
 | 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}`, `src/components/other/analogtest.{h,cpp}` | `ExpectDropped`; los diagnósticos se toman en el instante de la medida |
 | 2026-12-12 | `src/simulator/e-node.{h,cpp}` | `checkSources()`: fuentes ideales (≥ 1e6 S a masa) con tensiones distintas en un nodo → `circuitError()`. Sin cambios en los cálculos |
