@@ -15,10 +15,15 @@ offscreen y, si `unshare -rn` está disponible, se ejecuta sin red.
 | `analog/` | `divider_5V_2x1k.sim2` | Rail 5 V → 1 kΩ → nodo → 1 kΩ → masa; AnalogTest a 1 ms | 2,5 V ± 1 µV → PASA |
 | `analog/` | `rc_1k_1uF_step5V.sim2` | Escalón de 5 V → 1 kΩ → 1 µF; AnalogTest a t = τ = 1 ms | 3,160603 V (analítico) ± 1,5 mV → PASA |
 | `analog/` | `rc_1k_1uF_step5V_engine_characterization.sim2` | El mismo RC con el valor exacto del motor actual | 3,161522 V ± 1 µV → PASA |
+| `resistive/` | `bridge_unbalanced.sim2` | Puente de Wheatstone desequilibrado (10 V; 1k/2k/3k/4k y 5k en el puente) | B = 7,411765 V, C = 6,823529 V ± 1 µV |
+| `resistive/` | `r2r_dac_4bit_code1011.sim2` | DAC R-2R de 4 bits (10k/20k), código 1011 | salida 5·11/16 = 3,4375 V exactos y los 3 nodos intermedios, ± 1 µV |
+| `resistive/` | `two_sources.sim2` | Dos fuentes (12 V y 5 V), valores E-series: superposición | N1 = 7,857650 V, N2 = 5,175400 V ± 1 µV |
+| `resistive/` | `wide_range_10R_1M.sim2` | Rango 10 Ω a 1 MΩ (condicionamiento de la LU sin pivotaje) | 3 nodos, de 10 V a 1e-4 V, ± 1 µV |
 | `digital/` | `and2_truth_ok.sim2` | TestUnit recorre las 4 combinaciones de una AND de 2 entradas; tabla `0,0,0,1` | PASA |
 | `negative/` | `and2_truth_wrong.sim2` | La misma AND con la tabla incorrecta `0,0,0,0` | FALLA |
 | `negative/` | `no_test_units.sim2` | Circuito sin unidades de prueba | FALLA ("no test units") |
 | `negative/` | `divider_wrong_expected.sim2` | Divisor esperando 2,6 V | FALLA |
+| `negative/` | `bridge_off_by_5uV.sim2` | Puente con B esperado +5 µV (tolerancia 1 µV) | FALLA: demuestra la resolución de 1 µV |
 
 Cada carpeta que no sea `negative/` debe salir con 0. Cada circuito de `negative/` se
 ejecuta por separado y debe salir con 1. Los controles negativos garantizan que el harness
@@ -45,6 +50,27 @@ Componente "Analog Test" (categoría Other), propiedades `TestTime` (s), `Expect
   1 µV: cualquier cambio en el integrador, en el paso o en el orden de eventos la rompe.
   **Si un cambio del motor es intencionado, se actualiza este valor justificándolo, nunca
   ampliando la tolerancia.**
+
+## Redes resistivas y Kirchhoff
+Los circuitos de `resistive/` y `negative/bridge_off_by_5uV.sim2` se **generan** con
+`python3 tests/tools/gen_resistive.py`; no se editan a mano.
+- **Referencia exacta:** análisis nodal con aritmética racional (`fractions`). La salida
+  del generador lista, por nodo, la tensión, la desviación por parásitos, la tolerancia y la
+  cota de KCL.
+- **Tolerancia** = max(1 µV, 10 × desviación por parásitos). Los parásitos modelados son
+  los del motor en el peor caso: resistencia serie de la fuente (IoPin source) ≤ 1e-7 Ω y
+  salida del Ground a `cero_doub` = 1e-9 V. Comprobado: en `wide_range` N2 y N3 miden
+  +1,0e-9 V sobre la solución ideal, justo el desfase de la masa.
+- **KVL:** se cumple por construcción en análisis nodal (un potencial por nodo; la suma de
+  caídas en cualquier malla es idénticamente cero). No necesita prueba propia.
+- **KCL:** es la ecuación que resuelve el solver. El generador comprueba que la referencia
+  cumple KCL de forma exacta (residuo 0), y si cada tensión coincide en ±tol, el residuo de
+  corriente en cada nodo queda acotado por tol·ΣG del nodo: entre 1,5e-10 A (DAC) y 1,1e-7 A
+  (rango amplio).
+- **Sabotaje verificado:** admitancia fuera de la diagonal ×(1+1e-5) en
+  `eNode::stampMatrix` → fallan 11 de 14 tensiones. No lo detectan N2 y N3 de
+  `wide_range` (≈1e-4 V, la tolerancia absoluta equivale a un 1 % relativo) ni el RC
+  analítico (tolerancia de 1,5 mV).
 
 ## Añadir una prueba
 1. Monta el circuito en la GUI con una `TestUnit` (digital) o una `AnalogTest` (tensión

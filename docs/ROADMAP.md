@@ -15,7 +15,10 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      positivo y negativo (ver BASELINE).
    - [x] Unidad de prueba analógica `AnalogTest`; divisor y RC automatizados, con una
      prueba de caracterización del motor.
-   - [ ] Red resistiva (Kirchhoff), corriente, diferencia de tensión, simulación inválida.
+   - [x] Redes resistivas y Kirchhoff (`tests/circuits/resistive`, generadas con
+     `tests/tools/gen_resistive.py`).
+   - [ ] Simulación inválida (nodo flotante, diagonal nula), corriente, diferencia de
+     tensión, tolerancia relativa para nodos de tensión muy baja.
    - [ ] Más circuitos digitales: biestables, contador, reloj.
    - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
      (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.
