@@ -43,10 +43,13 @@ JOBS=12 bash plugins/<nombre>/build.sh
 | Plugin | Resultado |
 |---|---|
 | avr, pic, i51, mcs65, z80, testplugin | OK, 0 avisos, `plugins/<n>/build/bin/lib<n>.so` |
-| stm32, espressif | **FALLA**: falta `resources/qemu_linux.qrc` (nunca se ha subido a upstream); qmake regenera el Makefile en un **bucle infinito** (978 regeneraciones en 60 s) |
+| stm32, espressif | **OMITIDOS**: dependen de archivos que genera el paso de preparación de QEMU de upstream (`scripts/stage-qemu.sh`, no publicado): `resources/qemu_linux.qrc`, el binario QEMU, las ROM y `bin/esp32/esp32.efuse` (espressif) y `src/stm32assets.h` (stm32). Su `build.sh` lista lo que falta y sale con 77 |
 
-`plugins/build_plugins.sh` se bloquea en `espressif` por ese bucle: no usarlo hasta
-resolverlo, o lanzarlo con `timeout`.
+Upstream: la falta de `qemu_linux.qrc` hacía que qmake regenerase el Makefile en un
+bucle infinito (978 regeneraciones en 60 s) y `build_plugins.sh` se colgaba. Corregido:
+el `.qrc` solo se incluye si existe y `build_plugins.sh` cuenta como omitido un plugin
+que sale con 77. Verificado: el build completo termina con salida 0 (6 compilados, 2
+omitidos).
 
 ## Pruebas de humo — ejecutadas
 Aislamiento: `XDG_DATA_HOME=<tmp>` (no toca `~/.local/share`), `QT_QPA_PLATFORM=offscreen`
@@ -105,4 +108,5 @@ Limitaciones que quedan:
 
 ## Otros fallos preexistentes (sin corregir)
 1. ~~Comprobación automática de actualizaciones por red al arrancar~~ (desactivada por defecto).
-2. Plugins QEMU no compilables en Linux desde el repositorio.
+2. Plugins QEMU no compilables desde el repositorio (faltan los archivos preparados de
+   upstream); ya no cuelgan el build, se omiten con la lista de lo que falta.

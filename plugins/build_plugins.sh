@@ -4,7 +4,8 @@
 #
 # A failing plugin does not stop the others. A summary is printed at the end
 # and the script exits 1 if any plugin failed. A plugin folder without a
-# build.sh is skipped with a warning.
+# build.sh is skipped with a warning, and so is a plugin whose build.sh exits 77
+# (missing prerequisites, e.g. the QEMU plugins without staged QEMU files).
 #
 # Usage: plugins/build_plugins.sh [-j N]
 # Windows: export PLUGIN_HOST_DIR to the SimulIDE executable folder first.
@@ -35,8 +36,11 @@ for dir in "$PLUGINS_DIR"/*/; do
     echo "        Building plugin: $name"
     echo "******************************************************"
 
-    if bash "$script"; then
+    bash "$script"; rc=$?
+    if [ "$rc" -eq 0 ]; then
         built+=("$name")
+    elif [ "$rc" -eq 77 ]; then
+        skipped+=("$name")
     else
         echo "ERROR: plugin $name failed to build"
         failed+=("$name")

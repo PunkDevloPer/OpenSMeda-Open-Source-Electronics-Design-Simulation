@@ -11,3 +11,6 @@ plugins/espressif/resources/bin/linux/qemu-system-riscv32
 plugins/espressif/resources/bin/win/qemu-system-xtensa.exe
 plugins/espressif/resources/bin/win/qemu-system-riscv32.exe
 __pycache__/
+
+# Out-of-source plugin builds (plugins/<name>/build.sh)
+plugins/*/build/

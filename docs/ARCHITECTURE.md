@@ -145,8 +145,9 @@ El motor **no es comprobable sin la ventana**:
   alguien quita el `-O2`, entraría `-ffast-math`, que rompe la detección de NaN/Inf.
 - El paso `runLrelease` ejecuta `lrelease` y mueve los `.qm` a `resources/qm`.
 - Plugins: `plugins/build_plugins.sh` → cada `plugins/<n>/build.sh` (salida en
-  `plugins/<n>/build/bin`). `stm32` y `espressif` referencian `resources/qemu_linux.qrc`,
-  que no existe en el repositorio → qmake entra en un bucle infinito [V].
+  `plugins/<n>/build/bin`). `stm32` y `espressif` dependen de archivos de
+  la preparación de QEMU de upstream que no están en el repositorio [V]; se omiten (exit
+  77 en su `build.sh`) en vez de colgar qmake.
 - Los plugins se cargan desde `$XDG_DATA_HOME/simulide/data`, la carpeta de usuario o las
   carpetas del instalador (`ComponentList::LoadCompSetAt`), no desde la carpeta del
   ejecutable [V].
