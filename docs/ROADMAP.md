@@ -30,8 +30,8 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 3. Hacer visibles los errores silenciosos ya identificados (sin cambiar la matemática):
    [x] diagonal nula / nodo flotante → aviso; [x] evento repetido descartado →
    contador (`droppedEvents()`) y declaración obligatoria en las pruebas.
-   [ ] DAC: pierde transiciones si la entrada cambia más rápido que su retardo
-   (`known_defects/dac_1us_delay_lost_transitions`).
+   [x] DAC: perdía transiciones si la entrada cambiaba más rápido que su retardo.
+   [ ] Auditar 555 y `components/micro` por el mismo patrón.
 4. Guardado atómico (`QSaveFile`).
 5. Hacer opcional (desactivada por defecto) la comprobación de actualizaciones por red.
 6. Resolver `qemu_linux.qrc` (o excluirlo) para que el build de plugins no se cuelgue.

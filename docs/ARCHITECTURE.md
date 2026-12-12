@@ -40,8 +40,9 @@ Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: 
   `eElement::nextEvent`). Inserción O(n).
 - **Un solo evento pendiente por elemento.** `addEventAt()` descarta silenciosamente un
   segundo evento del mismo elemento (solo `m_warning = 200` → `qDebug`). **En este árbol**
-  se cuentan en `Simulator::droppedEvents()` [V]. El DAC lo usa para agrupar cambios, pero
-  pierde transiciones si la entrada es más rápida que su retardo [V] (ver
+  se cuentan en `Simulator::droppedEvents()` [V]. El DAC de upstream lo usaba para agrupar
+  cambios y perdía transiciones con entrada más rápida que su retardo [V]; en este árbol
+  usa la cola de `IoComponent` (ver
   `tests/circuits/README.md` §Eventos descartados).
 - Eventos con igual timestamp se ejecutan en lote; después se llama a `solveCircuit()`.
 
@@ -154,5 +155,5 @@ El motor **no es comprobable sin la ventana**:
 ## 7. Incertidumbres abiertas
 - Comportamiento real de los ejemplos MCU (sin firmware de referencia en repo).
 - Exactitud de BJT/MOSFET/JFET frente a ngspice: sin medir.
-- Qué otros modelos (555, mux analógico, `components/micro`) pierden transiciones por
+- Qué otros modelos (555, `components/micro`) pierden transiciones por
   eventos descartados.

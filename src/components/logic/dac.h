@@ -33,5 +33,4 @@ class DAC : public LogicComponent
         double m_maxVolt;
         double m_maxValue;
 
-        int m_val;
 };

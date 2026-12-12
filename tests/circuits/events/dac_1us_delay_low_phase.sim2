@@ -4,7 +4,7 @@
 
 <item itemtype="DAC" CircId="DAC-2" mainComp="false" Pos="64,0" rotation="0" hflip="1" vflip="1" label="DAC-2" Num_Bits="1" Vref="5 V" Tpd_ps="1 µs" pd_n="1" />
 
-<item itemtype="AnalogTest" CircId="AnalogTest-3" mainComp="false" Pos="128,0" rotation="0" hflip="1" vflip="1" label="AnalogTest-3" TestTime="1000.7 µs" Expected="5 V" Tolerance="1 µV" ExpectDropped="true" />
+<item itemtype="AnalogTest" CircId="AnalogTest-3" mainComp="false" Pos="128,0" rotation="0" hflip="1" vflip="1" label="AnalogTest-3" TestTime="1000.2 µs" Expected="0 V" Tolerance="1 µV" />
 
 <item itemtype="Connector" uid="connector-1" startpinid="Clock-1-outnod" endpinid="DAC-2-in0" pointList="0,0,0,0" />
 
