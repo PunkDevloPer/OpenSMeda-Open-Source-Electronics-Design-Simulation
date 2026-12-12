@@ -36,6 +36,16 @@ cd build_XX && qmake && make -j12
   `__FAST_MATH__` **no** se define (comprobado con `g++ -Ofast -O2 -dM -E`). No hay
   fast-math en la build de release.
 
+## Compilación de la aplicación con CMake + Ninja — OK (en paralelo a qmake)
+```bash
+cmake -S . -B build_cmake -G Ninja
+cmake --build build_cmake
+tests/run_circuit_tests.sh build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
+```
+- cmake 3.31.6, ninja (Debian 13). 70 s, los mismos 17 avisos que qmake.
+- Resultados de la suite idénticos a los del binario de qmake, valor a valor. Detalle y
+  decisión en `docs/adr/0001-cmake-build.md`. Los plugins siguen con qmake.
+
 ## Compilación de los plugins
 ```bash
 JOBS=12 bash plugins/<nombre>/build.sh

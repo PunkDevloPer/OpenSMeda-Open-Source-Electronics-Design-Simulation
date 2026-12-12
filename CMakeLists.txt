@@ -1,0 +1,160 @@
+# Copyright (C) 2026 PunkDevloPer
+# License: AGPL-3.0 (see copyright.txt)
+#
+# CMake build of the main application, kept in parallel with the qmake build
+# (build_XX/SimulIDE_Build.pro + SimulIDE.pri) until parity is proven. See
+# docs/adr/0001-cmake-build.md. Plugins still build with qmake.
+#
+#   cmake -S . -B build_cmake -G Ninja
+#   cmake --build build_cmake
+#   -> build_cmake/executables/SimulIDE_2.1.0-RC1/simulide
+
+cmake_minimum_required( VERSION 3.16 )
+project( SimulIDE VERSION 2.1.0 LANGUAGES C CXX )
+set( SIMULIDE_RELEASE "RC1" )
+set( TARGET_NAME "SimulIDE_${PROJECT_VERSION}-${SIMULIDE_RELEASE}" )
+
+if( NOT CMAKE_BUILD_TYPE )
+    set( CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE )
+endif()
+
+# Same language mode as qmake (CONFIG += c++11 -> -std=gnu++11)
+set( CMAKE_CXX_STANDARD 11 )
+set( CMAKE_CXX_STANDARD_REQUIRED ON )
+set( CMAKE_CXX_EXTENSIONS ON )
+# No CMAKE_POSITION_INDEPENDENT_CODE: it adds -fPIE; qmake builds with Qt's -fPIC only
+
+# qmake passes "-Ofast -O2": the last -O wins, so the effective level is -O2 without
+# fast-math (docs/BASELINE.md). Use exactly that; no -DNDEBUG, as qmake release.
+set( CMAKE_CXX_FLAGS_RELEASE "-O2" )
+set( CMAKE_C_FLAGS_RELEASE   "-O2" )
+set( CMAKE_CXX_FLAGS_DEBUG   "-O0 -g -D_GLIBCXX_ASSERTIONS" )
+
+set( CMAKE_AUTOMOC ON )
+set( CMAKE_AUTOUIC ON )
+
+find_package( Qt5 5.15 REQUIRED COMPONENTS
+              Core Gui Widgets Svg Xml Concurrent SerialPort Multimedia Network )
+find_package( ZLIB REQUIRED )
+
+file( GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
+      src/*.cpp src/*.h src/*.ui )
+
+# Translations: lrelease writes the .qm files into resources/qm, where
+# src/application.qrc expects them (same as qmake's runLrelease step).
+# Debian ships no Qt5LinguistTools CMake package, so call lrelease directly.
+find_program( LRELEASE NAMES lrelease lrelease-qt5 HINTS /usr/lib/qt5/bin REQUIRED )
+file( GLOB TS_FILES CONFIGURE_DEPENDS
+      resources/translations/*.ts resources/translations/qt/*.ts )
+set( QM_FILES )
+foreach( ts ${TS_FILES} )
+    get_filename_component( name ${ts} NAME_WE )
+    set( qm ${CMAKE_SOURCE_DIR}/resources/qm/${name}.qm )
+    add_custom_command( OUTPUT ${qm}
+                        COMMAND ${LRELEASE} -silent ${ts} -qm ${qm}
+                        DEPENDS ${ts} VERBATIM )
+    list( APPEND QM_FILES ${qm} )
+endforeach()
+
+# Not AUTORCC: qt5_add_resources makes rcc depend on the files listed in the .qrc,
+# so the .qm files above are generated first.
+qt5_add_resources( APP_RESOURCES src/application.qrc )
+
+add_executable( simulide ${APP_SOURCES} ${APP_RESOURCES} ${QM_FILES} )
+
+if( CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64" )
+    enable_language( ASM )
+    target_sources( simulide PRIVATE src/angel/src/as_callfunc_arm64_gcc.S )
+endif()
+
+target_include_directories( simulide PRIVATE
+    src
+    src/components
+    src/components/active
+    src/components/connectors
+    src/components/graphical
+    src/components/logic
+    src/components/meters
+    src/components/micro
+    src/components/other
+    src/components/other/truthtable
+    src/components/outputs
+    src/components/outputs/displays
+    src/components/outputs/leds
+    src/components/outputs/motors
+    src/components/passive
+    src/components/passive/reactive
+    src/components/passive/resistors
+    src/components/passive/resist_sensors
+    src/components/sources
+    src/components/subcircuits
+    src/components/switches
+    src/gui
+    src/plugins
+    src/gui/appdialogs
+    src/gui/circuitwidget
+    src/gui/componentlist
+    src/gui/dataplotwidget
+    src/gui/editorwidget
+    src/gui/editorwidget/debuggers
+    src/gui/editorwidget/dialogs
+    src/gui/filebrowser
+    src/gui/memory
+    src/gui/properties
+    src/gui/serial
+    src/gui/testing
+    src/simulator
+    src/simulator/elements
+    src/simulator/elements/active
+    src/simulator/elements/outputs
+    src/simulator/elements/passive
+    src/microsim
+    src/microsim/cores
+    src/microsim/cores/scripted
+    src/microsim/cores/qemu
+    src/microsim/modules
+    src/microsim/modules/memory
+    src/microsim/modules/usart
+    src/microsim/modules/onewire
+    src/microsim/modules/twi
+    src/microsim/modules/tcp
+    src/microsim/modules/spi
+    src/microsim/modules/script
+    src/angel/include
+    src/angel/JIT
+    src/angel/src )
+
+# Same build stamps as qmake (they make builds non-reproducible, kept for parity)
+string( TIMESTAMP REV_NO "%y%m%d" )
+string( TIMESTAMP BUILD_DATE "%d-%m-%y" )
+target_compile_definitions( simulide PRIVATE
+    REVNO="${REV_NO}"
+    APP_VERSION="${PROJECT_VERSION}-${SIMULIDE_RELEASE}"
+    BUILDDATE="${BUILD_DATE}"
+    QT_NO_DEBUG
+    _REENTRANT )
+
+target_compile_options( simulide PRIVATE
+    -Wall -Wextra
+    -Wno-unused-parameter
+    -Wno-implicit-fallthrough
+    -fno-strict-aliasing      # AngelScript
+    -Wno-cast-function-type   # AngelScript
+    -Wno-deprecated-copy      # AngelScript
+    -Wno-invalid-offsetof )   # AngelScript
+
+target_link_libraries( simulide PRIVATE
+    Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Svg Qt5::Xml Qt5::Concurrent
+    Qt5::SerialPort Qt5::Multimedia Qt5::Network ZLIB::ZLIB )
+
+if( WIN32 )
+    # shortcut: Windows icon and the plugin import library (libsimulide.a) of the qmake build are not ported yet.
+    target_compile_definitions( simulide PRIVATE "MAINMODULE_EXPORT=__declspec(dllexport)" )
+    target_link_libraries( simulide PRIVATE wsock32 )
+else()
+    target_compile_definitions( simulide PRIVATE MAINMODULE_EXPORT= )
+    set_target_properties( simulide PROPERTIES ENABLE_EXPORTS ON ) # Plugins resolve host symbols
+endif()
+
+set_target_properties( simulide PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/executables/${TARGET_NAME} )

@@ -14,3 +14,6 @@ __pycache__/
 
 # Out-of-source plugin builds (plugins/<name>/build.sh)
 plugins/*/build/
+
+# CMake build folder
+build_cmake/
