@@ -1,0 +1,102 @@
+# Línea base F0
+
+Fecha: 2026-12-12. Todo lo que aparece como OK aquí se ejecutó de verdad.
+
+## Entorno
+- Debian 13.8 (trixie) x86_64, kernel 6.12, 12 núcleos, 31 GiB de RAM.
+- g++ 14.2.0 (Debian 14.2.0-19), GNU make, zlib1g-dev 1.3.1.
+- Qt 5.15.15 de los paquetes de Debian; QMake 3.1.
+- Upstream: `https://github.com/Arcachofo/SimulIDE-dev.git`, `master` @
+  `582f3159090757c2ab9b10365dd6ac5738570b4b` (2026-12-12).
+
+## Dependencias
+```bash
+sudo apt-get install -y qtbase5-dev qtbase5-dev-tools qtmultimedia5-dev libqt5svg5-dev libqt5serialport5-dev qttools5-dev-tools libqt5multimedia5-plugins
+```
+Versiones instaladas: qtbase5-dev 5.15.15+dfsg-6+deb13u1, qtmultimedia5-dev 5.15.15-2,
+libqt5svg5-dev 5.15.15-2, libqt5serialport5-dev 5.15.15-2, qttools5-dev-tools 5.15.15-6,
+libqt5multimedia5-plugins 5.15.15-2.
+
+## Compilación de la aplicación — OK
+```bash
+cd build_XX && qmake && make -j12
+```
+- Resultado: `build_XX/executables/SimulIDE_2.1.0-RC1/simulide` (11 MB), sin dependencias
+  `not found` en `ldd`.
+- Tiempo: 1 min 9 s de reloj (12 min de CPU).
+- 17 avisos: 13 por `QProcess::start(QString)` obsoleto y 4 `-Wmaybe-uninitialized`.
+- **Único cambio necesario** (bloqueo de build): `SimulIDE.pri`, en el paso `runLrelease`
+  las rutas no iban entre comillas y fallaba si la ruta del repositorio contiene espacios
+  (`lrelease error: Cannot open /media/rebelbyte/Conocimientos`). Se han entrecomillado las
+  rutas y el glob se deja fuera de las comillas.
+- Compilación dentro del árbol: genera `build_XX/Makefile`, `ui_*.h`, `build/` y
+  `executables/` sin rastrear (el repositorio no tiene `.gitignore`). Los `.qm` regenerados
+  en `resources/qm` coinciden con los versionados (git no muestra cambios).
+- Flags efectivos: `-Ofast -O2`. El `-O2` que añade qmake detrás anula `-Ofast`:
+  `__FAST_MATH__` **no** se define (comprobado con `g++ -Ofast -O2 -dM -E`). No hay
+  fast-math en la build de release.
+
+## Compilación de los plugins
+```bash
+JOBS=12 bash plugins/<nombre>/build.sh
+```
+| Plugin | Resultado |
+|---|---|
+| avr, pic, i51, mcs65, z80, testplugin | OK, 0 avisos, `plugins/<n>/build/bin/lib<n>.so` |
+| stm32, espressif | **FALLA**: falta `resources/qemu_linux.qrc` (nunca se ha subido a upstream); qmake regenera el Makefile en un **bucle infinito** (978 regeneraciones en 60 s) |
+
+`plugins/build_plugins.sh` se bloquea en `espressif` por ese bucle: no usarlo hasta
+resolverlo, o lanzarlo con `timeout`.
+
+## Pruebas de humo — ejecutadas
+Aislamiento: `XDG_DATA_HOME=<tmp>` (no toca `~/.local/share`), `QT_QPA_PLATFORM=offscreen`
+y `unshare -rn` (sin red).
+
+| Comprobación | Resultado |
+|---|---|
+| Arranque `-nogui` | OK, sigue en ejecución hasta el `timeout` |
+| Carga de plugins (copiados a `$XDG_DATA_HOME/simulide/data`) | OK: libavr, libi51, libmcs65, libpic, libz80 y sus conjuntos de componentes |
+| Conexión de red al arrancar | **Sí**: "Checking for Updates..." contacta con `simulide.com` sin que el usuario lo pida (va contra AGENTS §1) |
+| Circuitos de placa (6 `.sim2`) | Sin probar: los 6 son STM32/ESP y dependen de los plugins QEMU, que no compilan |
+| `-test` con AND 2 entradas, versión upstream sin cambios | Carga, crea 9 eElements y 3 eNodes, simula y se detiene. **No informa ni de PASA ni de FALLA** y no termina, tanto con la tabla correcta como con la incorrecta |
+| `-test` tras corregir el harness (ver abajo) | `tests/run_circuit_tests.sh` → `digital` sale con 0, `negative` sale con 1; 10 de 10 ejecuciones idénticas; reintroduciendo el defecto, el script falla (timeout) |
+
+## Pruebas de referencia de AGENTS §7
+| Prueba | Estado |
+|---|---|
+| Divisor 5 V con 2×1 kΩ | **PASA**: medido 2,5 V (esperado 2,5 V ± 1 µV) |
+| RC 1 kΩ / 1 µF | **PASA**: medido 3,16152196 V (analítico 3,160603 V ± 1,5 mV; caracterización 3,161522 V ± 1 µV) |
+| Puertas lógicas (AND 2 entradas) | **PASA** (más un control negativo que falla) |
+| Reloj, MCU blink, UART, persistencia, simulación inválida | Sin ejecutar |
+
+## Harness de regresión (primer paso de F1) — corregido y verificado
+Fallos de upstream corregidos (detalle en `MODIFICATIONS.md`):
+1. `TestUnit::updateStep()` tenía la condición invertida (`!BatchTest::isRunning()`).
+2. Tras el primer circuito el lote daba por terminado el resto (`m_running` hacía de
+   indicador del lote y del circuito a la vez).
+3. Un circuito sin unidades de prueba bloqueaba el lote; ahora cuenta como fallo, y hay un
+   límite de 30 s por circuito.
+4. El proceso no terminaba ni devolvía código de salida; ahora sale con 0, 1 o 2.
+5. Segfault al salir con un circuito cargado: `~Pin` accedía a `Circuit::m_pinMap` ya
+   destruido (backtrace: `QGraphicsScene::~QGraphicsScene` → `TestUnit::~TestUnit` →
+   `Pin::~Pin`). Afectaba a cualquier salida en `-nogui`.
+
+Comando de regresión:
+```bash
+tests/run_circuit_tests.sh
+```
+El motor (`src/simulator`) no se ha modificado.
+
+Unidad de prueba analógica `AnalogTest` (nueva, ver `tests/circuits/README.md`):
+- El divisor y el RC pasan; las tolerancias se derivan del modelo, no de la observación.
+- 10 de 10 ejecuciones dan valores idénticos.
+- Sabotajes detectados: leer antes de resolver → falla la caracterización; `dt/C` ×1,001
+  en el condensador → fallan el RC analítico y el de caracterización.
+
+Limitaciones que quedan:
+- `PlotBase::runEvent()` llama a `BatchTest::testCompleted()` desde el hilo del solver
+  (carrera preexistente, sin cambiar).
+
+## Otros fallos preexistentes (sin corregir)
+1. Comprobación automática de actualizaciones por red al arrancar.
+2. Plugins QEMU no compilables en Linux desde el repositorio.

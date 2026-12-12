@@ -26,7 +26,11 @@ class BatchTest
         static void prepareTest( QDir dir );
         static void runNextCircuit();
 
-        static bool m_running;
+        static void circuitFailed( QString reason );
+
+        static bool m_running;     // Whole batch in progress
+        static bool m_circRunning; // Current circuit still has pending test units
+        static int  m_waitTicks;   // 100 ms ticks spent on current circuit
 
         static QString m_currentFile;
 

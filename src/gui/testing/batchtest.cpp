@@ -7,12 +7,17 @@
 
 #include <QTimer>
 #include <QDebug>
+#include <QCoreApplication>
 
 #include "batchtest.h"
 #include "component.h"
 #include "circuitwidget.h"
 
 bool BatchTest::m_running = false;
+bool BatchTest::m_circRunning = false;
+int  BatchTest::m_waitTicks = 0;
+
+static const int maxWaitTicks = 300; // 30 s per circuit, then it counts as failed
 QString BatchTest::m_currentFile;
 QStringList BatchTest::m_failedTests;
 QStringList BatchTest::m_circFiles;
@@ -24,6 +29,7 @@ void BatchTest::doBatchTest( QString folder )
     if( !dir.exists() )
     {
         qDebug() <<"Folder doesn't exist:" << Qt::endl << folder;
+        QCoreApplication::exit( 2 );
         return;
     }
     m_failedTests.clear();
@@ -31,6 +37,12 @@ void BatchTest::doBatchTest( QString folder )
 
     prepareTest( dir );
 
+    if( m_circFiles.isEmpty() )
+    {
+        qDebug() <<"No circuits found in:" << folder;
+        QCoreApplication::exit( 2 );
+        return;
+    }
     m_running = true;
     runNextCircuit();
 }
@@ -66,6 +78,7 @@ void BatchTest::runNextCircuit()
             qDebug() << m_failedTests.size() << "Tests failed:";
             for( QString file : m_failedTests ) qDebug() << file;
         }
+        QCoreApplication::exit( m_failedTests.isEmpty() ? 0 : 1 );
         return;
     }
     m_currentFile = m_circFiles.takeFirst();
@@ -74,14 +87,29 @@ void BatchTest::runNextCircuit()
     CircuitWidget::self()->loadCirc( m_currentFile );
 
     m_testUnits.clear();
-    CircuitWidget::self()->powerCircOn();
+    m_circRunning = true;
+    m_waitTicks = 0;
+    CircuitWidget::self()->powerCircOn(); // Test units register while the simulation starts
+
+    if( m_testUnits.isEmpty() ) circuitFailed("no test units");
+
     checkFinished();
 }
 
 void BatchTest::checkFinished()
 {
-    if( m_running ) QTimer::singleShot( 100, BatchTest::checkFinished );
-    else            BatchTest::runNextCircuit();
+    if( m_circRunning && ++m_waitTicks > maxWaitTicks ) circuitFailed("timeout");
+
+    if( m_circRunning ) QTimer::singleShot( 100, BatchTest::checkFinished );
+    else                QTimer::singleShot( 0, BatchTest::runNextCircuit ); // Don't nest load/run inside a test callback
+}
+
+void BatchTest::circuitFailed( QString reason )
+{
+    qDebug() << "Test failed:" << reason << m_currentFile;
+    if( !m_failedTests.contains( m_currentFile ) ) m_failedTests.append( m_currentFile );
+    m_testUnits.clear();
+    m_circRunning = false;
 }
 
 void BatchTest::addTestUnit( Component* c )
@@ -96,6 +124,6 @@ void BatchTest::testCompleted( Component* c, bool ok ) // A test unit completed 
     if( !ok ){  // Test failed
         if( !m_failedTests.contains( m_currentFile) ) m_failedTests.append( m_currentFile );
     }
-    if( m_testUnits.isEmpty() ) m_running = false; // All test units in this Circuit finished
+    if( m_testUnits.isEmpty() ) m_circRunning = false; // All test units in this Circuit finished
 }
 

@@ -1,0 +1,14 @@
+# Modificaciones respecto a upstream
+
+Aviso exigido por la AGPL-3.0 §5(a). Base: SimulIDE-dev
+`582f3159090757c2ab9b10365dd6ac5738570b4b` (https://github.com/Arcachofo/SimulIDE-dev).
+El copyright y las licencias originales de cada fichero se mantienen.
+
+| Fecha | Fichero | Cambio |
+|---|---|---|
+| 2026-12-12 | `SimulIDE.pri` | Rutas de `runLrelease` entre comillas: el build ya no falla si la ruta del repositorio contiene espacios |
+| 2026-12-12 | `src/components/other/testunit.cpp` | Corregida la condición invertida: la TestUnit informa de su resultado durante un lote `-test` |
+| 2026-12-12 | `src/gui/testing/batchtest.{h,cpp}` | El lote recorre todos los circuitos; cuenta como fallo un circuito sin unidades de prueba o que supera 30 s; sale con 0 (todo pasa), 1 (algún fallo) o 2 (carpeta vacía o inexistente) |
+| 2026-12-12 | `src/components/other/analogtest.{h,cpp}` (nuevo) | Unidad de prueba analógica para `-test`: tensión de un nodo en un instante, con tolerancia absoluta |
+| 2026-12-12 | `src/gui/componentlist/itemlibrary.cpp` | Registra `AnalogTest` en la categoría Other |
+| 2026-12-12 | `src/gui/circuitwidget/circuit.cpp` | `~Circuit` llama a `clearCircuit()` antes de destruir el simulador y `clearCircuit()` vacía sus listas: elimina el segfault al salir con un circuito cargado (salida `-nogui`) |

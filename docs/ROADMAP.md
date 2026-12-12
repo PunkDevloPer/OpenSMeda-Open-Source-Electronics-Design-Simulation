@@ -1,0 +1,37 @@
+# Roadmap
+
+Fases según `AGENTS.md` §6. Son hitos, no fechas.
+
+## F0 — Auditoría y línea base (en curso)
+- [x] Checkout upstream fijado (`582f315`), licencias e inventario inicial (`THIRD_PARTY.md`).
+- [x] Mapa de arquitectura y del motor (`ARCHITECTURE.md`).
+- [x] Build reproducible en Debian 13 documentado (`BASELINE.md`); plugins QEMU pendientes.
+- [x] Smoke test: arranque y plugins OK; `-test` ejecutado → no informa (defecto).
+- [ ] Circuitos de referencia mínimos: puerta AND creada (`tests/circuits`); divisor, RC y reloj pendientes de una vía de medición headless.
+
+## F1 — Antes de tocar el motor (orden obligatorio)
+1. **Harness de regresión del núcleo** que no dependa de la ventana:
+   - [x] Corregido `TestUnit`/`BatchTest`; `tests/run_circuit_tests.sh` con controles
+     positivo y negativo (ver BASELINE).
+   - [x] Unidad de prueba analógica `AnalogTest`; divisor y RC automatizados, con una
+     prueba de caracterización del motor.
+   - [ ] Red resistiva (Kirchhoff), corriente, diferencia de tensión, simulación inválida.
+   - [ ] Más circuitos digitales: biestables, contador, reloj.
+   - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
+     (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.
+2. Pruebas de referencia de AGENTS §7 con tolerancias razonadas (RC: tolerancia derivada
+   del error de backward Euler con el paso configurado, no relajada a mano).
+3. Hacer visibles los errores silenciosos ya identificados (sin cambiar la matemática):
+   diagonal nula → aviso; evento repetido descartado → contador/aviso.
+4. Guardado atómico (`QSaveFile`).
+5. Hacer opcional (desactivada por defecto) la comprobación de actualizaciones por red.
+6. Resolver `qemu_linux.qrc` (o excluirlo) para que el build de plugins no se cuelgue.
+7. Solo después: migración CMake, luego Qt 6, en cambios pequeños con paridad.
+
+## F2 / F3
+Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
+
+## Riesgos registrados
+- Motor acoplado a UI y singletons → cualquier refactor sin harness es ciego.
+- `-Ofast` está anulado por el `-O2` de qmake; si se elimina ese `-O2`, entraría fast-math y ocultaría NaN/Inf.
+- Concurrencia GUI/solver sin sincronización formal.

@@ -1,0 +1,149 @@
+# Arquitectura de SimulIDE (auditoría F0)
+
+Upstream: https://github.com/Arcachofo/SimulIDE-dev — commit fijado
+`582f3159090757c2ab9b10365dd6ac5738570b4b` (2026-12-12, "Displays: fix several issues"),
+rama `master`, sin submódulos. Versión declarada: `2.1.0-RC1` (`SimulIDE.pri`).
+
+Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente de prueba.
+
+## 1. Mapa de directorios
+
+| Ruta | Líneas aprox. | Contenido | Límite conceptual (AGENTS §3) |
+|---|---|---|---|
+| `src/simulator/` | 3,7 k | Motor: `Simulator`, `CircMatrix`, `eNode`, `ePin`, `eElement`, modelos eléctricos base (`elements/`) | Core / Simulation |
+| `src/components/` | 40 k | Componentes de usuario (pasivos, activos, lógica, fuentes, medidores, salidas, MCU, subcircuitos) | Models |
+| `src/gui/` | 25 k | Ventana, lienzo (`circuitwidget/`), editor de código y depuradores, plots, propiedades, test por lotes | UI / Schematic / Instruments |
+| `src/microsim/` | 12,6 k | Infraestructura MCU común: puertos, timers, UART/SPI/TWI, ADC, interrupciones, núcleo scripted y puente QEMU | Simulation (MCU) |
+| `src/angel/` | 74 k | AngelScript 2.x embebido (terceros, zlib) | Automation/scripting |
+| `src/plugins/` | — | `PluginManager` (QPluginLoader) e interfaz `AppIface` | — |
+| `plugins/` | 26 k | Plugins compilados aparte: `avr`, `pic`, `i51`, `mcs65`, `z80`, `stm32`, `espressif`, `testplugin` | MCU |
+| `resources/` | — | Datos, ayuda, sintaxis, compiladores, fuentes Ubuntu, iconos, traducciones `.ts` | UI |
+| `build_XX/` | — | `SimulIDE_Build.pro` → incluye `SimulIDE.pri` | Build |
+
+Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: `-nogui`,
+`-test <carpeta>` (test por lotes), o ruta a `.sim1/.sim2`.
+
+## 2. Motor de simulación [V]
+
+### 2.1 Modelo de tiempo
+- Tiempo de circuito `m_circTime` en **picosegundos** (`uint64_t`); arranca en 1 porque
+  `eventTime == 0` significa "sin evento pendiente".
+- Un `QTimer` en el hilo GUI (`Simulator::timerEvent`, 50 ms por defecto = 20 FPS) lanza
+  `runCircuit()` en un hilo de `QtConcurrent`. Cada tick avanza `m_psPF = psPerSec / fps`
+  picosegundos de circuito. Velocidad por defecto 1e12 ps/s = tiempo real.
+- El tiempo de simulación **está separado** del reloj de pared: el reloj solo decide cuánto
+  avanzar por tick. Si el hilo no termina a tiempo, el siguiente tick lo detiene
+  (`SIM_WAITING`) y espera.
+
+### 2.2 Cola de eventos
+- Lista simplemente enlazada ordenada por tiempo (`m_firstEvent`, enlaces intrusivos
+  `eElement::nextEvent`). Inserción O(n).
+- **Un solo evento pendiente por elemento.** `addEventAt()` descarta silenciosamente un
+  segundo evento del mismo elemento (solo `m_warning = 200` → `qDebug`). Riesgo de pérdida
+  de eventos (AGENTS §5).
+- Eventos con igual timestamp se ejecutan en lote; después se llama a `solveCircuit()`.
+
+### 2.3 Solver analógico
+- **Análisis nodal** (no MNA): toda fuente de tensión es un equivalente Norton
+  (corriente `V·G` + admitancia, p. ej. `IoPin`, `Battery`). La masa es un pin a 0 V con
+  impedancia baja (`low_imp = 1e-7`, `high_imp = 1e7`).
+- `eNode` acumula admitancias (`stampAdmitance`, `addSingAdm`) y corrientes
+  (`stampCurrent`); al cambiar se encola en `m_changedNode` y `stampMatrix()` escribe en
+  `CircMatrix`.
+- `CircMatrix::analyze()` separa el circuito en **grupos conexos**; cada grupo tiene su
+  matriz densa. Los nodos aislados se resuelven solos (`V = I/G`, o 0 si `G == 0`).
+- Factorización LU de **Crout sin pivotaje**; solo se refactoriza un grupo si cambió una
+  admitancia; si solo cambian corrientes, solo sustitución.
+- Diagonal nula: la columna se salta y la tensión del nodo se fuerza a **0 V**. El retorno
+  `false` de `solveMatrix()` se **ignora** (el aviso "Probably Circuit Error" está
+  comentado en `simulator.cpp`). Esto contradice AGENTS §5 ("no inventar valores").
+
+### 2.4 No linealidades
+- Elementos no lineales (diodo, BJT, MOSFET, JFET, LED) se registran en `m_nonLinear`
+  y ajustan su linealización en `voltChanged()` (Newton-Raphson por componente con
+  limitación de paso y `gmin` creciente, ver `e-diode.cpp`).
+- Bucle hasta convergencia; criterio del diodo: |ΔV| < 10 mV. Límite global
+  `m_maxNlstp = 100000` iteraciones → aviso "NonLinear Not Converging" y se continúa.
+
+### 2.5 Elementos reactivos
+- `AnalogClock` emite un evento periódico (`reaStep`, por defecto 1 µs) que llama a
+  `runEvent()` de cada `eReactive`.
+- Condensador: `R = dt/C`, `Ieq = V·G` → **Euler implícito (backward Euler)** con paso fijo.
+  Bobina: `R = L/dt`. Sin control de error ni paso adaptativo.
+- **Desfase de un paso [V]:** `eReactive::stamp()` deja el condensador como resistencia
+  `dt/C` con `Ieq = 0`, y la primera resolución en t = 0 ya equivale a un paso de Euler
+  implícito. Por eso la tensión en el instante t corresponde a `t/dt + 1` pasos: el estado
+  reactivo va `reaStep` por delante del tiempo de simulación. RC 1 kΩ/1 µF a 1 ms: medido
+  3,16152196 V = 5·(1−1,001⁻¹⁰⁰¹), frente a 3,160603 V analítico (+0,03 %). Lo fija
+  `tests/circuits/analog/rc_*_engine_characterization.sim2`.
+- **Orden de eventos y resolución [V]:** los eventos de un mismo instante se ejecutan
+  antes de `solveCircuit()`, así que un elemento que lee tensiones en su `runEvent()` en T
+  ve la solución de T − paso, no la de T.
+
+### 2.6 Digital y MCU
+- Lógica: `IoPin` cambia estado ajustando impedancia/tensión de salida; las
+  transiciones se programan como eventos (`e-clocked_device`, retardos de propagación).
+- MCU: `src/microsim` define puertos, módulos e interrupciones; los núcleos concretos
+  (AVR derivado de simavr, PIC, 8051, 6502, Z80) viven en `plugins/`.
+- STM32 / ESP32: proceso externo QEMU vía `QProcess` + memoria compartida POSIX
+  (`shm_open` + `mmap`, `qemudevice.cpp`). Requiere binarios QEMU que **no** están en el
+  repositorio (ver BASELINE).
+- Núcleo "scripted" y periféricos por script con AngelScript.
+
+### 2.7 Concurrencia
+- Estado compartido GUI ↔ hilo del solver sin primitivas de sincronización:
+  `m_state` es `volatile` (no `std::atomic`); la animación lee tensiones antes de lanzar el
+  hilo. Los cambios de propiedades usan `pauseSim()/resumeSim()` (`setResSafe`).
+  [H] posibles carreras de datos; candidato a ThreadSanitizer.
+
+## 3. Acoplamiento motor ↔ UI [V]
+
+El motor **no es comprobable sin la ventana**:
+- `simulator.cpp` incluye y llama a `CircuitWidget`, `InfoWidget`, `EditorWindow`,
+  `MainWindow`, `Circuit` (mensajes, errores, animación, `createNodes()` lee
+  `Circuit::self()->m_pinMap`).
+- `analogclock.cpp`, `e-diode.cpp`, `e-clocked_device.cpp`, `mcu.cpp`, `qemudevice.cpp`
+  también llaman a widgets.
+- Singletons globales (`Simulator::self()`, `CircMatrix::self()`, `AnalogClock::self()`).
+- 110 ficheros de `src/components` incluyen `simulator.h`; los componentes heredan a la vez
+  de `Component` (QGraphicsItem) y `eElement` (multi-herencia UI+modelo).
+
+## 4. Persistencia [V]
+- Formato `.sim2` (y lectura de `.sim1`): XML plano con raíz
+  `<circuit version=... stepSize stepsPS NLsteps reaStep ...>` y `<item itemtype=... >`
+  con propiedades como atributos. Pueden incrustarse imágenes en hex (`BckGndData`).
+- `Circuit::saveString()` escribe con `QFile` directamente: **no atómico** (riesgo de
+  corrupción si falla a mitad). Copia de respaldo periódica `backup.sim2` en la ruta de
+  configuración.
+- Firmware: carga `.hex` (y otros según depurador/compilador configurado).
+
+## 5. Pruebas existentes [V]
+- `-test <carpeta>` → `BatchTest` carga cada `.sim1/.sim2`, enciende y espera a que las
+  "unidades de prueba" (`TestUnit`, o `PlotBase` con `testTime`) informen.
+- Defectos de upstream (ya corregidos en este árbol, ver `MODIFICATIONS.md`):
+  - `TestUnit::updateStep()` llama a `testCompleted()` solo si `!BatchTest::isRunning()`
+    (condición invertida): durante un lote nunca informaría.
+  - Un circuito sin unidades de prueba deja `m_running` a `true` → el lote no avanza.
+  - El proceso no termina al acabar el lote (no hay `exit`).
+- No hay pruebas unitarias del núcleo ni CI en el repositorio. No hay circuitos de
+  ejemplo en el repositorio (solo 6 `.sim2` de placas dentro de `plugins/`).
+
+## 6. Build [V]
+- qmake + Qt 5 (`SimulIDE.pri`), `CONFIG *= c++11`. Se pide `-Ofast`, pero qmake añade
+  `-O2` detrás y lo anula: **sin fast-math** en release [V, `__FAST_MATH__` ausente]. Si
+  alguien quita el `-O2`, entraría `-ffast-math`, que rompe la detección de NaN/Inf.
+- El paso `runLrelease` ejecuta `lrelease` y mueve los `.qm` a `resources/qm`.
+- Plugins: `plugins/build_plugins.sh` → cada `plugins/<n>/build.sh` (salida en
+  `plugins/<n>/build/bin`). `stm32` y `espressif` referencian `resources/qemu_linux.qrc`,
+  que no existe en el repositorio → qmake entra en un bucle infinito [V].
+- Los plugins se cargan desde `$XDG_DATA_HOME/simulide/data`, la carpeta de usuario o las
+  carpetas del instalador (`ComponentList::LoadCompSetAt`), no desde la carpeta del
+  ejecutable [V].
+- Al arrancar, `Installer` consulta `simulide.com` para buscar actualizaciones [V].
+- Bloqueos Qt 6 detectados: `QTextStream::setCodec` (7 ficheros), `QStringRef` (1),
+  Qt Multimedia (2). Migración = F1, tras paridad.
+
+## 7. Incertidumbres abiertas
+- Comportamiento real de los ejemplos MCU (sin firmware de referencia en repo).
+- Exactitud de BJT/MOSFET/JFET frente a ngspice: sin medir.
+- Si la pérdida de eventos repetidos ocurre en circuitos reales.

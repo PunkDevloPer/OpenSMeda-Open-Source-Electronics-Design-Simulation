@@ -89,6 +89,7 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
 
 Circuit::~Circuit()
 {
+    clearCircuit(); // Delete components while Circuit members and Simulator still exist (Pin::~Pin uses m_pinMap)
     delete m_simulator;
 
     m_bckpTimer.stop();
@@ -653,6 +654,8 @@ void Circuit::clearCircuit() // Remove everything ( Clear Circuit )
         if( node->scene() ) removeItem( node );
         delete node;
     }
+    m_compList.clear(); // Already deleted: a second clearCircuit() must not delete them again
+    m_nodeList.clear();
     SubCircuit::clearLocalData(); // Clear Data for Subcircuits in Circuit folder
     m_deleting = false;
 }
