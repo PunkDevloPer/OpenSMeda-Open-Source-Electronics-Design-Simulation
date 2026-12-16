@@ -17,6 +17,7 @@
 #include "circuit.h"
 #include "utils.h"
 #include "propdialog.h"
+#include "shortcuts.h"
 #include "linker.h"
 
 #include "doubleprop.h"
@@ -345,13 +346,13 @@ void Component::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu 
     }
     m_eventpoint = mapToScene( toGrid(event->pos()) );
 
-    QAction* copyAction = menu->addAction( m_theme->icon(":/copy.svg"),tr("Copy")+"\tCtrl+C");
+    QAction* copyAction = menu->addAction( m_theme->icon(":/copy.svg"),Shortcuts::label( tr("Copy"), "copy" ));
     QObject::connect( copyAction, &QAction::triggered, [=](){ slotCopy(); } );
 
-    QAction* cutAction = menu->addAction( m_theme->icon(":/cut.svg"),tr("Cut")+"\tCtrl+X");
+    QAction* cutAction = menu->addAction( m_theme->icon(":/cut.svg"),Shortcuts::label( tr("Cut"), "cut" ));
     QObject::connect( cutAction, &QAction::triggered, [=](){ slotCut(); } );
 
-    QAction* removeAction = menu->addAction( m_theme->icon(":/remove.svg"),tr("Remove")+"\tDel" );
+    QAction* removeAction = menu->addAction( m_theme->icon(":/remove.svg"),Shortcuts::label( tr("Remove"), "delete" ) );
     QObject::connect( removeAction, &QAction::triggered, [=](){ slotRemove(); } );
 
     /*QAction* groupAction = menu->addAction( m_theme->icon(":/group.png"),tr("Group") );
@@ -361,19 +362,19 @@ void Component::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu 
     QObject::connect( propertiesAction, &QAction::triggered, [=](){ slotProperties(); } );
     menu->addSeparator();
 
-    QAction* rotateCWAction = menu->addAction( m_theme->icon(":/rotatecw.svg"),tr("Rotate CW")+"\tCtrl+R" );
+    QAction* rotateCWAction = menu->addAction( m_theme->icon(":/rotatecw.svg"),Shortcuts::label( tr("Rotate CW"), "rotateCW" ) );
     QObject::connect( rotateCWAction, &QAction::triggered, [=](){ rotateCW(); } );
 
-    QAction* rotateCCWAction = menu->addAction( m_theme->icon(":/rotateccw.svg"),tr("Rotate CCW")+"\tCtrl+Shift+R" );
+    QAction* rotateCCWAction = menu->addAction( m_theme->icon(":/rotateccw.svg"),Shortcuts::label( tr("Rotate CCW"), "rotateCCW" ) );
     QObject::connect( rotateCCWAction, &QAction::triggered, [=](){ rotateCCW(); } );
 
     QAction* rotateHalfAction = menu->addAction( m_theme->icon(":/rotate180.svg"),tr("Rotate 180") );
     QObject::connect( rotateHalfAction, &QAction::triggered, [=](){ rotateHalf(); } );
     
-    QAction* H_flipAction = menu->addAction( m_theme->icon(":/hflip.svg"),tr("Horizontal Flip")+"\tCtrl+L" );
+    QAction* H_flipAction = menu->addAction( m_theme->icon(":/hflip.svg"),Shortcuts::label( tr("Horizontal Flip"), "flipH" ) );
     QObject::connect( H_flipAction, &QAction::triggered, [=](){ slotH_flip(); } );
     
-    QAction* V_flipAction = menu->addAction( m_theme->icon(":/vflip.svg"),tr("Vertical Flip")+"\tCtrl+Shift+L" );
+    QAction* V_flipAction = menu->addAction( m_theme->icon(":/vflip.svg"),Shortcuts::label( tr("Vertical Flip"), "flipV" ) );
     QObject::connect( V_flipAction, &QAction::triggered, [=](){ slotV_flip(); } );
 
     menu->exec(event->screenPos());

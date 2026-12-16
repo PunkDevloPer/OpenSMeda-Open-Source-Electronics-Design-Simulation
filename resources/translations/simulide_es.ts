@@ -212,6 +212,10 @@
 <context>
     <name>AppDialog</name>
     <message>
+        <source>Shortcuts</source>
+        <translation>Atajos</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="29"/>
         <source>Settings</source>
         <translation>Configuración</translation>
@@ -7264,6 +7268,93 @@ No se pudo encontrar el archivo:
         <location filename="../../src/gui/componentlist/managecomps.ui" line="14"/>
         <source>Component Shortcuts</source>
         <translation>Atajos de Componentes</translation>
+    </message>
+</context>
+<context>
+    <name>Shortcuts</name>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Pegar</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Deshacer</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Rehacer</translation>
+    </message>
+    <message>
+        <source>Redo (alternative)</source>
+        <translation>Rehacer (alternativo)</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>Seleccionar todo</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Delete (alternative)</source>
+        <translation>Eliminar (alternativo)</translation>
+    </message>
+    <message>
+        <source>Rotate clockwise</source>
+        <translation>Girar en sentido horario</translation>
+    </message>
+    <message>
+        <source>Rotate counterclockwise</source>
+        <translation>Girar en sentido antihorario</translation>
+    </message>
+    <message>
+        <source>Flip horizontally</source>
+        <translation>Voltear horizontalmente</translation>
+    </message>
+    <message>
+        <source>Flip vertically</source>
+        <translation>Voltear verticalmente</translation>
+    </message>
+    <message>
+        <source>New circuit</source>
+        <translation>Nuevo circuito</translation>
+    </message>
+    <message>
+        <source>Open circuit</source>
+        <translation>Abrir circuito</translation>
+    </message>
+    <message>
+        <source>Save circuit</source>
+        <translation>Guardar circuito</translation>
+    </message>
+    <message>
+        <source>Save circuit as</source>
+        <translation>Guardar circuito como</translation>
+    </message>
+    <message>
+        <source>Start simulation</source>
+        <translation>Iniciar simulación</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Acción</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>Atajo</translation>
+    </message>
+    <message>
+        <source>Restore defaults</source>
+        <translation>Restaurar valores predeterminados</translation>
     </message>
 </context>
 </TS>

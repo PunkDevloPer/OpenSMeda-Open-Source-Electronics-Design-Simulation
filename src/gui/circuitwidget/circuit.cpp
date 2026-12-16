@@ -33,6 +33,7 @@
 #include "tunnel.h"
 #include "currentwidget.h"
 #include "thememanager.h"
+#include "shortcuts.h"
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -1075,68 +1076,47 @@ void Circuit::keyPressEvent( QKeyEvent* event )
             createComponent( compNam, compNam, sPos.toPoint() );
         }
     }
-    if( event->modifiers() & Qt::ControlModifier )
+    QString cmd = Shortcuts::match( event ); // Configurable keys, see shortcuts.cpp
+    if( cmd == "copy" )
     {
-        if( key == Qt::Key_C )
-        {
-            QRectF itemsRect = m_graphicView->selectedRect();
-            copy( itemsRect.center() );
-            clearSelection();
-        }
-        if( key == Qt::Key_X )
-        {
-            QRectF itemsRect = m_graphicView->selectedRect();
-            copy( itemsRect.center() );
-            removeItems();
-        }
-        else if( key == Qt::Key_V )
-        {
-            QPoint p = m_graphicView->rect().center();
-            paste( m_graphicView->mapToScene( p ) );
-        }
-        else if( key == Qt::Key_Z )
-        {
-            if( event->modifiers() & Qt::ShiftModifier) redo();
-            else undo();
-        }
-        else if( key == Qt::Key_Y ) redo();
-        else if( key == Qt::Key_N ) CircuitWidget::self()->newCircuit();
-        else if( key == Qt::Key_S )
-        {
-            if( event->modifiers() & Qt::ShiftModifier)
-                 CircuitWidget::self()->saveCircAs();
-            else CircuitWidget::self()->saveCirc();
-        }
-        else if( key == Qt::Key_O ) CircuitWidget::self()->openCirc();
-        else if( key == Qt::Key_A )
-        {
-            for( Component* com : m_compList ) com->setSelected( true );
-            for( Node*      nod : m_nodeList ) nod->setSelected( true );
-            for( Connector* con : m_connList ) con->setSelected( true );
-        }
-        else if( key == Qt::Key_R )
-        {
-            if ( event->modifiers() & Qt::ShiftModifier ) {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCCW();
-            } else {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCW();
-            }
-        }
-        else if( key == Qt::Key_L )
-        {
-            if ( event->modifiers() & Qt::ShiftModifier ) {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->slotV_flip();
-            } else {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->slotH_flip();
-            }
-        }
-        else QGraphicsScene::keyPressEvent( event );
+        QRectF itemsRect = m_graphicView->selectedRect();
+        copy( itemsRect.center() );
+        clearSelection();
     }
-    else if( key == Qt::Key_Delete || key == Qt::Key_Backspace )
+    else if( cmd == "cut" )
+    {
+        QRectF itemsRect = m_graphicView->selectedRect();
+        copy( itemsRect.center() );
+        removeItems();
+    }
+    else if( cmd == "paste" )
+    {
+        QPoint p = m_graphicView->rect().center();
+        paste( m_graphicView->mapToScene( p ) );
+    }
+    else if( cmd == "undo" ) undo();
+    else if( cmd == "redo" || cmd == "redoAlt" ) redo();
+    else if( cmd == "new"    ) CircuitWidget::self()->newCircuit();
+    else if( cmd == "save"   ) CircuitWidget::self()->saveCirc();
+    else if( cmd == "saveAs" ) CircuitWidget::self()->saveCircAs();
+    else if( cmd == "open"   ) CircuitWidget::self()->openCirc();
+    else if( cmd == "selectAll" )
+    {
+        for( Component* com : m_compList ) com->setSelected( true );
+        for( Node*      nod : m_nodeList ) nod->setSelected( true );
+        for( Connector* con : m_connList ) con->setSelected( true );
+    }
+    else if( cmd == "rotateCW"  ) { for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCW(); }
+    else if( cmd == "rotateCCW" ) { for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCCW(); }
+    else if( cmd == "flipH"     ) { for( Component* com : m_compList ) if( com->isSelected() ) com->slotH_flip(); }
+    else if( cmd == "flipV"     ) { for( Component* com : m_compList ) if( com->isSelected() ) com->slotV_flip(); }
+    else if( cmd == "delete" || cmd == "deleteAlt" )
     {
         removeItems();
         QGraphicsScene::keyPressEvent( event );
-    } else {
+    }
+    else if( event->modifiers() & Qt::ControlModifier ) QGraphicsScene::keyPressEvent( event ); // Not ours ("power" goes up to MainWindow)
+    else {
         if( !event->isAutoRepeat() ) // Deliver Key events ( switches )
         {
             QString keys = event->text();

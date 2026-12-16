@@ -34,6 +34,7 @@
 #include "infowidget.h"
 #include "component.h"
 #include "propdialog.h"
+#include "shortcuts.h"
 #include "utils.h"
 
 MainWindow* MainWindow::m_pSelf = nullptr;
@@ -138,7 +139,7 @@ void MainWindow::hideGui()
 
 void MainWindow::keyPressEvent( QKeyEvent* event)
 {
-    if( event->key() == Qt::Key_F5 )
+    if( Shortcuts::match( event ) == "power" )
         CircuitWidget::self()->powerCircOn();
     else
         QMainWindow::keyPressEvent( event);

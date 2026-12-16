@@ -13,6 +13,7 @@
 #include <QSettings>
 
 #include "circuitwidget.h"
+#include "shortcuts.h"
 #include "editorwindow.h"
 #include "mainwindow.h"
 #include "simulator.h"
@@ -153,6 +154,8 @@ void CircuitWidget::createActions()
     connect( saveCircAsAct, &QAction::triggered,
                       this, &CircuitWidget::saveCircAs, Qt::UniqueConnection );
 
+    updtShortcutLabels();
+
     zoomFitAct = new QAction( QIcon(":/zoomfit.svg"),tr("Zoom to fit"), this);
     zoomFitAct->setStatusTip( tr("Zoom Circuit to fit all components"));
     connect( zoomFitAct, &QAction::triggered,
@@ -198,6 +201,14 @@ void CircuitWidget::createActions()
     aboutQtAct->setStatusTip(tr("About Qt"));
     connect( aboutQtAct, &QAction::triggered,
                    qApp, &QApplication::aboutQt ); // Qt 6 refuses UniqueConnection to a static function
+}
+
+void CircuitWidget::updtShortcutLabels()
+{
+    newCircAct->setText(    Shortcuts::label( tr("New C&ircuit\tCtrl+N"), "new" ) );
+    openCircAct->setText(   Shortcuts::label( tr("&Open Circuit\tCtrl+O"), "open" ) );
+    saveCircAct->setText(   Shortcuts::label( tr("&Save Circuit\tCtrl+S"), "save" ) );
+    saveCircAsAct->setText( Shortcuts::label( tr("Save Circuit &As...\tCtrl+Shift+S"), "saveAs" ) );
 }
 
 void CircuitWidget::addPanelMenu( const QList<QAction*>& actions ) // Show/hide the main window docks

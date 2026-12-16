@@ -35,3 +35,4 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-12 | `src/simulator/e-node.{h,cpp}` | `checkSources()`: fuentes ideales (≥ 1e6 S a masa) con tensiones distintas en un nodo → `circuitError()`. Sin cambios en los cálculos |
 | 2026-12-12 | `src/gui/componentlist/itemlibrary.cpp` | Registra `AnalogTest` en la categoría Other |
 | 2026-12-12 | `src/gui/circuitwidget/circuit.cpp` | `~Circuit` llama a `clearCircuit()` antes de destruir el simulador y `clearCircuit()` vacía sus listas: elimina el segfault al salir con un circuito cargado (salida `-nogui`) |
+| 2026-12-16 | `src/gui/shortcuts.{h,cpp}` (nuevo), `src/gui/circuitwidget/{circuit,circuitview,circuitwidget}.cpp`, `src/components/component.cpp`, `src/mainwindow.cpp`, `src/gui/appdialogs/appdialog.cpp` | Atajos del lienzo configurables: tabla de comandos con los valores de upstream por defecto, pestaña de edición en Configuración y textos de menú con el atajo actual |

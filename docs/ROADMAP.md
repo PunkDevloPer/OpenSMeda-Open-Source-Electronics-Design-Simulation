@@ -68,7 +68,12 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Traducción al español de las cadenas nuevas de la UI («Editor», «Panels»,
      «Properties», «No component selected», «Speed»), añadidas a mano en
      `simulide_es.ts` sin regenerar el archivo con `lupdate`. El inglés usa el texto fuente.
-   - [ ] Iconos propios con licencia clara, atajos configurables y HiDPI.
+   - [x] Atajos configurables del lienzo (copiar, cortar, pegar, deshacer, rehacer,
+     seleccionar todo, eliminar, girar, voltear, nuevo/abrir/guardar y F5): pestaña
+     «Shortcuts» en Configuración, guardados en `simulide.ini` (`[shortcuts]`), mismos
+     valores por defecto que upstream. Los menús muestran el atajo configurado. Los atajos
+     del editor de código y los Alt+tecla de componentes (ya configurables) no cambian.
+   - [ ] Iconos propios con licencia clara y HiDPI.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
