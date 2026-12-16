@@ -73,7 +73,17 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      «Shortcuts» en Configuración, guardados en `simulide.ini` (`[shortcuts]`), mismos
      valores por defecto que upstream. Los menús muestran el atajo configurado. Los atajos
      del editor de código y los Alt+tecla de componentes (ya configurables) no cambian.
-   - [ ] Iconos propios con licencia clara y HiDPI.
+   - [x] HiDPI revisado (2026-12-16), sin cambios de código. Con Qt 6, capturas
+     `-screenshot` con `QT_QPA_PLATFORM=offscreen` y `QT_SCALE_FACTOR` 1, 1,5 y 2 (ventana
+     vacía y `tests/circuits/analog/lm555_monostable_high_1096us.sim2`): lienzo, textos, cables,
+     rejilla e iconos nítidos y proporcionados. Qt 6 escala con el `devicePixelRatio` y el
+     `fontScale` de upstream queda en 1,0 (DPI lógico 96); los iconos tintados se generan a
+     64 px lógicos × DPR. Límites: con Qt 5 no hay escalado automático de Qt (se mantiene el
+     `fontScale` de upstream, según el DPI lógico); las imágenes de mapa de bits de algunos
+     componentes (placas, pantallas) se amplían sin más detalle; un `fontScale` guardado
+     por una versión Qt 5 en una pantalla HiDPI escalaría dos veces con Qt 6 (se corrige en
+     Configuración); no probado en pantalla HiDPI real ni con monitores de DPI distinto.
+   - [ ] Iconos propios con licencia clara.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
