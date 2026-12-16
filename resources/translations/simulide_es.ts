@@ -893,6 +893,10 @@
 <context>
     <name>CircuitWidget</name>
     <message>
+        <source>Panels</source>
+        <translation>Paneles</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="133"/>
         <source>New C&amp;ircuit	Ctrl+N</source>
         <translation>Nuevo C&amp;ircuito	Ctrl+N</translation>
@@ -3136,6 +3140,10 @@ No se pudo encontrar el archivo:
 <context>
     <name>InfoWidget</name>
     <message>
+        <source>Speed</source>
+        <translation>Velocidad</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/appdialogs/infowidget.cpp" line="83"/>
         <source>Speed: Debugger</source>
         <translation>Velocidad: Depurador</translation>
@@ -4062,6 +4070,18 @@ No se pudo encontrar el archivo:
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation>Propiedades</translation>
+    </message>
+    <message>
+        <source>No component selected</source>
+        <translation>Ningún componente seleccionado</translation>
+    </message>
     <message>
         <location filename="../../src/mainwindow.cpp" line="102"/>
         <source>Looks like SimulIDE crashed...</source>

@@ -65,9 +65,10 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      «Panels», las propiedades vuelven a abrirse como ventana. Probado en pantalla con Qt 6
      por el propietario (2026-12-16). «Reset Values» revierte a los valores de la primera apertura del diálogo,
      como en upstream.
-   - [ ] Iconos propios con licencia clara, atajos configurables, traducciones es/en
-     (incluidas las cadenas nuevas «Components», «Editor», «Panels», «Properties»,
-     «No component selected») y HiDPI.
+   - [x] Traducción al español de las cadenas nuevas de la UI («Editor», «Panels»,
+     «Properties», «No component selected», «Speed»), añadidas a mano en
+     `simulide_es.ts` sin regenerar el archivo con `lupdate`. El inglés usa el texto fuente.
+   - [ ] Iconos propios con licencia clara, atajos configurables y HiDPI.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
