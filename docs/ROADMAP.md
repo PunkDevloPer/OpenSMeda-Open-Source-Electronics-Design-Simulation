@@ -117,7 +117,12 @@ Adelantado por decisión del propietario (2026-12-16, ADR 0005, rama `eda-import
   Comprobado con dos bibliotecas reales de KiCad 9 y su dibujo en SimulIDE fuera de
   pantalla. Límites: el cuerpo es una caja (triángulos y arcos no se dibujan); sin
   estilo De Morgan; los campos `Sim.*` (SPICE) no se leen todavía.
-- [ ] Eagle (`.lbr`) y EasyEDA (JSON) sobre el mismo modelo.
+- [x] Eagle (`.lbr`, XML): un paquete por *device set* (o por puerta), números de pin
+  desde los pads del primer dispositivo, cuerpo con los cables y rectángulos de la capa 94.
+  Mismo menú, ahora «Import Symbol Library...», y la misma opción `-importsym`. Prueba con
+  dos bibliotecas escritas para el proyecto (13/13 en `run_interop_tests.sh`). No probado
+  con bibliotecas reales de Eagle (no hay ninguna en esta máquina).
+- [ ] EasyEDA (JSON) sobre el mismo modelo.
 - [ ] Guardar los campos `Sim.*` para el adaptador ngspice.
 
 ## Riesgos registrados

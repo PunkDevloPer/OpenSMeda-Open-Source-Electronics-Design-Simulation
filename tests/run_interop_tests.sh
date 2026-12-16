@@ -1,7 +1,8 @@
 #!/bin/bash
 # Checks the library importers (-importsym) against reviewed reference output.
-#   tests/interop/kicad/test_symbols.kicad_sym  library written for these tests
-#   tests/interop/kicad/expected/               reviewed .package files and report
+#   tests/interop/kicad/test_symbols.kicad_sym  KiCad library written for these tests
+#   tests/interop/eagle/*.lbr                   Eagle libraries written for these tests
+#   tests/interop/*/expected*/                  reviewed .package files and reports
 # Also checks that existing files are not overwritten and that bad input fails.
 #
 # Usage: tests/run_interop_tests.sh [path/to/simulide]
@@ -41,5 +42,29 @@ printf '(not_a_library)' > "$TMP/other.kicad_sym"
 "$BIN" -importsym "$TMP/other.kicad_sym" "$TMP/other" 2>/dev/null
 [ $? = 1 ] && [ ! -e "$TMP/other" ]
 check $? "kicad: other S-expression file rejected"
+
+# 4. Eagle: device sets with pads, and a library with symbols only
+EAGLE="$ROOT/tests/interop/eagle"
+"$BIN" -importsym "$EAGLE/test_library.lbr" "$TMP/eagle" > "$TMP/eagle.txt"
+check $? "eagle: exit code 0"
+sed "s#$TMP/eagle#OUT#" "$TMP/eagle.txt" | diff -u "$EAGLE/expected/report.txt" -
+check $? "eagle: report"
+diff -r -u --exclude=report.txt "$EAGLE/expected" "$TMP/eagle"
+check $? "eagle: package files"
+"$BIN" -importsym "$EAGLE/symbols_only.lbr" "$TMP/eagle_sym" > /dev/null && diff -r -u "$EAGLE/expected_symbols_only" "$TMP/eagle_sym"
+check $? "eagle: symbols only"
+
+# 5. Bad Eagle input and unknown formats fail with exit code 1 and write nothing
+printf '<?xml version="1.0"?>\n<eagle><drawing><library><symbols>' > "$TMP/broken.lbr"
+"$BIN" -importsym "$TMP/broken.lbr" "$TMP/broken_lbr" 2> "$TMP/err.txt"
+[ $? = 1 ] && grep -q "line" "$TMP/err.txt" && [ ! -e "$TMP/broken_lbr" ]
+check $? "eagle: malformed XML rejected"
+printf '<?xml version="1.0"?>\n<eagle><drawing><schematic/></drawing></eagle>' > "$TMP/sheet.lbr"
+"$BIN" -importsym "$TMP/sheet.lbr" "$TMP/sheet" 2>/dev/null
+[ $? = 1 ] && [ ! -e "$TMP/sheet" ]
+check $? "eagle: schematic file rejected"
+"$BIN" -importsym "$KICAD/expected/report.txt" "$TMP/txt" 2>/dev/null
+[ $? = 1 ] && [ ! -e "$TMP/txt" ]
+check $? "unknown format rejected"
 
 exit $FAIL

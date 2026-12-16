@@ -7,19 +7,11 @@
 
 #pragma once
 
-#include <QStringList>
+#include "packagewriter.h"
 
-// Imports a KiCad symbol library (.kicad_sym, KiCad 6+) as SimulIDE .package files:
-// pins and a box for the body, no electrical model (see docs/adr/0005-kicad-symbol-import.md).
-// Only QtCore: usable without the main window.
+// Imports a KiCad symbol library (.kicad_sym, KiCad 6+) as SimulIDE .package files
+// (see packagewriter.h and docs/adr/0005-kicad-symbol-import.md).
 namespace KicadSymbols
 {
-    struct Report
-    {
-        QString error;        // Not empty: nothing was imported
-        QStringList written;  // Package files written
-        QStringList warnings; // Skipped symbols or files, unsupported items
-    };
-
-    Report importLibrary( const QString& libFile, const QString& outDir );
+    Interop::Report importLibrary( const QString& libFile, const QString& outDir );
 }

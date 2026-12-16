@@ -9,11 +9,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QMap>
-#include <QRectF>
-#include <QSaveFile>
 #include <QSet>
-#include <QTextStream>
-#include <QtMath>
 
 #include "kicadsymbols.h"
 
@@ -128,24 +124,8 @@ class Reader
 
 // ---- Symbol model ---------------------------------------------------------------------
 
-const double kPxPerMm = 8/2.54;   // SimulIDE grid: 8 px per 100 mil
-
-struct Pin
-{
-    QString number;
-    QString name;
-    QString type;     // Electrical type
-    QString style;    // Graphic style
-    double x = 0, y = 0, length = 0; // mm, Y up
-    int angle = 0;    // Direction from the connection point toward the body
-    bool hidden = false;
-};
-
-struct Unit
-{
-    QList<Pin> pins;
-    QList<QRectF> rects; // mm, Y up; other shapes are not converted
-};
+using Interop::Pin;
+using Interop::Unit;
 
 // Sub-symbols are named "NAME_UNIT_STYLE": unit 0 is common to all units
 bool unitAndStyle( const QString& subName, int& unit, int& style )
@@ -158,6 +138,14 @@ bool unitAndStyle( const QString& subName, int& unit, int& style )
     return okU && okS;
 }
 
+QString pinLabel( QString name )
+{
+    if( name == "~" ) return QString();                                   // No name
+    if( name.startsWith("~{") && name.endsWith("}") && name.count("~{") == 1 )
+        return "!"+name.mid( 2, name.size()-3 );                          // Whole name overbarred
+    return name.remove("~{").remove("}");
+}
+
 void readItems( const Node& node, Unit& unit )
 {
     for( const Node& item : node.list )
@@ -166,12 +154,14 @@ void readItems( const Node& node, Unit& unit )
         if( h == "pin" )
         {
             Pin pin;
-            pin.type  = item.str( 1 );
-            pin.style = item.str( 2 );
+            QString type  = item.str( 1 );  // Electrical type
+            QString style = item.str( 2 );  // Graphic style
+            if     ( type == "no_connect" )     pin.type = "nc";
+            else if( style.contains("inverted") ) pin.type = "inv";
             if( const Node* at = item.child("at") ) { pin.x = at->num( 1 ); pin.y = at->num( 2 ); pin.angle = int( at->num( 3 ) ); }
             if( const Node* len = item.child("length") ) pin.length = len->num( 1 );
-            if( const Node* n = item.child("name")   ) pin.name   = n->str( 1 );
-            if( const Node* n = item.child("number") ) pin.number = n->str( 1 );
+            if( const Node* n = item.child("name")   ) pin.label = pinLabel( n->str( 1 ) );
+            if( const Node* n = item.child("number") ) pin.id    = n->str( 1 );
             const Node* hide = item.child("hide");                  // "(hide yes)" or a bare "hide"
             pin.hidden = item.hasAtom("hide") || ( hide && hide->str( 1 ) != "no" );
             unit.pins.append( pin );
@@ -185,86 +175,11 @@ void readItems( const Node& node, Unit& unit )
         }
     }
 }
-
-QString pinLabel( QString name )
-{
-    if( name == "~" ) return QString();                                   // No name
-    if( name.startsWith("~{") && name.endsWith("}") && name.count("~{") == 1 )
-        return "!"+name.mid( 2, name.size()-3 );                          // Whole name overbarred
-    return name.remove("~{").remove("}");
-}
-
-QString fileSafe( QString name )
-{
-    for( QChar& c : name )
-        if( !c.isLetterOrNumber() && c != '-' && c != '+' && c != '.' ) c = '_';
-    return name;
-}
-
-QString packageText( const QString& libName, const QString& symName, const QString& pkgName, const Unit& unit )
-{
-    // Body: box around the inner ends of the pins and the rectangles, on the 8 px grid
-    double minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-    auto add = [&]( QPointF p ){ p = QPointF( qRound64( p.x()*1e6 )/1e6, qRound64( p.y()*1e6 )/1e6 ); // cos(270°) is not 0
-                                 minX = qMin( minX, p.x() ); minY = qMin( minY, p.y() );
-                                 maxX = qMax( maxX, p.x() ); maxY = qMax( maxY, p.y() ); };
-    auto toPx = []( double x, double y ){ return QPointF( x*kPxPerMm, -y*kPxPerMm ); };
-
-    for( const Pin& pin : unit.pins )
-    {
-        double a = qDegreesToRadians( double( pin.angle ) );
-        add( toPx( pin.x+pin.length*qCos( a ), pin.y+pin.length*qSin( a ) ) );
-    }
-    for( const QRectF& r : unit.rects ) { add( toPx( r.left(), r.top() ) ); add( toPx( r.right(), r.bottom() ) ); }
-
-    int left   = int( qFloor( minX/8 ) )*8;            // Callers ensure at least one pin
-    int top    = int( qFloor( minY/8 ) )*8;
-    int width  = qMax( 1, int( qCeil( maxX/8 ) ) - left/8 );
-    int height = qMax( 1, int( qCeil( maxY/8 ) ) - top/8 );
-
-    QString comment = QString("Imported from KiCad library %1, symbol %2. Pins and body box only: "
-                              "no electrical model, it does not simulate.").arg( libName, symName );
-    comment.replace("--", "- -");
-
-    QString out;
-    QTextStream s( &out );
-    s << "<!-- " << comment << " -->\n\n";
-    s << "<packageB name=\"" << pkgName.toHtmlEscaped() << "\" width=\"" << width << "\" height=\"" << height
-      << "\" background=\"\" type=\"None\" logic_symbol=\"false\" >\n\n";
-
-    QSet<QString> ids;
-    int index = 0;
-    for( const Pin& pin : unit.pins )
-    {
-        index++;
-        QString id = pin.number;
-        id.remove(' ');
-        if( id.isEmpty() ) id = "P"+QString::number( index );
-        QString unique = id;
-        for( int n=2; ids.contains( unique ); ++n ) unique = id+"_"+QString::number( n ); // Stacked pins
-        ids.insert( unique );
-
-        QString type;
-        if     ( pin.type == "no_connect" )   type = "nc";
-        else if( pin.style.contains("inverted") ) type = "inv";
-
-        QPointF p = toPx( pin.x, pin.y );
-        s << "    <pin type=\"" << type
-          << "\" xpos=\""   << qRound( p.x() ) - left
-          << "\" ypos=\""   << qRound( p.y() ) - top
-          << "\" angle=\""  << ( ( pin.angle+180 ) % 360 + 360 ) % 360
-          << "\" length=\"" << qMax( 1, qRound( pin.length*kPxPerMm ) )
-          << "\" space=\"0\" id=\"" << unique.toHtmlEscaped()
-          << "\" label=\"" << pinLabel( pin.name ).toHtmlEscaped() << "\" />\n";
-    }
-    s << "    \n</packageB>\n";
-    return out;
-}
 } // namespace
 
-KicadSymbols::Report KicadSymbols::importLibrary( const QString& libFile, const QString& outDir )
+Interop::Report KicadSymbols::importLibrary( const QString& libFile, const QString& outDir )
 {
-    Report report;
+    Interop::Report report;
 
     QFile file( libFile );
     if( file.size() > 64*1024*1024 ) { report.error = QString("%1: file too big").arg( libFile ); return report; }
@@ -319,23 +234,11 @@ KicadSymbols::Report KicadSymbols::importLibrary( const QString& libFile, const 
             Unit unit = it.value();
             unit.pins  = common.pins  + unit.pins;
             unit.rects = common.rects + unit.rects;
-            if( unit.pins.isEmpty() ) { report.warnings << symName+": no pins, skipped"; continue; }
 
             QString pkgName = symName;
             if( units.size() > 1 ) pkgName += "_"+QString( QChar('A'+( it.key()-1 )%26 ) );
 
-            int hidden = 0;
-            for( const Pin& p : unit.pins ) if( p.hidden ) hidden++;
-            if( hidden ) report.warnings << pkgName+QString(": %1 hidden pins included").arg( hidden );
-
-            QString path = dir.filePath( fileSafe( pkgName )+".package" );
-            if( QFile::exists( path ) ) { report.warnings << path+": already exists, not overwritten"; continue; }
-
-            QSaveFile out( path ); // Atomic: nothing written unless all of it is
-            if( !out.open( QFile::WriteOnly | QFile::Text ) ) { report.warnings << path+": "+out.errorString(); continue; }
-            out.write( packageText( libName, symName, pkgName, unit ).toUtf8() );
-            if( !out.commit() ) { report.warnings << path+": "+out.errorString(); continue; }
-            report.written << path;
+            Interop::writePackage( dir, pkgName, "KiCad library "+libName+", symbol "+symName, unit, report );
         }
     }
     if( symbols.isEmpty() ) report.warnings << libFile+": no symbols";

@@ -28,7 +28,7 @@
 #include "e-diode.h"
 #include "linker.h"
 #include "shortcuts.h"
-#include "kicadsymbols.h"
+#include "libraryimport.h"
 
 #define tr(str) QCoreApplication::translate("CircuitView",str)
 
@@ -274,7 +274,7 @@ void CircuitView::contextMenuEvent( QContextMenuEvent* event )
         connect(importCircAct, &QAction::triggered,
                          this, &CircuitView::importCirc, Qt::UniqueConnection );
 
-        QAction* importSymAct = menu.addAction( ThemeManager::self()->icon(":/load.svg"), tr("Import KiCad Symbols...") );
+        QAction* importSymAct = menu.addAction( ThemeManager::self()->icon(":/load.svg"), tr("Import Symbol Library...") );
         connect( importSymAct, &QAction::triggered,
                          this, &CircuitView::importSymbols, Qt::UniqueConnection );
 
@@ -316,11 +316,11 @@ void CircuitView::zoomOne()
 
 void CircuitView::importCirc() { Circuit::self()->importCircuit(); }
 
-void CircuitView::importSymbols() // KiCad symbols -> .package files without electrical model (ADR 0005)
+void CircuitView::importSymbols() // KiCad or Eagle symbols -> .package files without electrical model (ADR 0005)
 {
     QSettings* settings = MainWindow::self()->settings();
-    QString lib = QFileDialog::getOpenFileName( this, tr("Import KiCad Symbols"), settings->value("importSymDir").toString()
-                                              , tr("KiCad symbol libraries (*.kicad_sym);;All files (*)") );
+    QString lib = QFileDialog::getOpenFileName( this, tr("Import Symbol Library"), settings->value("importSymDir").toString()
+                                              , tr("Symbol libraries (*.kicad_sym *.lbr);;KiCad (*.kicad_sym);;Eagle (*.lbr);;All files (*)") );
     if( lib.isEmpty() ) return;
     QFileInfo info( lib );
     settings->setValue("importSymDir", info.absolutePath() );
@@ -330,11 +330,11 @@ void CircuitView::importSymbols() // KiCad symbols -> .package files without ele
     outDir += "/"+info.completeBaseName(); // One folder per library
 
     QGuiApplication::setOverrideCursor( Qt::WaitCursor );
-    KicadSymbols::Report report = KicadSymbols::importLibrary( lib, outDir );
+    Interop::Report report = Interop::importLibrary( lib, outDir );
     QGuiApplication::restoreOverrideCursor();
 
     QMessageBox box( this );
-    box.setWindowTitle( tr("Import KiCad Symbols") );
+    box.setWindowTitle( tr("Import Symbol Library") );
     if( !report.error.isEmpty() )
     {
         box.setIcon( QMessageBox::Warning );

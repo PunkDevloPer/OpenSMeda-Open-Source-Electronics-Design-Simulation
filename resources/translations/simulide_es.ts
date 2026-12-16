@@ -864,16 +864,16 @@
 <context>
     <name>CircuitView</name>
     <message>
-        <source>Import KiCad Symbols...</source>
-        <translation>Importar símbolos de KiCad...</translation>
+        <source>Import Symbol Library...</source>
+        <translation>Importar biblioteca de símbolos...</translation>
     </message>
     <message>
-        <source>Import KiCad Symbols</source>
-        <translation>Importar símbolos de KiCad</translation>
+        <source>Import Symbol Library</source>
+        <translation>Importar biblioteca de símbolos</translation>
     </message>
     <message>
-        <source>KiCad symbol libraries (*.kicad_sym);;All files (*)</source>
-        <translation>Bibliotecas de símbolos de KiCad (*.kicad_sym);;Todos los archivos (*)</translation>
+        <source>Symbol libraries (*.kicad_sym *.lbr);;KiCad (*.kicad_sym);;Eagle (*.lbr);;All files (*)</source>
+        <translation>Bibliotecas de símbolos (*.kicad_sym *.lbr);;KiCad (*.kicad_sym);;Eagle (*.lbr);;Todos los archivos (*)</translation>
     </message>
     <message>
         <source>Folder for the packages</source>

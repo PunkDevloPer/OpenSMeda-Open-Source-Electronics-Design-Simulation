@@ -1,4 +1,4 @@
-# ADR 0005 — Importar símbolos de KiCad como paquetes sin simulación
+# ADR 0005 — Importar símbolos de KiCad y Eagle como paquetes sin simulación
 
 - Estado: aceptado (2026-12-16)
 - Fecha: 2026-12-16
@@ -44,6 +44,23 @@ eléctrico. AGENTS.md §4 pide no presentar algo que no simula como si fuera un 
 6. **Licencias:** el importador lee archivos que aporta el usuario y no se incluye
    ninguna biblioteca de terceros en el repositorio. Las pruebas usan un archivo escrito
    para este proyecto.
+
+## Ampliación: Eagle (2026-12-16)
+- `.lbr` (XML de Eagle 6+) con `QXmlStreamReader` (no descarga `eagle.dtd` y limita la
+  expansión de entidades). La DTD no se publica en la red; las reglas se tomaron de la
+  documentación de importación de KiCad (https://dev-docs.kicad.org/en/import-formats/eagle/)
+  y de su importador (`sch_io_eagle.cpp`, `loadPin`): milímetros con Y hacia arriba; el
+  `(x,y)` del pin es el punto de conexión y `rot` R0 apunta hacia +X, igual que el ángulo 0
+  de KiCad; longitudes `point`/`short`/`middle`/`long` = 0/2,54/5,08/7,62 mm (`long` por
+  defecto). El reflejo `M` se aplica (KiCad lo ignora en los pines).
+- Un paquete por *device set*, o uno por puerta si tiene varias. Los números de pin salen
+  de los `<connect pad>` del primer dispositivo; con varios pads se usa el primero y se
+  avisa. Sin dispositivos ni conexiones, el id es el nombre del pin. Una biblioteca sin
+  *device sets* se importa por símbolos.
+- Cuerpo: cables y rectángulos de la capa 94 («Symbols»). Nombres: se quita el sufijo
+  `@n`; `!X` (barra completa) pasa a `!X` y las barras parciales se quitan.
+- Código común de KiCad y Eagle en `packagewriter.{h,cpp}` (modelo y escritura) y
+  `libraryimport.{h,cpp}` (elige el formato por la extensión).
 
 ## Alternativas
 - Convertir también el dibujo a una imagen de fondo del paquete: aplazado; la caja basta
