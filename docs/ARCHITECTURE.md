@@ -14,6 +14,7 @@ Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente d
 | `src/components/` | 40 k | Componentes de usuario (pasivos, activos, lógica, fuentes, medidores, salidas, MCU, subcircuitos) | Models |
 | `src/gui/` | 25 k | Ventana, lienzo (`circuitwidget/`), editor de código y depuradores, plots, propiedades, test por lotes | UI / Schematic / Instruments |
 | `src/microsim/` | 12,6 k | Infraestructura MCU común: puertos, timers, UART/SPI/TWI, ADC, interrupciones, núcleo scripted y puente QEMU | Simulation (MCU) |
+| `src/interop/` | 0,3 k | Importador de símbolos de KiCad a `.package` (solo QtCore, ADR 0005) | Interop |
 | `src/angel/` | 74 k | AngelScript 2.x embebido (terceros, zlib) | Automation/scripting |
 | `src/plugins/` | — | `PluginManager` (QPluginLoader) e interfaz `AppIface` | — |
 | `plugins/` | 26 k | Plugins compilados aparte: `avr`, `pic`, `i51`, `mcs65`, `z80`, `stm32`, `espressif`, `testplugin` | MCU |
@@ -23,6 +24,8 @@ Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente d
 Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: `-nogui`,
 `-test <carpeta>` (test por lotes), `-screenshot <png>` (guarda la ventana a 1440×900 y
 sale; funciona con `QT_QPA_PLATFORM=offscreen`), o ruta a `.sim1/.sim2`.
+`-importsym <lib.kicad_sym> <carpeta>` va antes de crear la ventana (`QCoreApplication`,
+sin pantalla) y sale con 0, o 1 si la biblioteca no se puede leer.
 
 Tema: `ThemeManager` define los colores de cada modo (oscuro por defecto, clave
 `uiTheme` en `simulide.ini`), la paleta Qt y los colores del lienzo, y aplica

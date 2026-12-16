@@ -115,6 +115,7 @@ set( HOST_INCLUDE_DIRS
     src/gui/properties
     src/gui/serial
     src/gui/testing
+    src/interop
     src/simulator
     src/simulator/elements
     src/simulator/elements/active

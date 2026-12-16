@@ -10,6 +10,7 @@
 #include <QSvgGenerator>
 #include <QMimeData>
 #include <QFileDialog>
+#include <QMessageBox>
 #include <QSettings>
 #include <QGuiApplication>
 #include <QScrollBar>
@@ -27,6 +28,7 @@
 #include "e-diode.h"
 #include "linker.h"
 #include "shortcuts.h"
+#include "kicadsymbols.h"
 
 #define tr(str) QCoreApplication::translate("CircuitView",str)
 
@@ -272,6 +274,10 @@ void CircuitView::contextMenuEvent( QContextMenuEvent* event )
         connect(importCircAct, &QAction::triggered,
                          this, &CircuitView::importCirc, Qt::UniqueConnection );
 
+        QAction* importSymAct = menu.addAction( ThemeManager::self()->icon(":/load.svg"), tr("Import KiCad Symbols...") );
+        connect( importSymAct, &QAction::triggered,
+                         this, &CircuitView::importSymbols, Qt::UniqueConnection );
+
         QAction* saveImgAct = menu.addAction( ThemeManager::self()->icon(":/saveimage.svg"), tr("Save Circuit as Image") );
         connect( saveImgAct, &QAction::triggered,
                        this, &CircuitView::saveImage, Qt::UniqueConnection );
@@ -309,6 +315,39 @@ void CircuitView::zoomOne()
 }
 
 void CircuitView::importCirc() { Circuit::self()->importCircuit(); }
+
+void CircuitView::importSymbols() // KiCad symbols -> .package files without electrical model (ADR 0005)
+{
+    QSettings* settings = MainWindow::self()->settings();
+    QString lib = QFileDialog::getOpenFileName( this, tr("Import KiCad Symbols"), settings->value("importSymDir").toString()
+                                              , tr("KiCad symbol libraries (*.kicad_sym);;All files (*)") );
+    if( lib.isEmpty() ) return;
+    QFileInfo info( lib );
+    settings->setValue("importSymDir", info.absolutePath() );
+
+    QString outDir = QFileDialog::getExistingDirectory( this, tr("Folder for the packages"), info.absolutePath() );
+    if( outDir.isEmpty() ) return;
+    outDir += "/"+info.completeBaseName(); // One folder per library
+
+    QGuiApplication::setOverrideCursor( Qt::WaitCursor );
+    KicadSymbols::Report report = KicadSymbols::importLibrary( lib, outDir );
+    QGuiApplication::restoreOverrideCursor();
+
+    QMessageBox box( this );
+    box.setWindowTitle( tr("Import KiCad Symbols") );
+    if( !report.error.isEmpty() )
+    {
+        box.setIcon( QMessageBox::Warning );
+        box.setText( report.error );
+    }else{
+        box.setIcon( report.warnings.isEmpty() ? QMessageBox::Information : QMessageBox::Warning );
+        box.setText( tr("Packages written: %1\nFolder: %2").arg( report.written.size() ).arg( outDir ) );
+        box.setInformativeText( tr("They have pins and a body box only: no electrical model, they do not simulate.\n"
+                                   "Drop a .package file on the circuit to place it.") );
+        box.setDetailedText( ( report.warnings+report.written ).join("\n") );
+    }
+    box.exec();
+}
 
 void CircuitView::slotPaste() { m_circuit->paste( m_eventpoint ); }
 

@@ -109,6 +109,17 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
 
+Adelantado por decisión del propietario (2026-12-16, ADR 0005, rama `eda-import`):
+- [x] Importar bibliotecas de símbolos de KiCad (`.kicad_sym`, KiCad 6+) como `.package`
+  sin modelo eléctrico: menú contextual del lienzo «Import KiCad Symbols...» y
+  `simulide -importsym <lib> <carpeta>`. Prueba `tests/run_interop_tests.sh` (biblioteca
+  escrita para el proyecto, salida revisada a mano, sin sobrescritura, entrada rota).
+  Comprobado con dos bibliotecas reales de KiCad 9 y su dibujo en SimulIDE fuera de
+  pantalla. Límites: el cuerpo es una caja (triángulos y arcos no se dibujan); sin
+  estilo De Morgan; los campos `Sim.*` (SPICE) no se leen todavía.
+- [ ] Eagle (`.lbr`) y EasyEDA (JSON) sobre el mismo modelo.
+- [ ] Guardar los campos `Sim.*` para el adaptador ngspice.
+
 ## Riesgos registrados
 - Motor acoplado a UI y singletons → cualquier refactor sin harness es ciego.
 - `-Ofast` está anulado por el `-O2` de qmake; si se elimina ese `-O2`, entraría fast-math y ocultaría NaN/Inf.

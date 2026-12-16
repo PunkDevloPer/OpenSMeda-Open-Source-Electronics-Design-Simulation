@@ -14,6 +14,7 @@
 #include "circuitwidget.h"
 #include "editorwindow.h"
 #include "batchtest.h"
+#include "kicadsymbols.h"
 
 void myMessageOutput( QtMsgType type, const QMessageLogContext &context, const QString &msg )
 {
@@ -59,6 +60,21 @@ int main( int argc, char *argv[] )
         freopen("CONOUT$", "w", stderr);
     }
 #endif
+
+    if( argc > 1 && QString( argv[1] ) == "-importsym" ) // Headless: no window, no display needed
+    {
+        QCoreApplication core( argc, argv );
+        if( argc != 4 ){
+            fprintf( stderr, "Usage: simulide -importsym <library.kicad_sym> <output folder>\n" );
+            return 2;
+        }
+        KicadSymbols::Report report = KicadSymbols::importLibrary( QString::fromLocal8Bit( argv[2] )
+                                                                , QString::fromLocal8Bit( argv[3] ) );
+        for( const QString& f : report.written  ) printf( "written: %s\n", qPrintable( f ) );
+        for( const QString& w : report.warnings ) printf( "warning: %s\n", qPrintable( w ) );
+        if( !report.error.isEmpty() ) fprintf( stderr, "ERROR: %s\n", qPrintable( report.error ) );
+        return report.error.isEmpty() ? 0 : 1;
+    }
 
     QApplication app( argc, argv );
 

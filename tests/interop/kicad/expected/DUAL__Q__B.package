@@ -1,0 +1,8 @@
+<!-- Imported from KiCad library test_symbols, symbol DUAL "Q". Pins and body box only: no electrical model, it does not simulate. -->
+
+<packageB name="DUAL &quot;Q&quot;_B" width="1" height="1" background="" type="None" logic_symbol="false" >
+
+    <pin type="" xpos="0" ypos="-8" angle="90" length="8" space="0" id="8" label="V+" />
+    <pin type="" xpos="16" ypos="8" angle="0" length="8" space="0" id="7" label="Y" />
+    
+</packageB>

@@ -864,6 +864,34 @@
 <context>
     <name>CircuitView</name>
     <message>
+        <source>Import KiCad Symbols...</source>
+        <translation>Importar símbolos de KiCad...</translation>
+    </message>
+    <message>
+        <source>Import KiCad Symbols</source>
+        <translation>Importar símbolos de KiCad</translation>
+    </message>
+    <message>
+        <source>KiCad symbol libraries (*.kicad_sym);;All files (*)</source>
+        <translation>Bibliotecas de símbolos de KiCad (*.kicad_sym);;Todos los archivos (*)</translation>
+    </message>
+    <message>
+        <source>Folder for the packages</source>
+        <translation>Carpeta para los paquetes</translation>
+    </message>
+    <message>
+        <source>Packages written: %1
+Folder: %2</source>
+        <translation>Paquetes escritos: %1
+Carpeta: %2</translation>
+    </message>
+    <message>
+        <source>They have pins and a body box only: no electrical model, they do not simulate.
+Drop a .package file on the circuit to place it.</source>
+        <translation>Solo tienen pines y una caja como cuerpo: sin modelo eléctrico, no simulan.
+Suelta un archivo .package en el circuito para colocarlo.</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="253"/>
         <source>Paste</source>
         <translation>Pegar</translation>

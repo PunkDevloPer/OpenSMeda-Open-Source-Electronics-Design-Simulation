@@ -37,6 +37,7 @@ class CircuitView : public QGraphicsView
         void saveImage();
         void slotPaste();
         void importCirc();
+        void importSymbols();
         void zoomToFit();
         void zoomSelected();
         void zoomOne();
