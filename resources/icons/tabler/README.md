@@ -1,7 +1,8 @@
 # Tabler Icons (subset)
 
 Source: `@tabler/icons` 3.58.0, `icons/outline/*.svg`, downloaded from
-https://unpkg.com/@tabler/icons@3.58.0/ on 2026-12-13. License: MIT, see `LICENSE`
+https://unpkg.com/@tabler/icons@3.58.0/ on 2026-12-13 (arrows-exchange, circle-dot,
+circle-off, file-import, link, pencil, reload, terminal-2 and unlink on 2026-12-16). License: MIT, see `LICENSE`
 (Copyright (c) 2020-2026 Paweł Kuna). Upstream: https://tabler.io/icons
 
 Files are unmodified, except the `sim-*.svg` files, which are copies with a fixed stroke

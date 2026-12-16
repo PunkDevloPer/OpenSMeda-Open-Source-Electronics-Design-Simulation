@@ -209,7 +209,7 @@ void Tunnel::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
         QAction* hideAction = menu->addAction( m_theme->icon(":nobreakpoint.png"),tr("Hide group") );
         QObject::connect( hideAction, &QAction::triggered, [=](){ hideGroup(); } );
     }else{
-        QAction* showAction = menu->addAction( m_theme->icon(":/breakpoint.png"),tr("Show group") );
+        QAction* showAction = menu->addAction( m_theme->icon(":/breakpoint.svg"),tr("Show group") );
         QObject::connect( showAction, &QAction::triggered, [=](){ showGroup(); } );
     }
     QAction* nameAction = menu->addAction( m_theme->icon(":/rename.svg"),tr("Rename group") );

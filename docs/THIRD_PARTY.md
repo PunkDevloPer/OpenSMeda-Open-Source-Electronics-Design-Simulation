@@ -17,4 +17,4 @@ redistribuir binarios.
 | Binarios QEMU (STM32/ESP) | referenciados por `qemu_linux.qrc` (no presente) | QEMU es GPL-2.0 | No incluidos; si se empaquetan, ofrecer fuente correspondiente |
 | Qt 5.15 (sistema) | dependencia dinámica | LGPL-3.0 / GPL | Enlace dinámico desde paquetes Debian |
 | zlib (sistema) | `-lz` | zlib | — |
-| Tabler Icons 3.58.0 (Paweł Kuna), 42 iconos + 5 variantes de color | `resources/icons/tabler/` | MIT (`resources/icons/tabler/LICENSE`) | Verificada en el paquete npm; procedencia y cambios en `resources/icons/tabler/README.md` |
+| Tabler Icons 3.58.0 (Paweł Kuna), 51 iconos + 5 variantes de color | `resources/icons/tabler/` | MIT (`resources/icons/tabler/LICENSE`) | Verificada en el paquete npm; procedencia y cambios en `resources/icons/tabler/README.md` |

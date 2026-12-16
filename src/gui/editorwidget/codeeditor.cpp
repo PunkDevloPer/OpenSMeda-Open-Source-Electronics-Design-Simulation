@@ -1076,11 +1076,11 @@ void LineNumberArea::contextMenuEvent( QContextMenuEvent *event)
     
     QMenu menu;
 
-    QAction* addBrkAction = menu.addAction( ThemeManager::self()->icon(":/breakpoint.png"),tr( "Add BreakPoint" ) );
+    QAction* addBrkAction = menu.addAction( ThemeManager::self()->icon(":/breakpoint.svg"),tr( "Add BreakPoint" ) );
     connect( addBrkAction, &QAction::triggered,
                m_codeEditor, &CodeEditor::slotAddBreak, Qt::UniqueConnection );
 
-    QAction* remBrkAction = menu.addAction( ThemeManager::self()->icon(":/nobreakpoint.png"),tr( "Remove BreakPoint" ) );
+    QAction* remBrkAction = menu.addAction( ThemeManager::self()->icon(":/nobreakpoint.svg"),tr( "Remove BreakPoint" ) );
     connect( remBrkAction, &QAction::triggered,
                m_codeEditor, &CodeEditor::slotRemBreak, Qt::UniqueConnection );
 

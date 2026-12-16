@@ -92,22 +92,22 @@
         <file alias="rotate180.svg">../resources/icons/tabler/rotate-360.svg</file>
         <file alias="hflip.svg">../resources/icons/tabler/flip-vertical.svg</file>
         <file alias="vflip.svg">../resources/icons/tabler/flip-horizontal.svg</file>
-        <file alias="load.svg">../src/icons/mainwindow/load.svg</file>
+        <file alias="load.svg">../resources/icons/tabler/file-import.svg</file>
         <file alias="lastfiles.svg">../resources/icons/tabler/history.svg</file>
-        <file alias="reload.svg">../src/icons/mainwindow/reload.svg</file>
-        <file alias="terminal.svg">../src/icons/mainwindow/terminal.svg</file>
+        <file alias="reload.svg">../resources/icons/tabler/reload.svg</file>
+        <file alias="terminal.svg">../resources/icons/tabler/terminal-2.svg</file>
         <file alias="closeterminal.png">../src/icons/mainwindow/closeterminal.png</file>
         <file alias="saveimage.svg">../resources/icons/tabler/photo.svg</file>
         
-        <file alias="rename.svg">../src/icons/mainwindow/rename.svg</file>
-        <file alias="invert.png">../src/icons/mainwindow/invert.png</file>
+        <file alias="rename.svg">../resources/icons/tabler/pencil.svg</file>
+        <file alias="invert.svg">../resources/icons/tabler/arrows-exchange.svg</file>
         <file alias="unuse.png">../src/icons/mainwindow/unuse.png</file>
         
-        <file alias="breakpoint.png">../src/icons/mainwindow/breakpoint.png</file>
-        <file alias="nobreakpoint.png">../src/icons/mainwindow/nobreakpoint.png</file>
+        <file alias="breakpoint.svg">../resources/icons/tabler/circle-dot.svg</file>
+        <file alias="nobreakpoint.svg">../resources/icons/tabler/circle-off.svg</file>
         
-        <file alias="attach.png">../src/icons/mainwindow/attach.png</file>
-        <file alias="detach.png">../src/icons/mainwindow/detach.png</file>
+        <file alias="attach.svg">../resources/icons/tabler/link.svg</file>
+        <file alias="detach.svg">../resources/icons/tabler/unlink.svg</file>
         
         <file alias="zoomfit.svg">../resources/icons/tabler/zoom-scan.svg</file>
         <file alias="zoomsel.svg">../resources/icons/tabler/zoom-in-area.svg</file>

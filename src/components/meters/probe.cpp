@@ -202,7 +202,7 @@ void Probe::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
 {
     if( m_inputPin->connector() )
     {
-        QString iconStr = m_pauseState ? ":/nobreakpoint.png" : ":/breakpoint.png";
+        QString iconStr = m_pauseState ? ":/nobreakpoint.svg" : ":/breakpoint.svg";
         QAction* breakAction = menu->addAction( m_theme->icon( iconStr ),tr("Pause at state change") );
         QObject::connect( breakAction, &QAction::triggered, [=](){ slotBreakpoint(); } );
     }

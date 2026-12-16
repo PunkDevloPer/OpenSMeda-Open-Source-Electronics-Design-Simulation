@@ -85,7 +85,11 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      componentes (placas, pantallas) se amplían sin más detalle; un `fontScale` guardado
      por una versión Qt 5 en una pantalla HiDPI escalaría dos veces con Qt 6 (se corrige en
      Configuración); no probado en pantalla HiDPI real ni con monitores de DPI distinto.
-   - [ ] Iconos propios con licencia clara.
+   - [x] Menús contextuales con iconos de Tabler (2026-12-16): cargar/recargar firmware,
+     monitores, renombrar, invertir pin, breakpoints, acoplar/desacoplar. Siguen de upstream
+     (AGPL-3.0, parte de SimulIDE): el marcador de breakpoint del editor, los cursores de
+     enlace, el botón del DIP switch y los 165 iconos de componentes.
+   - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
