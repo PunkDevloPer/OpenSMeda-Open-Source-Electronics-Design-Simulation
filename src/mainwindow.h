@@ -101,6 +101,9 @@ class MainWindow : public QMainWindow
         bool showInInspector( PropDialog* dialog );       // false if the Properties dock is closed
         void inspectSelection( const QList<QGraphicsItem*>& items );
 
+        void showInstrument( QWidget* widget, const QString& title ); // In a dock at the bottom
+        void hideInstrument( QWidget* widget );
+
  static MainWindow* self() { return m_pSelf; }
 
     protected:

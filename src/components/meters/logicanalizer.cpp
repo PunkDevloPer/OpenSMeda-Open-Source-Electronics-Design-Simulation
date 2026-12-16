@@ -13,6 +13,7 @@
 #include "connector.h"
 #include "circuitwidget.h"
 #include "circuit.h"
+#include "mainwindow.h"
 #include "simulator.h"
 #include "lachannel.h"
 #include "lawidget.h"
@@ -192,12 +193,11 @@ void LAnalizer::expand( bool e )
     if( e ){
         m_display->setMaximumSize( 9999, 9999 );
         m_laWidget->getDispLayout()->insertWidget( 0, m_display );
-        m_laWidget->setWindowTitle( idLabel() );
-        m_laWidget->show();
+        MainWindow::self()->showInstrument( m_laWidget, idLabel() );
         m_screenSizeX = 0;
     }else{
         m_screenSizeX = m_baSizeX+2*4;
-        m_laWidget->hide();
+        MainWindow::self()->hideInstrument( m_laWidget );
         m_dataWidget->getLayout()->addWidget( m_display );
         m_display->setMaximumSize( m_screenSizeX, m_screenSizeY );
     }

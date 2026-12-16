@@ -127,6 +127,52 @@ MainWindow::~MainWindow(){ }
 // Version of the saved dock layout: a layout saved by an older version is ignored
 static const int kDockStateVersion = 1;
 
+namespace {
+// Expanded instrument window (oscilloscope, logic analyzer) docked in the main window
+class InstrumentDock : public QDockWidget
+{
+    public:
+        using QDockWidget::QDockWidget;
+        ~InstrumentDock() override { if( widget() ) widget()->setParent( nullptr ); } // Owned by its instrument
+
+    protected:
+        void closeEvent( QCloseEvent* event ) override
+        {
+            if( widget() ) widget()->close(); // The instrument takes its display back to the canvas
+            QDockWidget::closeEvent( event );
+        }
+};
+}
+
+void MainWindow::showInstrument( QWidget* widget, const QString& title )
+{
+    QDockWidget* dock = qobject_cast<QDockWidget*>( widget->parentWidget() );
+    if( !dock )
+    {
+        QDockWidget* shown = nullptr;     // Stack it with the instruments already shown
+        for( QDockWidget* d : findChildren<QDockWidget*>() )
+            if( d->objectName().startsWith("Instrument:") && d->isVisible() ) shown = d;
+
+        dock = new InstrumentDock( title, this );
+        dock->setObjectName("Instrument:"+title );
+        dock->setWidget( widget );    // The dialog becomes a plain child widget
+        connect( widget, &QObject::destroyed, dock, &QObject::deleteLater );
+        addDockWidget( Qt::BottomDockWidgetArea, dock );
+        if( shown ) tabifyDockWidget( shown, dock );
+        else resizeDocks( {dock}, {int(300*m_fontScale)}, Qt::Vertical ); // Leave room for the circuit
+    }
+    dock->setWindowTitle( title );
+    widget->show();
+    dock->show();
+    dock->raise();
+}
+
+void MainWindow::hideInstrument( QWidget* widget )
+{
+    widget->hide();
+    if( QDockWidget* dock = qobject_cast<QDockWidget*>( widget->parentWidget() ) ) dock->hide();
+}
+
 void MainWindow::hideGui()
 {
     m_sideDock->hide();

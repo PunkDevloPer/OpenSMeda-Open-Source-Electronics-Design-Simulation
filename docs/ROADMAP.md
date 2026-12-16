@@ -94,6 +94,12 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      quitan desde el menú contextual y se guardan en `simulide.ini` (`favoriteComps`), fuera
      de `compList.xml`. Un favorito que ya no está instalado se conserva en la lista sin
      mostrarse. Comprobado con captura fuera de pantalla y configuración temporal.
+   - [x] Instrumentos acoplables (AGENTS §4): «Expandir» en el osciloscopio y el analizador
+     lógico abre su ventana en un dock inferior (uno por instrumento, apilados en pestañas)
+     en lugar de un diálogo flotante; cerrar el dock devuelve la pantalla al lienzo, como
+     cerraba el diálogo. Sin cambios en la captura ni en el dibujo de señales. Comprobado
+     fuera de pantalla con un parche temporal (no incluido) que expandía ambos y cerraba
+     el dock del osciloscopio; salida limpia con un instrumento acoplado.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3

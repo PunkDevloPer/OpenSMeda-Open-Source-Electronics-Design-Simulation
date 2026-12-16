@@ -63,6 +63,7 @@ class LaWidget : public QDialog, private Ui::LaWidget
         void mouseMoveEvent( QMouseEvent* event );
         void mouseReleaseEvent( QMouseEvent* event ) { m_action = actNone; setCursor( Qt::ArrowCursor ); }
         void closeEvent( QCloseEvent* event );
+        void reject() override { if( isWindow() ) QDialog::reject(); } // Esc in the dock keeps it
         void resizeEvent( QResizeEvent* ) { plotDisplay->updateValues(); }
 
         int m_timeDivDialPos;
