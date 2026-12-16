@@ -1468,6 +1468,18 @@ No se pudo encontrar el archivo:
         <source>Remove</source>
         <translation>Eliminar</translation>
     </message>
+    <message>
+        <source>Net: %1</source>
+        <translation>Red: %1</translation>
+    </message>
+    <message>
+        <source>unnamed (add a Tunnel to name it)</source>
+        <translation>sin nombre (añade un Túnel para nombrarla)</translation>
+    </message>
+    <message>
+        <source>... (%1 more)</source>
+        <translation>... (%1 más)</translation>
+    </message>
 </context>
 <context>
     <name>Counter</name>

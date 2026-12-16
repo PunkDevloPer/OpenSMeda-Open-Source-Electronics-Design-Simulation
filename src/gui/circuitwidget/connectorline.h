@@ -71,6 +71,7 @@ class ConnectorLine : public QGraphicsItem
         void remove();
 
     protected:
+        void hoverEnterEvent( QGraphicsSceneHoverEvent* event ) override;
         void hoverMoveEvent( QGraphicsSceneHoverEvent* event ) override;
         void hoverLeaveEvent( QGraphicsSceneHoverEvent* event ) override;
 

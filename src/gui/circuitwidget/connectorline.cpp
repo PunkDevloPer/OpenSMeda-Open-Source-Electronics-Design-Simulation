@@ -18,6 +18,9 @@
 #include "currentwidget.h"
 #include "thememanager.h"
 #include "utils.h"
+#include "pin.h"
+#include "component.h"
+#include "tunnel.h"
 
 #define tr(str) simulideTr("ConnectorLine",str)
  
@@ -331,6 +334,70 @@ void ConnectorLine::contextMenuEvent( QGraphicsSceneContextMenuEvent* event )
 
        menu.exec(event->screenPos());
 }   }
+
+namespace {
+// Net of a wire in the editor, without simulation: wires, junction nodes and tunnels
+// with the same name. Returns the tooltip text: net name(s) and the component pins on it.
+QString netText( Connector* start )
+{
+    QList<Connector*> cons{ start };
+    QList<Pin*> pins;
+    QStringList names;
+    for( int i=0; i < cons.size(); ++i )
+    {
+        for( Pin* pin : { cons[i]->startPin(), cons[i]->endPin() } )
+        {
+            if( !pin || pins.contains( pin ) ) continue;
+            Component* comp = pin->component();
+            if( !comp ) continue;
+            QList<Pin*> joined;                            // Pins on the same net as this one
+            if( comp->itemType() == "Node" ) { std::vector<Pin*> v = comp->getPins(); joined = QList<Pin*>( v.begin(), v.end() ); }
+            else if( comp->itemType() == "Tunnel" )
+            {
+                QString name = static_cast<Tunnel*>( comp )->name();
+                if( !name.isEmpty() && !names.contains( name ) )
+                {
+                    names.append( name );
+                    for( Component* c : *Circuit::self()->compList() ) // Same name: same net
+                        if( c->itemType() == "Tunnel" && static_cast<Tunnel*>( c )->name() == name )
+                            joined += c->getPins()[0];
+                }
+                joined.append( pin );
+            }
+            else joined.append( pin );
+
+            for( Pin* p : joined )
+            {
+                if( !p || pins.contains( p ) ) continue;
+                pins.append( p );
+                if( p->connector() && !cons.contains( p->connector() ) ) cons.append( p->connector() );
+            }
+        }
+    }
+    QStringList compPins;
+    for( Pin* pin : pins )
+    {
+        QString type = pin->component()->itemType();
+        if( type == "Node" || type == "Tunnel" ) continue;
+        QString id = pin->pinId().mid( pin->component()->getUid().size()+1 ); // "Resistor-2-lPin" -> "lPin"
+        compPins.append( pin->component()->idLabel()+":"+id );
+    }
+    compPins.sort();
+    const int maxShown = 12;
+    if( compPins.size() > maxShown )
+        compPins = compPins.mid( 0, maxShown ) << QCoreApplication::translate("ConnectorLine", "... (%1 more)").arg( compPins.size()-maxShown );
+
+    QString net = names.isEmpty() ? QCoreApplication::translate("ConnectorLine", "unnamed (add a Tunnel to name it)")
+                                  : names.join(", ");
+    return QCoreApplication::translate("ConnectorLine", "Net: %1").arg( net )+"\n"+compPins.join("\n");
+}
+}
+
+void ConnectorLine::hoverEnterEvent( QGraphicsSceneHoverEvent* event )
+{
+    if( !m_isBus ) setToolTip( netText( m_pConnector ) ); // Computed on demand: nets change while editing
+    QGraphicsItem::hoverEnterEvent( event );
+}
 
 void ConnectorLine::hoverMoveEvent( QGraphicsSceneHoverEvent* event )
 {

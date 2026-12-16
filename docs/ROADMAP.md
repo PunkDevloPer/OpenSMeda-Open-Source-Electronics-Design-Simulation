@@ -128,8 +128,13 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
        el tema oscuro; el tema claro no se ha capturado.
      - Unidades: de 309 propiedades numéricas, las 69 sin unidad son adimensionales
        (ganancia, filas, opacidad, índices). Sin cambios.
-     - Nombres de red: solo mediante el componente Túnel (propiedad «Id»). Los cables no
-       muestran el nombre de su red y no hay lista de redes. Pendiente.
+     - Nombres de red: se nombran con el componente Túnel (propiedad «Id»). Al pasar el
+       ratón por un cable, una descripción emergente muestra su red («Red: MID», o «sin
+       nombre») y los pines de componente que la forman (hasta 12). Se calcula en el editor,
+       sin simular: cables, nodos y túneles del mismo nombre. Comprobado fuera de pantalla con
+       un parche temporal (no incluido) y un divisor cuyo punto medio llega al voltímetro por
+       dos túneles «MID»: los cuatro cables de esa red dan la misma lista; las otras dos
+       redes salen sin nombre con sus pines. Los buses no se describen. No hay lista de redes.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
