@@ -104,6 +104,13 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      de estado, con explicación emergente, mientras `circuitError()` esté activo; antes
      aparecía medio segundo en gris. Comprobado fuera de pantalla con `invalid/floating_node`
      (rojo) y el divisor (verde) mediante un parche temporal que arrancaba la simulación.
+   - [x] Salir con la simulación en marcha sin cerrar la ventana (fin de sesión,
+     `-screenshot`) daba segfault: `closeEvent` no se ejecuta, y al destruir el circuito
+     `stopSim()` escribía en el panel de salida ya destruido. Ahora la simulación se para en
+     `QCoreApplication::aboutToQuit`. Comprobado con un parche temporal (no incluido) que
+     arrancaba la simulación y salía con `QCoreApplication::exit`: 4/4 fallos antes, 9/9
+     salidas limpias después (divisor, contador binario, LM555). Cerrar la ventana ya
+     funcionaba. No cubierto: salir con el depurador de firmware en marcha.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
