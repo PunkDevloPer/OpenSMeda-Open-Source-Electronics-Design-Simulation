@@ -1,0 +1,9 @@
+<circuit version="2.1.0-RC1">
+<item itemtype="Resistor" CircId="Resistor-1"/>
+<item itemtype="Resistor" CircId="Resistor-2"/>
+<item itemtype="Resistor" CircId="Resistor-3"/>
+<item itemtype="Node" CircId="Node-4"/>
+<item itemtype="Connector" startpinid="Resistor-1-rPin" endpinid="Node-4-0"/>
+<item itemtype="Connector" startpinid="Node-4-1" endpinid="Resistor-2-lPin"/>
+<item itemtype="Connector" startpinid="Node-4-2" endpinid="Resistor-3-lPin"/>
+</circuit>
