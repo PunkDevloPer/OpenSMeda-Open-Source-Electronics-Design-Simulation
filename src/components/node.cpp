@@ -182,9 +182,10 @@ void Node::paint( QPainter* p, const QStyleOptionGraphicsItem* option, QWidget* 
     //p->drawRect( boundingRect() );
 
     Component::paint( p, option, widget );
-    
-    if( m_isBus ) p->drawEllipse( QPointF(0,0), 1.8, 1.8  );
-    else          p->drawEllipse( QPointF(0,0), 1.5, 1.5 );
+    p->setBrush( p->pen().color() ); // Solid dot in the wire colour: a junction, not a crossing (also on dark themes)
+
+    if( m_isBus ) p->drawEllipse( QPointF(0,0), 2.3, 2.3 );
+    else          p->drawEllipse( QPointF(0,0), 2.0, 2.0 ); // Bigger than the current animation dots (1.6)
 
     Component::paintSelected( p );
 }

@@ -119,6 +119,17 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      arrancaba la simulación y salía con `QCoreApplication::exit`: 4/4 fallos antes, 9/9
      salidas limpias después (divisor, contador binario, LM555). Cerrar la ventana ya
      funcionaba. No cubierto: salir con el depurador de firmware en marcha.
+   - [x] Auditoría del editor (AGENTS §4, P0), 2026-12-16:
+     - Uniones y cruces: el nodo de unión se rellenaba de negro fijo (`m_color`), así que en
+       el tema oscuro se veía como un anillo hueco, parecido a un terminal suelto. Ahora es
+       un punto macizo del color del cable, de radio 2 (2,3 en buses), mayor que los puntos
+       de la animación de corriente (1,6). Los cruces sin conexión no llevan marca, y un cable
+       que acaba sobre otro crea siempre un nodo. Comprobado con captura fuera de pantalla en
+       el tema oscuro; el tema claro no se ha capturado.
+     - Unidades: de 309 propiedades numéricas, las 69 sin unidad son adimensionales
+       (ganancia, filas, opacidad, índices). Sin cambios.
+     - Nombres de red: solo mediante el componente Túnel (propiedad «Id»). Los cables no
+       muestran el nombre de su red y no hay lista de redes. Pendiente.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
