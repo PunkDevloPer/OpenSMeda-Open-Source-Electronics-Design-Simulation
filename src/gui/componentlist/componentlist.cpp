@@ -30,6 +30,8 @@
 #include "utils.h"
 #include "thememanager.h"
 
+#define tr(str) simulideTr("ComponentList",str) // No Q_OBJECT: tr() would use the base class context
+
 
 ComponentList* ComponentList::m_pSelf = nullptr;
 
@@ -275,7 +277,7 @@ void ComponentList::loadXml( QString xmlFile )
             catItem = getCategory( category );
             if( !catItem /*&& !parent.isEmpty()*/ )
             {
-                QString catTr = QObject::tr( category.toLocal8Bit() );
+                QString catTr = QCoreApplication::translate( "QObject", category.toLocal8Bit() ); // As QObject::tr()
                 catItem = addCategory( catTr, category, parent, iconStr );
             }
         }
