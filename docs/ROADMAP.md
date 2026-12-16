@@ -81,8 +81,17 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      flechas mueven la selección un paso de rejilla con su paso de deshacer (sin selección
      desplazan la vista, como antes). Los cinco atajos son configurables. Comprobado fuera de
      pantalla con un parche temporal (no incluido) que enviaba las teclas: Resistor-1 en
-     (0,0), →→↓ a (16,8), Ctrl+Z a (16,0); búsqueda sin resultados sin efectos. Pendiente:
-     trazar cables con el teclado y recorrer los pines.
+     (0,0), →→↓ a (16,8), Ctrl+Z a (16,0); búsqueda sin resultados sin efectos.
+   - [x] Cables con el teclado: Tab / Mayús+Tab recorren los componentes del lienzo en orden
+     de lectura (con el lienzo vacío, Tab sale como siempre); Ctrl+→ / Ctrl+← recorren los
+     pines libres del componente seleccionado, con el pin resaltado en azul y su nombre en
+     una etiqueta; Enter empieza el cable en ese pin y, tras elegir otro pin, lo cierra con
+     el mismo camino que el ratón (`newconnector`/`closeconnector`, un paso de deshacer);
+     Esc cancela. Cinco atajos configurables. Comprobado fuera de pantalla con un parche
+     temporal (no incluido) sobre dos resistencias sueltas: cable R1:rPin → R2:lPin,
+     solo un pin libre después, Esc sin restos, Ctrl+Z/Ctrl+Y quitan y reponen el cable.
+     Límites: no se conecta a mitad de un cable (el ratón sí, creando un nodo); con
+     componentes en el lienzo, Tab no sale de él (Ctrl+F sí).
    - [x] HiDPI revisado (2026-12-16), sin cambios de código. Con Qt 6, capturas
      `-screenshot` con `QT_QPA_PLATFORM=offscreen` y `QT_SCALE_FACTOR` 1, 1,5 y 2 (ventana
      vacía y `tests/circuits/analog/lm555_monostable_high_1096us.sim2`): lienzo, textos, cables,

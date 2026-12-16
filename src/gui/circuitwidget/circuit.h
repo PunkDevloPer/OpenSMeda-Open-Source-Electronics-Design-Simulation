@@ -161,9 +161,13 @@ class Circuit : public QGraphicsScene
         void mousePressEvent( QGraphicsSceneMouseEvent* event );
         void mouseReleaseEvent( QGraphicsSceneMouseEvent* event );
         void mouseMoveEvent( QGraphicsSceneMouseEvent* event );
+        bool event( QEvent* event ) override;
         void keyPressEvent( QKeyEvent* event );
         void keyReleaseEvent( QKeyEvent* event );
         bool moveSelected( QPointF delta ); // Keyboard move; false if nothing selected
+        bool keyWiring( const QString& cmd ); // Keyboard: pick component and pin, draw wires
+        void setKeyPin( const QString& pinId );
+        void showKeyTip( Pin* pin, const QString& text );
         void dropEvent( QGraphicsSceneDragDropEvent* event );
 
     private:
@@ -182,6 +186,7 @@ class Circuit : public QGraphicsScene
         QRect        m_scenerect;
         CircuitView* m_graphicView;
         Connector*   m_newConnector;
+        QString      m_keyPin;      // Id of the pin chosen from the keyboard (an id: the pin may be deleted)
 
         int m_sceneWidth;
         int m_sceneHeight;

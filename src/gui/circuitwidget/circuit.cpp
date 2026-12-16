@@ -11,6 +11,8 @@
 #include <QClipboard>
 #include <QMimeData>
 #include <QSettings>
+#include <QToolTip>
+#include <algorithm>
 
 #include "circuit.h"
 #include "simulator.h"
@@ -34,6 +36,9 @@
 #include "currentwidget.h"
 #include "thememanager.h"
 #include "shortcuts.h"
+#include "circuitview.h"
+#include "connector.h"
+#include "pin.h"
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -1038,6 +1043,16 @@ void Circuit::mouseMoveEvent( QGraphicsSceneMouseEvent* event )
     QGraphicsScene::mouseMoveEvent( event );
 }
 
+bool Circuit::event( QEvent* event )
+{
+    if( event->type() == QEvent::KeyPress && m_acceptKeys && !CircuitWidget::self()->isHiddenGui() )
+    {                       // QGraphicsScene::event() takes Tab for its focus chain: never reaches keyPressEvent
+        QString cmd = Shortcuts::match( static_cast<QKeyEvent*>( event ) );
+        if( ( cmd == "nextComp" || cmd == "prevComp" ) && keyWiring( cmd ) ) { event->accept(); return true; }
+    }
+    return QGraphicsScene::event( event );
+}
+
 void Circuit::keyPressEvent( QKeyEvent* event )
 {
     if( CircuitWidget::self()->isHiddenGui() ) return;
@@ -1049,15 +1064,19 @@ void Circuit::keyPressEvent( QKeyEvent* event )
     }
     int key = event->key();
 
+    if( keyWiring( Shortcuts::match( event ) ) ) return; // Also while a wire is started
+
     if( m_conStarted )
     {
-        if( key == Qt::Key_Escape ) deleteNewConnector();
+        if( key == Qt::Key_Escape ) { deleteNewConnector(); QToolTip::hideText(); }
         else QGraphicsScene::keyPressEvent( event );
         return;
     }
     if( key == Qt::Key_Escape )
     {
         Linker::stopLinking();
+        setKeyPin("");
+        QToolTip::hideText();
         return;
     }
     if( event->modifiers() & Qt::AltModifier ) // Create Component from shortcut
@@ -1134,6 +1153,93 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         }  }
         QGraphicsScene::keyPressEvent( event );
 }   }
+
+static QString pinName( Pin* pin ) // "R1:lPin"
+{
+    QString name = pin->getLabelText();
+    if( name.isEmpty() ) name = pin->pinId().mid( pin->component()->getUid().size()+1 );
+    return pin->component()->idLabel()+":"+name;
+}
+
+void Circuit::setKeyPin( const QString& pinId )
+{
+    if( Pin* old = getPin( m_keyPin ) ) old->setKeyFocus( false );
+    m_keyPin = pinId;
+    if( Pin* pin = getPin( m_keyPin ) ) pin->setKeyFocus( true );
+}
+
+void Circuit::showKeyTip( Pin* pin, const QString& text )
+{
+    QPoint pos = m_graphicView->mapFromScene( pin->scenePos() );
+    QToolTip::showText( m_graphicView->viewport()->mapToGlobal( pos ), text, m_graphicView );
+}
+
+bool Circuit::keyWiring( const QString& cmd )
+{
+    if( cmd == "nextComp" || cmd == "prevComp" )    // Reading order: top to bottom, left to right
+    {
+        QList<Component*> comps;
+        for( Component* comp : m_compList )
+            if( comp->isVisible() && comp->itemType() != "Node" && !comp->parentItem() ) comps.append( comp );
+        if( comps.isEmpty() ) return false;         // Tab leaves the canvas
+        std::sort( comps.begin(), comps.end(), []( Component* a, Component* b ){
+            QPointF pa = a->scenePos(), pb = b->scenePos();
+            return ( pa.y() != pb.y() ) ? pa.y() < pb.y() : pa.x() < pb.x(); } );
+
+        int index = -1;
+        for( int i=0; i<comps.size(); ++i ) if( comps[i]->isSelected() ) { index = i; break; }
+        int step = ( cmd == "nextComp" ) ? 1 : -1;
+        index = ( index < 0 ) ? ( step > 0 ? 0 : comps.size()-1 ) : ( index+step+comps.size() )%comps.size();
+
+        clearSelection();
+        comps[index]->setSelected( true );
+        m_graphicView->ensureVisible( comps[index] );
+        setKeyPin("");
+        return true;
+    }
+    if( cmd == "nextPin" || cmd == "prevPin" )
+    {
+        QList<QGraphicsItem*> selected = selectedItems();
+        if( selected.size() != 1 || selected.first()->type() != QGraphicsItem::UserType+1 ) return false;
+        Component* comp = qgraphicsitem_cast<Component*>( selected.first() );
+
+        QList<Pin*> pins;                           // Free pins, as the mouse can use them
+        for( Pin* pin : comp->getPins() )
+            if( pin && pin->isVisible() && !pin->unused() && !pin->connector() ) pins.append( pin );
+        if( pins.isEmpty() ) { QToolTip::showText( QCursor::pos(), tr("No free pins") ); return true; }
+
+        int index = -1;
+        for( int i=0; i<pins.size(); ++i ) if( pins[i]->pinId() == m_keyPin ) index = i;
+        int step = ( cmd == "nextPin" ) ? 1 : -1;
+        index = ( index < 0 ) ? ( step > 0 ? 0 : pins.size()-1 ) : ( index+step+pins.size() )%pins.size();
+
+        setKeyPin( pins[index]->pinId() );
+        showKeyTip( pins[index], pinName( pins[index] ) );
+        return true;
+    }
+    if( cmd == "wire" )
+    {
+        Pin* pin = getPin( m_keyPin );
+        if( !pin ) return false;                    // Enter goes to the components as before
+        if( pin->connector() ) { setKeyPin(""); return false; }
+
+        if( !m_conStarted )
+        {
+            newconnector( pin, true );
+            showKeyTip( pin, tr("Wire from %1: choose the other pin and press Enter (Esc cancels)").arg( pinName( pin ) ) );
+        }
+        else
+        {
+            if( pin == m_newConnector->startPin() || pin->isBus() != m_newConnector->isBus() )
+            { showKeyTip( pin, tr("Can't connect to this pin") ); return true; }
+            closeconnector( pin, true );
+            showKeyTip( pin, tr("Connected to %1").arg( pinName( pin ) ) );
+        }
+        setKeyPin("");
+        return true;
+    }
+    return false;
+}
 
 bool Circuit::moveSelected( QPointF delta ) // Same lists and Undo step as Component::mouseMoveEvent
 {

@@ -46,6 +46,11 @@ const QList<Command>& commands()
         { "moveRight",  QT_TRANSLATE_NOOP("Shortcuts","Move selection right"),      QKeySequence("Right") },
         { "moveUp",     QT_TRANSLATE_NOOP("Shortcuts","Move selection up"),         QKeySequence("Up") },
         { "moveDown",   QT_TRANSLATE_NOOP("Shortcuts","Move selection down"),       QKeySequence("Down") },
+        { "nextComp",   QT_TRANSLATE_NOOP("Shortcuts","Select next component"),     QKeySequence("Tab") },
+        { "prevComp",   QT_TRANSLATE_NOOP("Shortcuts","Select previous component"), QKeySequence("Shift+Tab") },
+        { "nextPin",    QT_TRANSLATE_NOOP("Shortcuts","Next free pin"),             QKeySequence("Ctrl+Right") },
+        { "prevPin",    QT_TRANSLATE_NOOP("Shortcuts","Previous free pin"),         QKeySequence("Ctrl+Left") },
+        { "wire",       QT_TRANSLATE_NOOP("Shortcuts","Start or end a wire at the pin"), QKeySequence("Return") },
     };
     return list;
 }
@@ -78,6 +83,7 @@ void setKey( const QString& id, const QKeySequence& key )
 QString match( const QKeyEvent* event )
 {
     int k = event->key();
+    if( k == Qt::Key_Backtab ) k = Qt::Key_Tab; // Shift+Tab arrives as Shift+Backtab
     if( k == 0 || k == Qt::Key_unknown || k == Qt::Key_Control || k == Qt::Key_Shift
      || k == Qt::Key_Alt || k == Qt::Key_Meta ) return "";
 

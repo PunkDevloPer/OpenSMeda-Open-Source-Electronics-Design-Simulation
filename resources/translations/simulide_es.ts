@@ -840,6 +840,22 @@
 <context>
     <name>Circuit</name>
     <message>
+        <source>No free pins</source>
+        <translation>No hay pines libres</translation>
+    </message>
+    <message>
+        <source>Wire from %1: choose the other pin and press Enter (Esc cancels)</source>
+        <translation>Cable desde %1: elige el otro pin y pulsa Enter (Esc cancela)</translation>
+    </message>
+    <message>
+        <source>Can't connect to this pin</source>
+        <translation>No se puede conectar a este pin</translation>
+    </message>
+    <message>
+        <source>Connected to %1</source>
+        <translation>Conectado a %1</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/circuitwidget/circuit.cpp" line="474"/>
         <source>Cannot write file %1:
 %2.</source>
@@ -7401,6 +7417,26 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <source>Move selection down</source>
         <translation>Mover selección abajo</translation>
+    </message>
+    <message>
+        <source>Select next component</source>
+        <translation>Seleccionar el componente siguiente</translation>
+    </message>
+    <message>
+        <source>Select previous component</source>
+        <translation>Seleccionar el componente anterior</translation>
+    </message>
+    <message>
+        <source>Next free pin</source>
+        <translation>Pin libre siguiente</translation>
+    </message>
+    <message>
+        <source>Previous free pin</source>
+        <translation>Pin libre anterior</translation>
+    </message>
+    <message>
+        <source>Start or end a wire at the pin</source>
+        <translation>Empezar o terminar un cable en el pin</translation>
     </message>
     <message>
         <source>Action</source>
