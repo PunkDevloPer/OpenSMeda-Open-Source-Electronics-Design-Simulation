@@ -1115,6 +1115,12 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         removeItems();
         QGraphicsScene::keyPressEvent( event );
     }
+    else if( cmd.startsWith("move") )
+    {
+        QPointF delta = ( cmd == "moveLeft" ) ? QPointF(-8, 0 ) : ( cmd == "moveRight" ) ? QPointF( 8, 0 )
+                      : ( cmd == "moveUp"   ) ? QPointF( 0,-8 ) : QPointF( 0, 8 );
+        if( !moveSelected( delta ) ) QGraphicsScene::keyPressEvent( event ); // Nothing selected: scroll the view
+    }
     else if( event->modifiers() & Qt::ControlModifier ) QGraphicsScene::keyPressEvent( event ); // Not ours ("power" goes up to MainWindow)
     else {
         if( !event->isAutoRepeat() ) // Deliver Key events ( switches )
@@ -1128,6 +1134,41 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         }  }
         QGraphicsScene::keyPressEvent( event );
 }   }
+
+bool Circuit::moveSelected( QPointF delta ) // Same lists and Undo step as Component::mouseMoveEvent
+{
+    QList<Component*> comps;
+    QList<ConnectorLine*> lines;
+    QList<Connector*> cons;
+    for( QGraphicsItem* item : selectedItems() )
+    {
+        if( item->type() == QGraphicsItem::UserType+2 )      // ConnectorLine
+        {
+            ConnectorLine* line = qgraphicsitem_cast<ConnectorLine*>( item );
+            lines.append( line );
+            if( !cons.contains( line->connector() ) ) cons.append( line->connector() );
+        }
+        else if( item->type() == QGraphicsItem::UserType+1 ) // Component
+        {
+            Component* comp = qgraphicsitem_cast<Component*>( item );
+            comps.append( comp );
+            for( Pin* pin : comp->getPins() )                // Connectors attached to it
+                if( pin && pin->connector() && !cons.contains( pin->connector() ) ) cons.append( pin->connector() );
+        }
+    }
+    if( comps.isEmpty() && lines.isEmpty() ) return false;
+
+    beginCircuitBatch();
+    for( Component* comp : comps ) addCompChange( comp->getUid(), "Pos", comp->getPropStr("Pos") );
+    for( Connector* con  : cons  ) addCompChange( con->getUid(), "pointList", con->pListStr() );
+    saveChanges();
+
+    for( ConnectorLine* line : lines ) line->moveSimple( delta );
+    for( Component* comp : comps ) comp->move( delta );
+    for( Connector* con  : cons  ) con->isMoved();
+    update();
+    return true;
+}
 
 void Circuit::keyReleaseEvent( QKeyEvent* event )
 {

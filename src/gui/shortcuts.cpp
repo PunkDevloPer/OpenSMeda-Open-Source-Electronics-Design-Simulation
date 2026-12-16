@@ -41,6 +41,11 @@ const QList<Command>& commands()
         { "save",       QT_TRANSLATE_NOOP("Shortcuts","Save circuit"),              QKeySequence("Ctrl+S") },
         { "saveAs",     QT_TRANSLATE_NOOP("Shortcuts","Save circuit as"),           QKeySequence("Ctrl+Shift+S") },
         { "power",      QT_TRANSLATE_NOOP("Shortcuts","Start simulation"),          QKeySequence("F5") },
+        { "findComp",   QT_TRANSLATE_NOOP("Shortcuts","Search components"),         QKeySequence("Ctrl+F") },
+        { "moveLeft",   QT_TRANSLATE_NOOP("Shortcuts","Move selection left"),       QKeySequence("Left") },
+        { "moveRight",  QT_TRANSLATE_NOOP("Shortcuts","Move selection right"),      QKeySequence("Right") },
+        { "moveUp",     QT_TRANSLATE_NOOP("Shortcuts","Move selection up"),         QKeySequence("Up") },
+        { "moveDown",   QT_TRANSLATE_NOOP("Shortcuts","Move selection down"),       QKeySequence("Down") },
     };
     return list;
 }

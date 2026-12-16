@@ -163,6 +163,7 @@ class Circuit : public QGraphicsScene
         void mouseMoveEvent( QGraphicsSceneMouseEvent* event );
         void keyPressEvent( QKeyEvent* event );
         void keyReleaseEvent( QKeyEvent* event );
+        bool moveSelected( QPointF delta ); // Keyboard move; false if nothing selected
         void dropEvent( QGraphicsSceneDragDropEvent* event );
 
     private:

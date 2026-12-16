@@ -75,6 +75,14 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      «Shortcuts» en Configuración, guardados en `simulide.ini` (`[shortcuts]`), mismos
      valores por defecto que upstream. Los menús muestran el atajo configurado. Los atajos
      del editor de código y los Alt+tecla de componentes (ya configurables) no cambian.
+   - [x] Colocar y mover componentes sin ratón (AGENTS §4): Ctrl+F lleva a la búsqueda de
+     componentes; Enter en la búsqueda pasa al primer resultado; Enter en un componente de la
+     lista lo coloca en el centro de la vista, seleccionado, con el foco en el lienzo; las
+     flechas mueven la selección un paso de rejilla con su paso de deshacer (sin selección
+     desplazan la vista, como antes). Los cinco atajos son configurables. Comprobado fuera de
+     pantalla con un parche temporal (no incluido) que enviaba las teclas: Resistor-1 en
+     (0,0), →→↓ a (16,8), Ctrl+Z a (16,0); búsqueda sin resultados sin efectos. Pendiente:
+     trazar cables con el teclado y recorrer los pines.
    - [x] HiDPI revisado (2026-12-16), sin cambios de código. Con Qt 6, capturas
      `-screenshot` con `QT_QPA_PLATFORM=offscreen` y `QT_SCALE_FACTOR` 1, 1,5 y 2 (ventana
      vacía y `tests/circuits/analog/lm555_monostable_high_1096us.sim2`): lienzo, textos, cables,

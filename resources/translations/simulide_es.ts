@@ -7371,6 +7371,26 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
         <translation>Iniciar simulación</translation>
     </message>
     <message>
+        <source>Search components</source>
+        <translation>Buscar componentes</translation>
+    </message>
+    <message>
+        <source>Move selection left</source>
+        <translation>Mover selección a la izquierda</translation>
+    </message>
+    <message>
+        <source>Move selection right</source>
+        <translation>Mover selección a la derecha</translation>
+    </message>
+    <message>
+        <source>Move selection up</source>
+        <translation>Mover selección arriba</translation>
+    </message>
+    <message>
+        <source>Move selection down</source>
+        <translation>Mover selección abajo</translation>
+    </message>
+    <message>
         <source>Action</source>
         <translation>Acción</translation>
     </message>

@@ -185,8 +185,15 @@ void MainWindow::hideGui()
 
 void MainWindow::keyPressEvent( QKeyEvent* event)
 {
-    if( Shortcuts::match( event ) == "power" )
+    QString cmd = Shortcuts::match( event );
+    if( cmd == "power" )
         CircuitWidget::self()->powerCircOn();
+    else if( cmd == "findComp" )
+    {
+        m_sidepanel->setCurrentWidget( m_listWidget );
+        m_searchComponent->setFocus();
+        m_searchComponent->selectAll();
+    }
     else
         QMainWindow::keyPressEvent( event);
 }
@@ -371,6 +378,8 @@ void MainWindow::createWidgets()
     searchLayout->addWidget( m_searchComponent );
     connect( m_searchComponent, SIGNAL( editingFinished() ),
              this,              SLOT(   searchChanged() ) );
+    connect( m_searchComponent, &QLineEdit::returnPressed, // Keyboard: Enter goes on to the results
+             this, [this](){ searchChanged(); m_components->focusFirstMatch(); } );
 
     m_clearButton = new QPushButton( this );
     m_clearButton->setFixedSize( 24*m_fontScale, 24*m_fontScale );
