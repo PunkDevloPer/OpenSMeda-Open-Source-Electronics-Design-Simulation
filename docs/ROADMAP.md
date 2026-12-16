@@ -100,6 +100,10 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      cerraba el diálogo. Sin cambios en la captura ni en el dibujo de señales. Comprobado
      fuera de pantalla con un parche temporal (no incluido) que expandía ambos y cerraba
      el dock del osciloscopio; salida limpia con un instrumento acoplado.
+   - [x] Error de circuito visible (AGENTS §4/§7): «Circuit Error» en rojo y fijo en la barra
+     de estado, con explicación emergente, mientras `circuitError()` esté activo; antes
+     aparecía medio segundo en gris. Comprobado fuera de pantalla con `invalid/floating_node`
+     (rojo) y el divisor (verde) mediante un parche temporal que arrancaba la simulación.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3

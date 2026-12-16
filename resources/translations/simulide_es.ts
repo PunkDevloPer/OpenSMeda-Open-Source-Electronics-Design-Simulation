@@ -5918,6 +5918,20 @@ No se pudo encontrar el archivo:
 <context>
     <name>Simulator</name>
     <message>
+        <source>NonLinear Not Converging</source>
+        <translation>No converge (no lineal)</translation>
+    </message>
+    <message>
+        <source>Circuit Error</source>
+        <translation>Error de circuito</translation>
+    </message>
+    <message>
+        <source>Some node has no defined voltage: it is floating, the circuit has no solution or ideal sources set different voltages on it.
+The values shown are not valid. Check the connections and stop the simulation to clear this.</source>
+        <translation>Algún nodo no tiene una tensión definida: está flotante, el circuito no tiene solución o hay fuentes ideales que le imponen tensiones distintas.
+Los valores mostrados no son válidos. Revisa las conexiones y detén la simulación para quitar este aviso.</translation>
+    </message>
+    <message>
         <location filename="../../src/simulator/simulator.cpp" line="124"/>
         <source>Running</source>
         <translation>Simulando</translation>

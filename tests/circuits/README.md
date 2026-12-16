@@ -125,7 +125,8 @@ El motor marca `Simulator::circuitError()` cuando la tensión de un nodo queda
   Cubre Rail, Ground, fuentes fijas y salidas IoPin (puertas, pines de MCU en salida).
 
 Los cálculos no cambian (los valores medidos son idénticos bit a bit a los de antes); solo
-se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error".
+se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error"
+(desde 2026-12-16 «Circuit Error», en rojo y fijo en la barra de estado hasta detener la simulación).
 - `AnalogTest` con `ExpectError="true"` pasa solo si el circuito produce el diagnóstico.
   El valor medido se trata como relleno y se ignora.
 - **Todo circuito del lote** falla si produce un diagnóstico que no ha declarado, o si

@@ -122,6 +122,7 @@ class MAINMODULE_EXPORT Simulator : public QObject
         inline void addToChangedList( eElement* el ) { el->nextChanged = m_voltChanged; m_voltChanged = el; }
         inline void addToNoLinList( eElement* el ) { el->nextChanged = m_nonLinear;  m_nonLinear = el; }
         inline void setCircError() { m_circError = true; m_warning = 2; }
+        void showCircError();
 
         void createNodes();
         void resetSim();

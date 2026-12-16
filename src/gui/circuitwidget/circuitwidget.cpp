@@ -528,6 +528,7 @@ void CircuitWidget::setMsg( QString msg, int type )
     m_msgLabel->setStyleSheet( QString("QLabel { background-color: %1; color: %2; border-radius: 6px; padding: 1px 8px; }")
                                .arg( colors[type][0] ).arg( colors[type][1] ) );
     m_msgLabel->setText( msg.trimmed() );
+    m_msgLabel->setToolTip(""); // Set by the caller after this when needed
 }
 
 void CircuitWidget::updateRecentFiles()

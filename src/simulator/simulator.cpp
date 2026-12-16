@@ -47,8 +47,8 @@ Simulator::Simulator( QObject* parent )
     m_errors[2] = "Add Event: NULL free event";
     m_errors[3] = "LAST_SIM_EVENT reached";
 
-    m_warnings[1] = "NonLinear Not Converging";
-    m_warnings[2] = "Probably Circuit Error";  // Warning if matrix diagonal element = 0.
+    m_warnings[1] = QT_TR_NOOP("NonLinear Not Converging");
+    m_warnings[2] = QT_TR_NOOP("Circuit Error");  // setCircError(): floating node, singular matrix, conflicting sources
     m_warnings[100] = "AVR crashed !!!";
 
     resetSim();
@@ -70,6 +70,14 @@ inline void Simulator::solveMatrix()
         m_changedNode = m_changedNode->nextCH;
     }
     if( !m_matrix->solveMatrix() ) setCircError(); // m_matrix sets the eNode voltages; false: singular
+}
+
+void Simulator::showCircError()
+{
+    CircuitWidget::self()->setMsg( tr( m_warnings.value( 2 ).toUtf8().constData() ), 2 );
+    CircuitWidget::self()->msgLabel()->setToolTip( tr("Some node has no defined voltage: it is floating, "
+        "the circuit has no solution or ideal sources set different voltages on it.\n"
+        "The values shown are not valid. Check the connections and stop the simulation to clear this.") );
 }
 
 void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (50 ms, 20 Hz max)
@@ -114,13 +122,19 @@ void Simulator::timerEvent( QTimerEvent* e )  //update at m_timerTick_ms rate (5
             qDebug() << "Warning: Simulator::addEvent Repeated event";
             m_warning = 0;
         }else{
-            int type = (m_warning < 100)? 1:2;
-            CircuitWidget::self()->setMsg( m_warnings.value( m_warning), type );
+            if( m_circError ) showCircError();
+            else{
+                int type = (m_warning < 100)? 1:2;
+                CircuitWidget::self()->setMsg( tr( m_warnings.value( m_warning ).toUtf8().constData() ), type );
+            }
             m_warning = -10;
         }
     }
-    else if( m_warning < 0 )
-    { if( ++m_warning == 0 ) CircuitWidget::self()->setMsg( " "+tr("Running")+" ", 0 ); }
+    else if( m_warning < 0 && ++m_warning == 0 )
+    {
+        if( m_circError ) showCircError(); // Kept until the simulation is stopped
+        else CircuitWidget::self()->setMsg( " "+tr("Running")+" ", 0 );
+    }
 
     if( !m_CircuitFuture.isFinished() ) // Stop remaining parallel thread
     {
