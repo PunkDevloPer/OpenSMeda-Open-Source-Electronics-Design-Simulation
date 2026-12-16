@@ -21,7 +21,9 @@ DSpinBox::~DSpinBox(){;}
 
 QString DSpinBox::textFromValue( double value ) const
 {
-    return QString::number( value );
+    // 15 significant digits, as NumProp saves: with the default 6 the box re-read its own
+    // rounded text on focus out and wrote it back (1000.008 -> 1000.01)
+    return QString::number( value, 'g', 15 );
 }
 
 QValidator::State DSpinBox::validate( QString& text, int& ) const

@@ -34,8 +34,10 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    [x] Auditar 555 (retardo inercial, sin cambios; pruebas de monoestable y reset).
    [ ] Auditar `components/micro` por el mismo patrón.
 4. [x] Guardado atómico (`QSaveFile`) y prueba de persistencia en todo el lote; corregida
-   la pérdida de precisión al guardar. [ ] El editor de propiedades (`NumVal`) también
-   convierte con 6 cifras al editar: revisar en la GUI.
+   la pérdida de precisión al guardar. [x] El editor de propiedades (`NumVal`/`DSpinBox`)
+   mostraba y escribía 6 cifras y redondeaba a 6 decimales: al salir del campo volvía a
+   leer su texto redondeado y lo guardaba (1000.008 → 1000.01; 1,234e-7 → 0). Ahora usa 15
+   cifras y 15 decimales, como `NumProp` (reproducido y comprobado con un programa aparte).
 5. [x] Comprobación de actualizaciones por red desactivada por defecto (clave
    `netUpdateCheck`; se activa en Ajustes).
 6. [x] El build de plugins ya no se cuelga: los plugins QEMU se omiten mientras falten los
