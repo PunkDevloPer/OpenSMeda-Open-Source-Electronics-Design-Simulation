@@ -71,7 +71,8 @@ void manCompDialog::initialize( TreeItem* treeItem )
     {
         QList<QTreeWidgetItem*> itemList = ComponentList::self()->findItems("",Qt::MatchStartsWith);
 
-        for( QTreeWidgetItem* item : itemList ) addItem( (TreeItem*)item );
+        for( QTreeWidgetItem* item : itemList )   // Favorites are copies, rebuilt at any change
+            if( item != ComponentList::self()->favCategory() ) addItem( (TreeItem*)item );
 
         //addInstallItem("PIC; 14 bit microcontrollers.; PIC.zip; 2507102250", 0 );
         //checkForUpdates();

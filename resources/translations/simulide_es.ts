@@ -1400,6 +1400,18 @@ No se pudo encontrar el archivo:
 <context>
     <name>ComponentList</name>
     <message>
+        <source>Favorites</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Add to Favorites</source>
+        <translation>Añadir a favoritos</translation>
+    </message>
+    <message>
+        <source>Remove from Favorites</source>
+        <translation>Quitar de favoritos</translation>
+    </message>
+    <message>
         <source>Ternary</source>
         <translation type="vanished">Ternario</translation>
     </message>

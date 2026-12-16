@@ -27,6 +27,8 @@ class TreeItem : public QTreeWidgetItem
         QString compType() { return m_compType; }
 
         TreeItem* parentItem() { return m_parent; }
+        QPixmap pixmap() { return m_pixmap; }
+        bool isCustom() { return m_isCustom; }
 
         QString shortcut() { return m_shortcut; }
         void setShortCut( QString s ) { m_shortcut = s; }

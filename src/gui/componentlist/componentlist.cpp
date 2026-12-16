@@ -25,6 +25,7 @@
 #include "chip.h"
 #include "proputils.h"
 #include "utils.h"
+#include "thememanager.h"
 
 
 ComponentList* ComponentList::m_pSelf = nullptr;
@@ -37,6 +38,7 @@ ComponentList::ComponentList( QWidget* parent )
 
     m_searchFilter = "";
     m_clickedItem = nullptr;
+    m_favCategory = nullptr;
     m_mcDialog = nullptr;
 
     setDragEnabled( true );
@@ -97,6 +99,39 @@ void ComponentList::createList()
         //QTreeWidgetItem* pa = it->parent();
         //if( pa ) pa->removeChild( it  );
     }
+    m_favCategory = nullptr; // Deleted by clear()
+    m_favorites = MainWindow::self()->settings()->value("favoriteComps").toStringList();
+    updtFavorites();
+}
+
+void ComponentList::updtFavorites() // Copies of the favorite components in a category on top
+{
+    if( !m_favCategory )
+    {
+        QPixmap noIcon;
+        m_favCategory = new TreeItem( nullptr, "Favorites", QCoreApplication::translate("ComponentList","Favorites")
+                                    , "", categ_MAIN, noIcon, false );
+        m_favCategory->setText( 0, m_favCategory->nameTr() );
+        m_favCategory->setFlags( Qt::ItemIsSelectable | Qt::ItemIsEnabled ); // Not a drop target
+        insertTopLevelItem( 0, m_favCategory );
+        m_favCategory->setItemExpanded( true );
+    }
+    qDeleteAll( m_favCategory->takeChildren() );
+
+    bool dark = ThemeManager::self()->isDark();
+    for( QString name : m_favorites )
+    {
+        TreeItem* comp = m_components.value( name );
+        if( !comp ) continue;                 // Not installed now: keep it in the list
+        QPixmap pixmap = comp->pixmap();
+        TreeItem* item = new TreeItem( m_favCategory, comp->name(), comp->nameTr(), comp->compType()
+                                     , component, pixmap, comp->isCustom() );
+        item->setText( 0, comp->text( 0 ) );
+        item->setTheme( dark );
+        m_favCategory->addChild( item );
+    }
+    m_favCategory->setTheme( dark );
+    m_favCategory->setHidden( m_favCategory->childCount() == 0 );
 }
 
 void ComponentList::loadTest( QString userDir )
@@ -505,6 +540,21 @@ void ComponentList::slotContextMenu( const QPoint& point )
 
     m_clickedItem = (TreeItem*)this->itemAt( point );
 
+    if( m_clickedItem && !m_clickedItem->compType().isEmpty() ) // A component
+    {
+        QString name = m_clickedItem->name();
+        bool isFavorite = m_favorites.contains( name );
+        QAction* favAction = menu.addAction( isFavorite
+            ? QCoreApplication::translate("ComponentList","Remove from Favorites")
+            : QCoreApplication::translate("ComponentList","Add to Favorites") );
+        connect( favAction, &QAction::triggered, this, [this, name, isFavorite](){
+            if( isFavorite ) m_favorites.removeAll( name );
+            else             m_favorites.append( name );
+            MainWindow::self()->settings()->setValue("favoriteComps", m_favorites );
+            m_clickedItem = nullptr; // May be one of the copies deleted below
+            updtFavorites();
+        });
+    }
     QAction* manageComponents = menu.addAction( QIcon(":/fileopen.png"),tr("Manage Shortcuts") );
     connect( manageComponents, &QAction::triggered,
              this, &ComponentList::slotManageComponents, Qt::UniqueConnection );
@@ -639,6 +689,7 @@ void ComponentList::writeSettings()
 
     for( QTreeWidgetItem* catItem : topLevelList )
     {
+        if( catItem == m_favCategory ) continue; // Saved apart, in settings
         TreeItem* childItem = (TreeItem*)catItem;
         treeStr += childItem->toString("  ");
     }
@@ -651,6 +702,7 @@ void ComponentList::setTheme( bool dark )
 {
     for( TreeItem* catItem : m_categoryList ) catItem->setTheme( dark );
     for( TreeItem* compItem : m_components ) compItem->setTheme( dark );
+    updtFavorites();
 
     viewport()->update();
 }

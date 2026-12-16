@@ -89,6 +89,11 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      monitores, renombrar, invertir pin, breakpoints, acoplar/desacoplar. Siguen de upstream
      (AGPL-3.0, parte de SimulIDE): el marcador de breakpoint del editor, los cursores de
      enlace, el botón del DIP switch y los 165 iconos de componentes.
+   - [x] Componentes favoritos (AGENTS §4): categoría «Favoritos» arriba del panel de
+     componentes, con copias que se arrastran al lienzo como las originales; se añaden y
+     quitan desde el menú contextual y se guardan en `simulide.ini` (`favoriteComps`), fuera
+     de `compList.xml`. Un favorito que ya no está instalado se conserva en la lista sin
+     mostrarse. Comprobado con captura fuera de pantalla y configuración temporal.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
