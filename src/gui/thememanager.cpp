@@ -121,6 +121,7 @@ QIcon ThemeManager::icon( QString iconFile )
     // Monochrome icons take the theme's icon color, rendered at 64 px for HiDPI;
     // colored icons (simulation state) are kept as they are.
     QImage image = QIcon( iconFile ).pixmap( 64, 64 ).toImage().convertToFormat( QImage::Format_ARGB32 );
+    if( image.isNull() ) return QIcon();      // Missing resource: no icon, nothing to tint
     for( int y=0; y<image.height(); ++y )
         for( int x=0; x<image.width(); ++x ){
             QRgb pixel = image.pixel( x, y );
