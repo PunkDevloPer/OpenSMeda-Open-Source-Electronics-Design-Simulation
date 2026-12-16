@@ -122,7 +122,10 @@ Adelantado por decisión del propietario (2026-12-16, ADR 0005, rama `eda-import
   Mismo menú, ahora «Import Symbol Library...», y la misma opción `-importsym`. Prueba con
   dos bibliotecas escritas para el proyecto (13/13 en `run_interop_tests.sh`). No probado
   con bibliotecas reales de Eagle (no hay ninguna en esta máquina).
-- [ ] EasyEDA (JSON) sobre el mismo modelo.
+- [x] EasyEDA Standard (`.json`, un símbolo por archivo): dirección de los pines desde su
+  trazo, cuerpo con `R`/`PL`/`PG`. Prueba con dos símbolos escritos para el proyecto
+  (18/18 en `run_interop_tests.sh`). No probado con símbolos reales exportados de EasyEDA.
+- [ ] EasyEDA Pro (`.esym`) y componentes `LIB~` dentro de esquemáticos de EasyEDA.
 - [ ] Guardar los campos `Sim.*` para el adaptador ngspice.
 
 ## Riesgos registrados

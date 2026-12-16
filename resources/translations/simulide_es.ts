@@ -872,8 +872,8 @@
         <translation>Importar biblioteca de símbolos</translation>
     </message>
     <message>
-        <source>Symbol libraries (*.kicad_sym *.lbr);;KiCad (*.kicad_sym);;Eagle (*.lbr);;All files (*)</source>
-        <translation>Bibliotecas de símbolos (*.kicad_sym *.lbr);;KiCad (*.kicad_sym);;Eagle (*.lbr);;Todos los archivos (*)</translation>
+        <source>Symbol libraries (*.kicad_sym *.lbr *.json);;KiCad (*.kicad_sym);;Eagle (*.lbr);;EasyEDA (*.json);;All files (*)</source>
+        <translation>Bibliotecas de símbolos (*.kicad_sym *.lbr *.json);;KiCad (*.kicad_sym);;Eagle (*.lbr);;EasyEDA (*.json);;Todos los archivos (*)</translation>
     </message>
     <message>
         <source>Folder for the packages</source>

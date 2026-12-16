@@ -12,6 +12,6 @@
 namespace Interop
 {
     // Imports a symbol library as .package files, by file extension:
-    // .kicad_sym (KiCad 6+) or .lbr (Eagle 6+, XML)
+    // .kicad_sym (KiCad 6+), .lbr (Eagle 6+, XML) or .json (EasyEDA Standard symbol)
     Report importLibrary( const QString& libFile, const QString& outDir );
 }

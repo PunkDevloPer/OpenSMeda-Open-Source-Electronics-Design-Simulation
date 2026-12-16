@@ -1,4 +1,4 @@
-# ADR 0005 — Importar símbolos de KiCad y Eagle como paquetes sin simulación
+# ADR 0005 — Importar símbolos de KiCad, Eagle y EasyEDA como paquetes sin simulación
 
 - Estado: aceptado (2026-12-16)
 - Fecha: 2026-12-16
@@ -21,8 +21,7 @@ eléctrico. AGENTS.md §4 pide no presentar algo que no simula como si fuera un 
 2. **Primer formato:** KiCad `.kicad_sym` (KiCad 6 en adelante, expresiones S). Es un
    formato abierto con especificación pública
    (https://dev-docs.kicad.org/en/file-formats/sexpr-intro/), es el EDA que AGENTS.md
-   prioriza y se puede comprobar con archivos reales. EasyEDA (JSON sin especificación
-   oficial) y Eagle (`.lbr`, XML) vendrán después sobre el mismo modelo intermedio.
+   prioriza y se puede comprobar con archivos reales. EasyEDA (JSON) y Eagle (`.lbr`, XML) vendrán después sobre el mismo modelo intermedio.
 3. **Código:** `src/interop/`, sin dependencias de la ventana (solo QtCore), para poder
    probarlo sin GUI. Lo usan una opción de línea de órdenes y un diálogo.
 4. **Conversión** (comprobada con archivos de KiCad 9 y el op-amp de
@@ -62,12 +61,28 @@ eléctrico. AGENTS.md §4 pide no presentar algo que no simula como si fuera un 
 - Código común de KiCad y Eagle en `packagewriter.{h,cpp}` (modelo y escritura) y
   `libraryimport.{h,cpp}` (elige el formato por la extensión).
 
+## Ampliación: EasyEDA Standard (2026-12-16)
+- Un símbolo por archivo `.json` (documento de biblioteca esquemática de EasyEDA Standard;
+  EasyEDA Pro no está cubierto). Formato abierto documentado por EasyEDA en
+  https://github.com/easyeda/easyeda-documents (`Open-File-Format/schematic.md`, repositorio
+  archivado): píxeles con Y hacia abajo y figuras como cadenas separadas por `~`.
+- Escala: 10 px por paso de 100 mil (0,254 mm/px), la rejilla de EasyEDA; la documentación
+  no da el factor de forma explícita.
+- Pin: el punto (`^^x~y`) es el de conexión; la dirección y la longitud salen de su trazo
+  (`M x y h -20`, `v`, `L`), no del campo de rotación. Número: el del pin; si está vacío, el
+  número SPICE. Nombre visible como etiqueta; punto inversor como `inv`; `display` vacío
+  como pin oculto.
+- Cuerpo: `R`, `PL` y `PG`. Cabecera como objeto (`head.x`, `head.y`, `c_para.name`) o como
+  cadena (`tipo~versión~x~y~clave`valor`…`), también dentro de `dataStr`.
+- Se rechaza un JSON sin pines de símbolo (por ejemplo, un PCB). No se lee `docType`,
+  porque la documentación no deja claro su número para bibliotecas.
+
 ## Alternativas
 - Convertir también el dibujo a una imagen de fondo del paquete: aplazado; la caja basta
   para colocar y conectar, y el dibujo exige rasterizar arcos y textos.
 - Generar un subcircuito con el paquete: descartado por ahora; aparecería en la paleta
   como si simulara.
-- Empezar por EasyEDA: descartado; su formato no tiene especificación oficial.
+- Empezar por EasyEDA: descartado; su documentación es menos completa que la de KiCad.
 
 ## Riesgos
 - La especificación no documenta la sintaxis de pin oculto ni el escape de cadenas: se

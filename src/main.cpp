@@ -65,7 +65,7 @@ int main( int argc, char *argv[] )
     {
         QCoreApplication core( argc, argv );
         if( argc != 4 ){
-            fprintf( stderr, "Usage: simulide -importsym <library.kicad_sym|library.lbr> <output folder>\n" );
+            fprintf( stderr, "Usage: simulide -importsym <library.kicad_sym|.lbr|.json> <output folder>\n" );
             return 2;
         }
         Interop::Report report = Interop::importLibrary( QString::fromLocal8Bit( argv[2] )

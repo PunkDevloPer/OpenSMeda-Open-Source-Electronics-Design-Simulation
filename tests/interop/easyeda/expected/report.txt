@@ -1,0 +1,3 @@
+written: OUT/TESTCHIP.package
+warning: TESTCHIP: 1 pins not understood, skipped
+warning: TESTCHIP: 1 hidden pins included
