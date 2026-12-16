@@ -442,6 +442,8 @@ void Component::slotProperties()
         m_propDialog = new PropDialog( CircuitWidget::self(), m_help );
         m_propDialog->setComponent( this );
     }
+    if( MainWindow::self()->showInInspector( m_propDialog ) ) return;
+
     m_propDialog->show();
     m_propDialog->adjustWidgets();
     m_propDialog->raise();

@@ -8,6 +8,7 @@
 #pragma once
 
 #include <QMainWindow>
+#include <QPointer>
 #include <QDir>
 #include <QHash>
 
@@ -18,6 +19,9 @@ class FileWidget;
 class Installer;
 class QVBoxLayout;
 class QDockWidget;
+class QGraphicsItem;
+class QLabel;
+class PropDialog;
 class QLineEdit;
 class QPushButton;
 class QSplitter;
@@ -94,6 +98,9 @@ class MainWindow : public QMainWindow
 
         Installer* installer() { return m_installer; }
 
+        bool showInInspector( PropDialog* dialog );       // false if the Properties dock is closed
+        void inspectSelection( const QList<QGraphicsItem*>& items );
+
  static MainWindow* self() { return m_pSelf; }
 
     protected:
@@ -106,6 +113,7 @@ class MainWindow : public QMainWindow
 
     private:
         void createWidgets();
+        void releaseInspected();
         void writeSettings();
         QString getFilePath( QString filename, QString directory );
 
@@ -145,6 +153,10 @@ class MainWindow : public QMainWindow
 
         QDockWidget* m_sideDock;
         QDockWidget* m_editorDock;
+        QDockWidget* m_inspectorDock = nullptr;
+        QLabel*      m_inspectorEmpty;
+        QPointer<PropDialog> m_inspected;      // Component dialog embedded in the Properties dock
+        Qt::WindowFlags      m_inspectedFlags;
 
  static MainWindow* m_pSelf;
 };

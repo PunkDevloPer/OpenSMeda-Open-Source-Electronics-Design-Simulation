@@ -32,6 +32,8 @@
 #include "installer.h"
 #include "thememanager.h"
 #include "infowidget.h"
+#include "component.h"
+#include "propdialog.h"
 #include "utils.h"
 
 MainWindow* MainWindow::m_pSelf = nullptr;
@@ -128,6 +130,7 @@ void MainWindow::hideGui()
 {
     m_sideDock->hide();
     m_editorDock->hide();
+    m_inspectorDock->hide();
     statusBar()->hide();
     m_circuitW->hideGui();
     Circuit::self()->setAutoBck( -1 );
@@ -150,6 +153,49 @@ void MainWindow::closeEvent( QCloseEvent *event )
 
     writeSettings();
     event->accept();
+}
+
+void MainWindow::inspectSelection( const QList<QGraphicsItem*>& items )
+{
+    if( !m_inspectorDock || m_inspectorDock->isHidden() ) return;
+
+    // Only a single selected component is inspected
+    if( items.size() == 1 && items.first()->type() == QGraphicsItem::UserType+1 )
+        qgraphicsitem_cast<Component*>( items.first() )->slotProperties(); // Ends in showInInspector()
+    else releaseInspected();
+}
+
+bool MainWindow::showInInspector( PropDialog* dialog )
+{
+    if( !m_inspectorDock || m_inspectorDock->isHidden() )
+    {
+        if( dialog == m_inspected ) releaseInspected(); // Show it as a window again
+        return false;
+    }
+    if( dialog != m_inspected )
+    {
+        releaseInspected();
+        m_inspected = dialog;
+        m_inspectedFlags = dialog->windowFlags();
+        dialog->setWindowFlags( Qt::Widget );
+        static_cast<QVBoxLayout*>( m_inspectorDock->widget()->layout() )->insertWidget( 0, dialog );
+    }
+    m_inspectorEmpty->hide();
+    dialog->show();
+    dialog->adjustWidgets();
+    m_inspectorDock->raise(); // In case it is tabified
+    return true;
+}
+
+void MainWindow::releaseInspected() // Give the dialog back to its component as a hidden window
+{
+    if( m_inspected )
+    {
+        m_inspected->hide();
+        m_inspected->setParent( CircuitWidget::self(), m_inspectedFlags );
+    }
+    m_inspected = nullptr;
+    m_inspectorEmpty->show();
 }
 
 void MainWindow::readSettings()
@@ -321,9 +367,30 @@ void MainWindow::createWidgets()
     m_editorDock->setWidget( m_editor );
     addDockWidget( Qt::RightDockWidgetArea, m_editorDock );
 
-    resizeDocks( {m_sideDock, m_editorDock}, {int(250*m_fontScale), int(500*m_fontScale)}, Qt::Horizontal );
+    // Properties of the selected component, below the components panel
+    QWidget* inspector = new QWidget( this );
+    QVBoxLayout* inspectorLayout = new QVBoxLayout( inspector );
+    m_inspectorEmpty = new QLabel( tr("No component selected"), inspector );
+    m_inspectorEmpty->setAlignment( Qt::AlignCenter );
+    m_inspectorEmpty->setEnabled( false );
+    inspectorLayout->addWidget( m_inspectorEmpty );
+    inspectorLayout->addStretch();
 
-    m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
+    m_inspectorDock = new QDockWidget( tr("Properties"), this );
+    m_inspectorDock->setObjectName("PropertiesDock");
+    m_inspectorDock->setWidget( inspector );
+    addDockWidget( Qt::LeftDockWidgetArea, m_inspectorDock );
+    splitDockWidget( m_sideDock, m_inspectorDock, Qt::Vertical );
+
+    resizeDocks( {m_sideDock, m_editorDock}, {int(250*m_fontScale), int(500*m_fontScale)}, Qt::Horizontal );
+    resizeDocks( {m_sideDock, m_inspectorDock}, {600, 400}, Qt::Vertical );
+
+    connect( m_inspectorDock->toggleViewAction(), &QAction::toggled, this, [this]( bool shown ){
+        if( shown && Circuit::self() ) inspectSelection( Circuit::self()->selectedItems() );
+        else        releaseInspected();
+    });
+    m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_inspectorDock->toggleViewAction(),
+                               m_editorDock->toggleViewAction()} );
 
     statusBar()->setSizeGripEnabled( false );
     statusBar()->addWidget( m_circuitW->msgLabel() );

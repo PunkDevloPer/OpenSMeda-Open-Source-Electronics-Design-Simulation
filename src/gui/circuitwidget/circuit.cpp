@@ -85,6 +85,10 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
     connect( &m_bckpTimer, &QTimer::timeout,
                      this, &Circuit::saveBackup );
 
+    // Queued, with this Circuit as context: runs after item deletion settles and never after ~Circuit
+    connect( this, &QGraphicsScene::selectionChanged, this,
+             [this](){ MainWindow::self()->inspectSelection( selectedItems() ); }, Qt::QueuedConnection );
+
     qDebug() << Qt::endl << "-------------------------------------------------";
     qDebug() << "                   NEW CIRCUIT                   "<<Qt::endl;
 }

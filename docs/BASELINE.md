@@ -30,7 +30,7 @@ cd build_XX && qmake && make -j12
   (`lrelease error: Cannot open /media/rebelbyte/Conocimientos`). Se han entrecomillado las
   rutas y el glob se deja fuera de las comillas.
 - Compilación dentro del árbol: genera `build_XX/Makefile`, `ui_*.h`, `build/` y
-  `executables/` sin rastrear (el repositorio no tiene `.gitignore`). Los `.qm` regenerados
+  `executables/`, ignorados por `.gitignore`. Los `.qm` regenerados
   en `resources/qm` coinciden con los versionados (git no muestra cambios).
 - Flags efectivos: `-Ofast -O2`. El `-O2` que añade qmake detrás anula `-Ofast`:
   `__FAST_MATH__` **no** se define (comprobado con `g++ -Ofast -O2 -dM -E`). No hay

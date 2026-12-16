@@ -247,6 +247,11 @@ void PropDialog::showEvent( QShowEvent* event )
     activateWindow();
 }
 
+void PropDialog::reject()
+{
+    if( isWindow() ) QDialog::reject(); // Embedded in the Properties dock: Esc must not blank the dock
+}
+
 void PropDialog::updtValues()
 {
     for( PropVal* prop : m_propList ) prop->updtValues();

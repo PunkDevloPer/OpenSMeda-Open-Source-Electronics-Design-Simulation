@@ -18,6 +18,7 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-13 | `resources/icons/tabler/` (nuevo), `src/application.qrc`, `src/gui/thememanager.cpp`, `docs/THIRD_PARTY.md` | Iconos de la interfaz de Tabler Icons (MIT) en los mismos alias; los monocromos se tiñen con el color del tema a 64 px en lugar de invertirse |
 | 2026-12-13 | `src/main.cpp` | Opción `-screenshot <png>`: guarda una imagen de la ventana y sale |
 | 2026-12-13 | `src/mainwindow.{h,cpp}`, `src/gui/circuitwidget/circuitwidget.{h,cpp}` | Paneles acoplables: lienzo central, panel lateral y editor en `QDockWidget`, menú «Panels», disposición guardada con versión |
+| 2026-12-16 | `src/mainwindow.{h,cpp}`, `src/components/component.{h,cpp}`, `src/gui/circuitwidget/circuit.cpp`, `src/gui/properties/propdialog.{h,cpp}` | Dock «Properties»: el `PropDialog` del componente seleccionado se incrusta en él; `slotProperties()` pasa a público; Esc no oculta el diálogo incrustado |
 | 2026-12-13 | `src/simulator/simulator.cpp`, `src/gui/circuitwidget/updatable.cpp`, `src/components/connectors/socket.cpp` | `Simulator::self()` pasa a nulo al destruirse y los destructores que lo usan lo comprueban: cierre con violación de segmento intermitente (upstream) |
 | 2026-12-12 | `CMakeLists.txt` | Qt 6 como valor por defecto de CMake |
 | 2026-12-12 | `CMakeLists.txt`, `plugins/CMakeLists.txt`, `compiler.{h,cpp}` y depuradores, `audio_out.{h,cpp}`, `setCodec` en 6 archivos, includes, `docs/adr/0003-qt6.md` | Compilación con Qt 6 manteniendo Qt 5 |

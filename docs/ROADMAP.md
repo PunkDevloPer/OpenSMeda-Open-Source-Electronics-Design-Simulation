@@ -60,9 +60,14 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      barra de estado (estado, tiempo simulado, velocidad real), consola en grafito.
    - [x] Iconos de la interfaz: Tabler Icons 3.58.0 (MIT), tintados con el color del tema.
      Los iconos de upstream en `src/icons/mainwindow/` quedan sin usar por la interfaz.
-   - [ ] Inspector de propiedades acoplado (reutilizando los editores de `PropDialog`).
+   - [x] Inspector de propiedades acoplado: dock «Properties» bajo el panel de
+     componentes; muestra el `PropDialog` del único componente seleccionado. Cerrado desde
+     «Panels», las propiedades vuelven a abrirse como ventana. Probado en pantalla con Qt 6
+     por el propietario (2026-12-16). «Reset Values» revierte a los valores de la primera apertura del diálogo,
+     como en upstream.
    - [ ] Iconos propios con licencia clara, atajos configurables, traducciones es/en
-     (incluidas las cadenas nuevas «Components», «Editor», «Panels») y HiDPI.
+     (incluidas las cadenas nuevas «Components», «Editor», «Panels», «Properties»,
+     «No component selected») y HiDPI.
 
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).

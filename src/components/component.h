@@ -170,6 +170,8 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
         void slotH_flip();
         void slotV_flip();
 
+        virtual void slotProperties();  // Public: the Properties dock opens the selected component
+
     protected:
         void mousePressEvent( QGraphicsSceneMouseEvent* event ) override;
         void mouseMoveEvent( QGraphicsSceneMouseEvent* event ) override;
@@ -177,7 +179,6 @@ class MAINMODULE_EXPORT Component : public CompBase, public QGraphicsItem, publi
         void contextMenuEvent( QGraphicsSceneContextMenuEvent* event ) override;
         void mouseDoubleClickEvent( QGraphicsSceneMouseEvent* event ) override;
 
-        virtual void slotProperties();
         void rotateHalf();
         void slotRemove();
         void slotGroup();

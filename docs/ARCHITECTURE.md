@@ -31,7 +31,10 @@ en los dos modos.
 
 Ventana (`MainWindow`, desde 2026-12-13): `CircuitWidget` es el widget central; el panel
 lateral (`QTabWidget`: componentes, bibliotecas, archivos) y `EditorWindow` van en
-`QDockWidget` (`ComponentsDock`, `EditorDock`). La disposición se guarda en
+`QDockWidget` (`ComponentsDock`, `EditorDock`, `PropertiesDock`). El cambio de selección
+de `Circuit` (en cola) llama a `MainWindow::inspectSelection()`, que abre las propiedades
+del único componente seleccionado; `Component::slotProperties()` incrusta su `PropDialog`
+en el dock mediante `showInInspector()` o, con el dock cerrado, lo muestra como ventana. La disposición se guarda en
 `simulide.ini` (`windowState`, versión 1). `-nogui` oculta los paneles y no guarda nada.
 `Simulator::self()` vale nulo tras destruirse el simulador; los objetos que pueden
 sobrevivirle al cerrar (`eElement`, `Updatable`, `Socket`) lo comprueban [V].
