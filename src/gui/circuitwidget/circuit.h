@@ -106,6 +106,17 @@ class Circuit : public QGraphicsScene
         void addNode( Node* node );
 
         QList<Component*>* compList() { return &m_compList; }
+
+        struct Net                         // Electrical net as drawn, without simulating
+        {
+            QStringList names;             // Names of its tunnels
+            QList<Pin*> pins;              // All pins on it, nodes and tunnels included
+            QList<Connector*> cons;        // Its wires
+            QStringList pinNames() const;  // Component pins, sorted ("R1:lPin")
+        };
+        Net netOf( Connector* start );     // Wires, junction nodes and same-name tunnels
+        QList<Net> nets();                 // All nets with wires (bus wires left out)
+        static QString pinName( Pin* pin );
         QList<Connector*>* conList()  { return &m_connList; }
         QList<Node*>*      nodeList() { return &m_nodeList; }
         QMap<QString, CompBase*>* compMap() { return &m_compMap;}

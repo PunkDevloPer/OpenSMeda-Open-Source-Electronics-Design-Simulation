@@ -143,7 +143,13 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
        sin simular: cables, nodos y túneles del mismo nombre. Comprobado fuera de pantalla con
        un parche temporal (no incluido) y un divisor cuyo punto medio llega al voltímetro por
        dos túneles «MID»: los cuatro cables de esa red dan la misma lista; las otras dos
-       redes salen sin nombre con sus pines. Los buses no se describen. No hay lista de redes.
+       redes salen sin nombre con sus pines. Los buses no se describen.
+     - Lista de redes: panel «Redes» (menú de paneles, oculto por defecto, en pestaña con
+       «Componentes»): cada red con su nombre (o «(sin nombre)» y su primer pin), el número de
+       pines y los pines; pulsar una red selecciona sus cables y pulsar un pin, su componente.
+       Se recalcula al mostrarse o al entrar en él. Mismo recorrido que la descripción
+       emergente (`Circuit::netOf`/`nets`). Comprobado fuera de pantalla con un parche temporal
+       (no incluido): «MID [3]» selecciona sus cuatro cables a ambos lados de los túneles.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3

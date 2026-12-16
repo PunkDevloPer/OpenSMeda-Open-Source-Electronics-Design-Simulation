@@ -1498,6 +1498,13 @@ No se pudo encontrar el archivo:
     </message>
 </context>
 <context>
+    <name>NetsPanel</name>
+    <message>
+        <source>(unnamed) %1</source>
+        <translation>(sin nombre) %1</translation>
+    </message>
+</context>
+<context>
     <name>Counter</name>
     <message>
         <location filename="../../src/components/logic/counter.cpp" line="21"/>
@@ -4114,6 +4121,10 @@ No se pudo encontrar el archivo:
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Nets</source>
+        <translation>Redes</translation>
+    </message>
     <message>
         <source>Editor</source>
         <translation>Editor</translation>

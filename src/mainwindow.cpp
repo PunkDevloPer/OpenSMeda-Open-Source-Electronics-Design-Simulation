@@ -24,6 +24,7 @@
 #include <QDirIterator>
 
 #include "mainwindow.h"
+#include "netspanel.h"
 #include "circuit.h"
 #include "componentlist.h"
 #include "editorwindow.h"
@@ -445,8 +446,18 @@ void MainWindow::createWidgets()
         if( shown && Circuit::self() ) inspectSelection( Circuit::self()->selectedItems() );
         else        releaseInspected();
     });
+    // Nets of the circuit, tabbed with the components (selecting from it shows the properties
+    // below without covering it); hidden until asked for
+    QDockWidget* netsDock = new QDockWidget( tr("Nets"), this );
+    netsDock->setObjectName("NetsDock");
+    netsDock->setWidget( new NetsPanel( netsDock ) );
+    addDockWidget( Qt::LeftDockWidgetArea, netsDock );
+    tabifyDockWidget( m_sideDock, netsDock );
+    m_sideDock->raise();
+    netsDock->hide();
+
     m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_inspectorDock->toggleViewAction(),
-                               m_editorDock->toggleViewAction()} );
+                               netsDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
 
     statusBar()->setSizeGripEnabled( false );
     statusBar()->addWidget( m_circuitW->msgLabel() );

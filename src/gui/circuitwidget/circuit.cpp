@@ -39,6 +39,7 @@
 #include "circuitview.h"
 #include "connector.h"
 #include "pin.h"
+#include <QSet>
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -1154,11 +1155,76 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         QGraphicsScene::keyPressEvent( event );
 }   }
 
-static QString pinName( Pin* pin ) // "R1:lPin"
+QString Circuit::pinName( Pin* pin ) // "R1:lPin"
 {
     QString name = pin->getLabelText();
     if( name.isEmpty() ) name = pin->pinId().mid( pin->component()->getUid().size()+1 );
     return pin->component()->idLabel()+":"+name;
+}
+
+Circuit::Net Circuit::netOf( Connector* start )
+{
+    Net net;
+    net.cons.append( start );
+    for( int i=0; i < net.cons.size(); ++i )
+    {
+        for( Pin* pin : { net.cons[i]->startPin(), net.cons[i]->endPin() } )
+        {
+            if( !pin || net.pins.contains( pin ) ) continue;
+            Component* comp = pin->component();
+            if( !comp ) continue;
+            QList<Pin*> joined;                            // Pins on the same net as this one
+            if( comp->itemType() == "Node" ) { std::vector<Pin*> v = comp->getPins(); joined = QList<Pin*>( v.begin(), v.end() ); }
+            else if( comp->itemType() == "Tunnel" )
+            {
+                QString name = static_cast<Tunnel*>( comp )->name();
+                if( !name.isEmpty() && !net.names.contains( name ) )
+                {
+                    net.names.append( name );
+                    for( Component* c : m_compList )       // Same name: same net
+                        if( c->itemType() == "Tunnel" && static_cast<Tunnel*>( c )->name() == name )
+                            joined += c->getPins()[0];
+                }
+                joined.append( pin );
+            }
+            else joined.append( pin );
+
+            for( Pin* p : joined )
+            {
+                if( !p || net.pins.contains( p ) ) continue;
+                net.pins.append( p );
+                if( p->connector() && !net.cons.contains( p->connector() ) ) net.cons.append( p->connector() );
+            }
+        }
+    }
+    net.names.sort();
+    return net;
+}
+
+QStringList Circuit::Net::pinNames() const
+{
+    QStringList list;
+    for( Pin* pin : pins )
+    {
+        QString type = pin->component()->itemType();
+        if( type != "Node" && type != "Tunnel" ) list.append( pinName( pin ) );
+    }
+    list.sort();
+    return list;
+}
+
+QList<Circuit::Net> Circuit::nets()
+{
+    QList<Net> list;
+    QSet<Connector*> done;
+    for( Connector* con : m_connList )
+    {
+        if( done.contains( con ) || con->isBus() || !con->endPin() ) continue; // Not a wire being drawn
+        Net net = netOf( con );
+        for( Connector* c : net.cons ) done.insert( c );
+        list.append( net );
+    }
+    return list;
 }
 
 void Circuit::setKeyPin( const QString& pinId )
