@@ -70,6 +70,16 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Traducción al español de las cadenas nuevas de la UI («Editor», «Panels»,
      «Properties», «No component selected», «Speed»), añadidas a mano en
      `simulide_es.ts` sin regenerar el archivo con `lupdate`. El inglés usa el texto fuente.
+   - [x] Traducciones sincronizadas (2026-12-16): `lupdate src plugins -ts
+     resources/translations/simulide_es.ts` (Qt 5.15 lupdate). Hay que incluir `plugins/`:
+     sin él, las cadenas de los plugins (p. ej. las del Z80) se marcan como desaparecidas y
+     `lrelease` las descarta. 80 cadenas nuevas; las 115 pendientes, traducidas; cero sin
+     traducir. Seis clases sin `Q_OBJECT` traducían con el contexto de su clase base y salían en
+     inglés aunque el `.ts` tuviera la traducción (`ComponentList`, `InstallItem`,
+     `manCompDialog`, `InoDebugger`, `SdccDebugger`, y `asDebugger`, que usaba «Compiler»):
+     ahora llevan `#define tr(str) simulideTr("Clase",str)` como el resto del código.
+     Comprobado en tiempo de ejecución: «Manage Shortcuts» → «Administrar Atajos»
+     (antes, en inglés). Los demás idiomas no se han sincronizado.
    - [x] Atajos configurables del lienzo (copiar, cortar, pegar, deshacer, rehacer,
      seleccionar todo, eliminar, girar, voltear, nuevo/abrir/guardar y F5): pestaña
      «Shortcuts» en Configuración, guardados en `simulide.ini` (`[shortcuts]`), mismos

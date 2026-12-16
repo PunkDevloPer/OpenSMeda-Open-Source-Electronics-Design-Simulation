@@ -151,7 +151,7 @@
     <message>
         <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="124"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/aip31068_i2c.cpp" line="27"/>
@@ -172,37 +172,37 @@
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="30"/>
         <source>Analog Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Prueba analógica</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="57"/>
         <source>Test</source>
-        <translation type="unfinished">Prueba</translation>
+        <translation>Prueba</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="58"/>
         <source>Test Time</source>
-        <translation type="unfinished">Tiempo de Prueba</translation>
+        <translation>Tiempo de Prueba</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="61"/>
         <source>Expected Voltage</source>
-        <translation type="unfinished"></translation>
+        <translation>Voltaje esperado</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="64"/>
         <source>Tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerancia</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="67"/>
         <source>Expect circuit error</source>
-        <translation type="unfinished"></translation>
+        <translation>Esperar error de circuito</translation>
     </message>
     <message>
         <location filename="../../src/components/other/analogtest.cpp" line="70"/>
         <source>Expect dropped events</source>
-        <translation type="unfinished"></translation>
+        <translation>Esperar eventos descartados</translation>
     </message>
 </context>
 <context>
@@ -373,17 +373,17 @@
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="244"/>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="270"/>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>Claro</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="275"/>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>Oscuro</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/appdialog.ui" line="576"/>
@@ -1149,7 +1149,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="374"/>
         <source>Circuits (*.sim2);;All files (*.*)</source>
-        <translation type="unfinished">Circuitos (*.sim1);;Todos los archivos (*.*) {2)?}</translation>
+        <translation>Circuitos (*.sim2);;Todos los archivos (*.*)</translation>
     </message>
     <message>
         <location filename="../../src/gui/circuitwidget/circuitwidget.cpp" line="443"/>
@@ -1495,7 +1495,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="152"/>
         <source>    Loading Tests at:</source>
-        <translation type="unfinished"></translation>
+        <translation>    Cargando pruebas desde:</translation>
     </message>
     <message>
         <location filename="../../src/gui/componentlist/componentlist.cpp" line="577"/>
@@ -1754,7 +1754,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="197"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/ds1307.cpp" line="61"/>
@@ -1787,7 +1787,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/ds1621.cpp" line="296"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -2131,61 +2131,65 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="36"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation>Recargar</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="37"/>
         <source>Reload the file from disk</source>
-        <translation type="unfinished"></translation>
+        <translation>Volver a cargar el archivo desde el disco</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="40"/>
         <source>Keep Current</source>
-        <translation type="unfinished"></translation>
+        <translation>Mantener actual</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="41"/>
         <source>Keep the current editor content</source>
-        <translation type="unfinished"></translation>
+        <translation>Conservar el contenido actual del editor</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="44"/>
         <source>Close Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerrar pestaña</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="45"/>
         <source>Close this tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Cerrar esta pestaña</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="48"/>
         <source>Keep Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Mantener abierta</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="49"/>
         <source>Keep the tab open without the file</source>
-        <translation type="unfinished"></translation>
+        <translation>Dejar la pestaña abierta sin el archivo</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="66"/>
         <source>File has been modified on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation>El archivo se ha modificado en el disco:
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="67"/>
         <source>The document has unsaved changes.
 Reloading will discard them.
 </source>
-        <translation type="unfinished"></translation>
+        <translation>El documento tiene cambios sin guardar.
+Al recargar se perderán.
+</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/docpage.cpp" line="79"/>
         <source>File no longer exists on disk:
 </source>
-        <translation type="unfinished"></translation>
+        <translation>El archivo ya no existe en el disco:
+</translation>
     </message>
 </context>
 <context>
@@ -2766,12 +2770,12 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../plugins/espressif/src/esp32/esp32.cpp" line="87"/>
         <source>Wifi</source>
-        <translation type="unfinished"></translation>
+        <translation>Wifi</translation>
     </message>
     <message>
         <location filename="../../plugins/espressif/src/esp32/esp32.cpp" line="88"/>
         <source>SSID</source>
-        <translation type="unfinished"></translation>
+        <translation>SSID</translation>
     </message>
 </context>
 <context>
@@ -2874,7 +2878,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="55"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <location filename="../../src/gui/editorwidget/dialogs/findreplace.ui" line="221"/>
@@ -3255,7 +3259,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="201"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2cram.cpp" line="72"/>
@@ -3283,7 +3287,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="158"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
     <message>
         <location filename="../../src/components/logic/i2ctoparallel.cpp" line="70"/>
@@ -3301,12 +3305,12 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="50"/>
         <source>Main</source>
-        <translation type="unfinished">Principal</translation>
+        <translation>Principal</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="51"/>
         <source>Embeed background</source>
-        <translation type="unfinished"></translation>
+        <translation>Incrustar fondo</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="55"/>
@@ -3323,7 +3327,7 @@ No se pudo encontrar el archivo:
         <location filename="../../src/components/graphical/image.cpp" line="73"/>
         <location filename="../../src/components/graphical/image.cpp" line="100"/>
         <source>Save Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar imagen</translation>
     </message>
     <message>
         <location filename="../../src/components/graphical/image.cpp" line="88"/>
@@ -4515,7 +4519,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/microsim/mcu.cpp" line="584"/>
         <source>Open Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor.</translation>
     </message>
     <message>
         <source>Open Serial Monitor.</source>
@@ -4809,7 +4813,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/outputs/displays/oledcontroller.cpp" line="280"/>
         <source>Open I2C Monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir monitor I2C.</translation>
     </message>
 </context>
 <context>
@@ -5107,7 +5111,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="192"/>
         <source>Reset Values</source>
-        <translation type="unfinished"></translation>
+        <translation>Restablecer valores</translation>
     </message>
     <message>
         <location filename="../../src/gui/properties/propdialog.ui" line="122"/>
@@ -5135,7 +5139,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/switches/push.cpp" line="49"/>
         <source>Double Throw</source>
-        <translation type="unfinished">Doble Tiro</translation>
+        <translation>Doble Tiro</translation>
     </message>
     <message>
         <location filename="../../src/components/switches/push.cpp" line="52"/>
@@ -5699,34 +5703,34 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="373"/>
         <source>SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation>Tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="374"/>
         <source>Image already in use:</source>
-        <translation type="unfinished"></translation>
+        <translation>La imagen ya está en uso:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="449"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="456"/>
         <location filename="../../src/components/micro/sdcard.cpp" line="466"/>
         <source>Create SD Card Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear imagen de tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="450"/>
         <source>img files (*.img)</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivos img (*.img)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="457"/>
         <source>File already exists, choose another name:</source>
-        <translation type="unfinished"></translation>
+        <translation>El archivo ya existe, elige otro nombre:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="467"/>
         <source>Could not create image:</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo crear la imagen:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="476"/>
@@ -5736,7 +5740,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="480"/>
         <source>Open SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir explorador SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="483"/>
@@ -5746,12 +5750,12 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="488"/>
         <source>Format New Card</source>
-        <translation type="unfinished"></translation>
+        <translation>Formatear tarjeta nueva</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdcard.cpp" line="513"/>
         <source>SD Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Explorador SD</translation>
     </message>
 </context>
 <context>
@@ -5759,111 +5763,111 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="90"/>
         <source>Up one folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Subir una carpeta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="99"/>
         <source>New folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nueva carpeta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="100"/>
         <source>Add files here</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir archivos aquí</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="101"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Actualizar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
         <source>Name</source>
-        <translation type="unfinished">Nombre</translation>
+        <translation>Nombre</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="110"/>
         <source>Size</source>
-        <translation type="unfinished">Tamaño</translation>
+        <translation>Tamaño</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="246"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Copy to SD card</source>
-        <translation type="unfinished"></translation>
+        <translation>Copiar a la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="247"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="437"/>
         <source>Some items could not be copied:</source>
-        <translation type="unfinished"></translation>
+        <translation>Algunos elementos no se pudieron copiar:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="345"/>
         <source>No card — format one or insert an .img file</source>
-        <translation type="unfinished"></translation>
+        <translation>No hay tarjeta: formatea una o inserta un archivo .img</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="372"/>
         <source>(empty)</source>
-        <translation type="unfinished"></translation>
+        <translation>(vacío)</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>New Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nueva carpeta</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="413"/>
         <source>Folder name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de la carpeta:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="427"/>
         <source>Add Files to SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation>Añadir archivos a la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="467"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Renombrar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="449"/>
         <source>New name:</source>
-        <translation type="unfinished">Nuevo Nombre:</translation>
+        <translation>Nuevo Nombre:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="466"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="469"/>
         <source>Delete</source>
-        <translation type="unfinished">Eliminar</translation>
+        <translation>Eliminar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="486"/>
         <source>Delete the folder &quot;%1&quot; and everything inside it?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Eliminar la carpeta "%1" y todo su contenido?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="487"/>
         <source>Delete the file &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>¿Eliminar el archivo "%1"?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="488"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="508"/>
         <source>Delete from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar de la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="509"/>
         <source>Could not delete:</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo eliminar:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
@@ -5872,52 +5876,52 @@ No se pudo encontrar el archivo:
         <location filename="../../src/components/micro/sdexplorer.cpp" line="559"/>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="580"/>
         <source>Save from SD card</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar desde la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="529"/>
         <source>Cannot open the card image.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede abrir la imagen de la tarjeta.</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="544"/>
         <source>Cannot read:</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede leer:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="548"/>
         <source>Save File From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar archivo de la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="555"/>
         <source>Cannot write:</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede escribir:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="560"/>
         <source>Error writing:</source>
-        <translation type="unfinished"></translation>
+        <translation>Error al escribir:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="572"/>
         <source>Save Folder From SD Card</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar carpeta de la tarjeta SD</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="581"/>
         <source>Some items could not be saved:</source>
-        <translation type="unfinished"></translation>
+        <translation>Algunos elementos no se pudieron guardar:</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="634"/>
         <source>Could not create</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo crear</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="668"/>
         <source>Could not rename</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo renombrar</translation>
     </message>
 </context>
 <context>
@@ -6089,7 +6093,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="181"/>
         <source>Close</source>
-        <translation type="unfinished">Cerrar</translation>
+        <translation>Cerrar</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/serialterm.cpp" line="227"/>
@@ -6238,7 +6242,7 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="52"/>
         <source>X Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Desplazamiento X</translation>
     </message>
     <message>
         <location filename="../../src/components/outputs/displays/sh1107.cpp" line="56"/>
@@ -6815,7 +6819,7 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="113"/>
         <source>Pin Label Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Color de etiqueta de pin</translation>
     </message>
     <message>
         <location filename="../../src/components/other/subpackage.cpp" line="116"/>
@@ -6959,64 +6963,64 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Diálogo</translation>
+        <translation>Diálogo</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="37"/>
         <source>save Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar registro</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="44"/>
         <location filename="../../src/gui/serial/terminal.ui" line="355"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Borrar</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="70"/>
         <location filename="../../src/gui/serial/terminal.ui" line="401"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato:</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="78"/>
         <location filename="../../src/gui/serial/terminal.ui" line="409"/>
         <source>ASCII</source>
-        <translation type="unfinished">ASCII</translation>
+        <translation>ASCII</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="83"/>
         <location filename="../../src/gui/serial/terminal.ui" line="414"/>
         <source>HEX</source>
-        <translation type="unfinished">HEX</translation>
+        <translation>HEX</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="88"/>
         <location filename="../../src/gui/serial/terminal.ui" line="419"/>
         <source>DEC</source>
-        <translation type="unfinished">DEC</translation>
+        <translation>DEC</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="93"/>
         <location filename="../../src/gui/serial/terminal.ui" line="424"/>
         <source>OCT</source>
-        <translation type="unfinished">OCT</translation>
+        <translation>OCT</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="98"/>
         <location filename="../../src/gui/serial/terminal.ui" line="429"/>
         <source>BIN</source>
-        <translation type="unfinished">BIN</translation>
+        <translation>BIN</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="348"/>
         <source>Load File</source>
-        <translation type="unfinished">Abrir Archivo</translation>
+        <translation>Abrir Archivo</translation>
     </message>
     <message>
         <location filename="../../src/gui/serial/terminal.ui" line="375"/>
         <source>Send</source>
-        <translation type="unfinished"></translation>
+        <translation>Enviar</translation>
     </message>
 </context>
 <context>
@@ -7361,47 +7365,47 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="28"/>
         <source>Variable Capacitor</source>
-        <translation type="unfinished"></translation>
+        <translation>Condensador variable</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="63"/>
         <source>Main</source>
-        <translation type="unfinished">Principal</translation>
+        <translation>Principal</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="64"/>
         <source>Minimum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation>Capacidad mínima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="67"/>
         <source>Maximum Capacitance</source>
-        <translation type="unfinished"></translation>
+        <translation>Capacidad máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="70"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor Actual</translation>
+        <translation>Valor Actual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="73"/>
         <source>Resistance</source>
-        <translation type="unfinished">Resistencia</translation>
+        <translation>Resistencia</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="76"/>
         <source>Initial Voltage</source>
-        <translation type="unfinished">Voltaje inicial</translation>
+        <translation>Voltaje inicial</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="79"/>
         <source>Dial Step</source>
-        <translation type="unfinished">Paso del Dial</translation>
+        <translation>Paso del Dial</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varcapacitor.cpp" line="83"/>
         <source>Dial</source>
-        <translation type="unfinished">Dial</translation>
+        <translation>Dial</translation>
     </message>
 </context>
 <context>
@@ -7409,47 +7413,47 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="28"/>
         <source>Variable Inductor</source>
-        <translation type="unfinished"></translation>
+        <translation>Bobina variable</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="63"/>
         <source>Main</source>
-        <translation type="unfinished">Principal</translation>
+        <translation>Principal</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="64"/>
         <source>Minimum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation>Inductancia mínima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="67"/>
         <source>Maximum Inductance</source>
-        <translation type="unfinished"></translation>
+        <translation>Inductancia máxima</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="70"/>
         <source>Current Value</source>
-        <translation type="unfinished">Valor Actual</translation>
+        <translation>Valor Actual</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="73"/>
         <source>Resistance</source>
-        <translation type="unfinished">Resistencia</translation>
+        <translation>Resistencia</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="76"/>
         <source>Initial Voltage</source>
-        <translation type="unfinished">Voltaje inicial</translation>
+        <translation>Voltaje inicial</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="79"/>
         <source>Dial Step</source>
-        <translation type="unfinished">Paso del Dial</translation>
+        <translation>Paso del Dial</translation>
     </message>
     <message>
         <location filename="../../src/components/passive/reactive/varinductor.cpp" line="83"/>
         <source>Dial</source>
-        <translation type="unfinished">Dial</translation>
+        <translation>Dial</translation>
     </message>
 </context>
 <context>
@@ -7546,22 +7550,22 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>DC</source>
-        <translation type="unfinished"></translation>
+        <translation>CC</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="42"/>
         <source>AC</source>
-        <translation type="unfinished"></translation>
+        <translation>CA</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="44"/>
         <source>Main</source>
-        <translation type="unfinished">Principal</translation>
+        <translation>Principal</translation>
     </message>
     <message>
         <location filename="../../src/components/meters/voltmeter.cpp" line="45"/>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo</translation>
     </message>
 </context>
 <context>
@@ -7918,7 +7922,7 @@ Los valores mostrados no son válidos. Revisa las conexiones y detén la simulac
     <message>
         <location filename="../../src/gui/componentlist/installer.ui" line="35"/>
         <source>Check for Updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscar actualizaciones</translation>
     </message>
 </context>
 <context>
