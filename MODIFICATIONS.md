@@ -50,3 +50,4 @@ El copyright y las licencias originales de cada fichero se mantienen.
 | 2026-12-16 | `src/gui/netspanel.{h,cpp}` (nuevos), `src/gui/circuitwidget/circuit.{h,cpp}`, `src/gui/circuitwidget/connectorline.cpp`, `src/mainwindow.cpp`, `resources/translations/simulide_es.ts` | Panel «Redes»: lista de redes con sus pines y selección en el lienzo; recorrido de red común en `Circuit::netOf` |
 | 2026-12-16 | `src/gui/componentlist/{componentlist,installitem,managecomps}.cpp`, `src/gui/editorwidget/debuggers/{inodebugger,sdccdebugger,asdebugger}.cpp` | Contexto de traducción correcto en seis clases sin `Q_OBJECT` (salían en inglés) |
 | 2026-12-16 | `resources/translations/simulide_es.ts` | Sincronizado con `lupdate src plugins`; 115 cadenas pendientes traducidas |
+| 2026-12-16 | `src/gui/componentlist/componentlist.cpp` | La búsqueda no muestra dos veces los componentes favoritos |
