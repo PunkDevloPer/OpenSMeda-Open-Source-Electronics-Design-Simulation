@@ -52,19 +52,16 @@
         <translation>Versión:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="32"/>
         <source>About SimulIDE</source>
-        <translation>Sobre SimulIDE</translation>
+        <translation type="vanished">Sobre SimulIDE</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="213"/>
         <source>Website:</source>
-        <translation>Sitio web:</translation>
+        <translation type="vanished">Sitio web:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="261"/>
         <source>Author:</source>
-        <translation>Autor:</translation>
+        <translation type="vanished">Autor:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="318"/>
@@ -90,6 +87,21 @@
         <location filename="../../src/gui/appdialogs/about.ui" line="619"/>
         <source>Pt. Brasil:       </source>
         <translation>Pt. Brasil:       </translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="32"/>
+        <source>About Vulkon</source>
+        <translation>Acerca de Vulkon</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="213"/>
+        <source>SimulIDE website:</source>
+        <translation>Web de SimulIDE:</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="261"/>
+        <source>SimulIDE author:</source>
+        <translation>Autor de SimulIDE:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="661"/>
@@ -5851,12 +5863,12 @@ No se pudo encontrar el archivo:
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="486"/>
         <source>Delete the folder &quot;%1&quot; and everything inside it?</source>
-        <translation>¿Eliminar la carpeta "%1" y todo su contenido?</translation>
+        <translation>¿Eliminar la carpeta &quot;%1&quot; y todo su contenido?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="487"/>
         <source>Delete the file &quot;%1&quot;?</source>
-        <translation>¿Eliminar el archivo "%1"?</translation>
+        <translation>¿Eliminar el archivo &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../../src/components/micro/sdexplorer.cpp" line="488"/>

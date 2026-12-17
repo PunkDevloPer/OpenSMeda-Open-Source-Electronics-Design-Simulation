@@ -43,14 +43,14 @@ MainWindow* MainWindow::m_pSelf = nullptr;
 MainWindow::MainWindow()
           : QMainWindow()
 {
-    setWindowIcon( QIcon(":/simulide.png") );
+    setWindowIcon( QIcon(":/vulkon.png") );
 
     m_pSelf   = this;
     m_circuitW = nullptr;
     m_autoBck = 15;
     m_state = "■";
     m_revision = QString( REVNO ).remove("R").toInt();
-    m_version = "SimulIDE_"+QString( APP_VERSION )+"-"+QString( REVNO );
+    m_version = "Vulkon "+QString( APP_VERSION )+"-"+QString( REVNO );
 
     this->setWindowTitle( m_version );
 

@@ -42,7 +42,7 @@
         <file alias="codeeditor/syntax/xml.syntax">../resources/data/codeeditor/syntax/xml.syntax</file>
         <file alias="codeeditor/syntax/z80asm.syntax">../resources/data/codeeditor/syntax/z80asm.syntax</file>
 
-        <file alias="simulide.png">../resources/icons/simulide.png</file>
+        <file alias="vulkon.png">../resources/icons/vulkon.png</file>
 
         <file alias="null.png">../src/icons/components/null.png</file>
         <file alias="null_ico.png">../src/icons/components/null_ico.png</file>

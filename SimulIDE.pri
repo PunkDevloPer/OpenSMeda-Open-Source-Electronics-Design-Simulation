@@ -95,7 +95,7 @@ LIBS += -lz
 win32 {
     OS = Windows
     QMAKE_LIBS += -lwsock32
-    RC_ICONS += $$PWD/resources/icons/simulide.ico
+    RC_ICONS += $$PWD/resources/icons/vulkon.ico
     DEFINES += MAINMODULE_EXPORT=__declspec\\\(dllexport\\\)
 }
 linux {
@@ -105,7 +105,7 @@ linux {
 }
 macx {
     OS = MacOs
-    ICON = $$PWD/resources/icons/simulide.icns
+    ICON = $$PWD/resources/icons/vulkon.icns
 
     QMAKE_CXXFLAGS -= -stdlib=libc++
     QMAKE_LFLAGS   -= -stdlib=libc++

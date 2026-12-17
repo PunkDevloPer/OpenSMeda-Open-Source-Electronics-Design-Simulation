@@ -165,7 +165,12 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
        Se recalcula al mostrarse o al entrar en él. Mismo recorrido que la descripción
        emergente (`Circuit::netOf`/`nets`). Comprobado fuera de pantalla con un parche temporal
        (no incluido): «MID [3]» selecciona sus cuatro cables a ambos lados de los túneles.
-   - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
+   - [x] Logo e icono de la aplicación (2026-12-17): el proyecto se llama Vulkon. Icono (emblema
+     sin texto, 512 px, `.ico` y `.icns` para qmake) en la ventana, «Acerca de» y el lanzador
+     `.desktop`; título de ventana «Vulkon 2.1.0-RC1»; «Acerca de» mantiene autor y web de
+     SimulIDE. Logo del propietario, CC BY-SA 4.0. No cambian el binario `simulide`, la carpeta
+     de configuración ni los formatos (decisión del propietario: solo lo visible por ahora).
+     El logo solo existe en raster (1254 px): falta una versión vectorial.
 
 ## F2 / F3
 - [x] Comparación con ngspice, primer paso (2026-12-17): `tests/tools/spice_compare.py`
