@@ -33,6 +33,8 @@ class CircuitView : public QGraphicsView
 
         qreal getScale() { return m_scale; }
 
+        void placeComponent( const QString& type, const QString& name ); // At the view centre, selected
+
     public slots:
         void saveImage();
         void slotPaste();

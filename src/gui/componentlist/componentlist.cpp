@@ -13,6 +13,8 @@
 #include <QDrag>
 #include <QMenu>
 #include <QDir>
+#include <QKeyEvent>
+#include <QTreeWidgetItemIterator>
 
 #include "componentlist.h"
 #include "pluginmanager.h"
@@ -21,11 +23,14 @@
 #include "mainwindow.h"
 #include "circuit.h"
 #include "circuitwidget.h"
+#include "circuitview.h"
 #include "installer.h"
 #include "chip.h"
 #include "proputils.h"
 #include "utils.h"
 #include "thememanager.h"
+
+#define tr(str) simulideTr("ComponentList",str) // No Q_OBJECT: tr() would use the base class context
 
 
 ComponentList* ComponentList::m_pSelf = nullptr;
@@ -272,7 +277,7 @@ void ComponentList::loadXml( QString xmlFile )
             catItem = getCategory( category );
             if( !catItem /*&& !parent.isEmpty()*/ )
             {
-                QString catTr = QObject::tr( category.toLocal8Bit() );
+                QString catTr = QCoreApplication::translate( "QObject", category.toLocal8Bit() ); // As QObject::tr()
                 catItem = addCategory( catTr, category, parent, iconStr );
             }
         }
@@ -521,6 +526,29 @@ void ComponentList::slotItemClicked( QTreeWidgetItem* item, int  )
     QDrag* drag = new QDrag( this );
     drag->setMimeData( mimeData );
     drag->exec( Qt::MoveAction, Qt::MoveAction );
+}
+
+void ComponentList::keyPressEvent( QKeyEvent* event )
+{
+    TreeItem* item = (TreeItem*)currentItem();
+    if( ( event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter )
+     && item && !item->childCount() && !item->compType().isEmpty() )
+    {
+        CircuitView::self()->placeComponent( item->compType(), item->name() ); // As dropped by the mouse
+        return;
+    }
+    QTreeWidget::keyPressEvent( event );
+}
+
+void ComponentList::focusFirstMatch()
+{
+    QTreeWidgetItemIterator it( this, QTreeWidgetItemIterator::NotHidden | QTreeWidgetItemIterator::NoChildren );
+    while( *it && ((TreeItem*)*it)->compType().isEmpty() ) ++it; // Empty categories have no children either
+    if( *it ){
+        setCurrentItem( *it );
+        scrollToItem( *it );
+    }
+    setFocus();
 }
 
 void ComponentList::dropEvent( QDropEvent* event )

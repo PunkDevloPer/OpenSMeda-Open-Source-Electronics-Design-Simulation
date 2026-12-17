@@ -106,6 +106,17 @@ class Circuit : public QGraphicsScene
         void addNode( Node* node );
 
         QList<Component*>* compList() { return &m_compList; }
+
+        struct Net                         // Electrical net as drawn, without simulating
+        {
+            QStringList names;             // Names of its tunnels
+            QList<Pin*> pins;              // All pins on it, nodes and tunnels included
+            QList<Connector*> cons;        // Its wires
+            QStringList pinNames() const;  // Component pins, sorted ("R1:lPin")
+        };
+        Net netOf( Connector* start );     // Wires, junction nodes and same-name tunnels
+        QList<Net> nets();                 // All nets with wires (bus wires left out)
+        static QString pinName( Pin* pin );
         QList<Connector*>* conList()  { return &m_connList; }
         QList<Node*>*      nodeList() { return &m_nodeList; }
         QMap<QString, CompBase*>* compMap() { return &m_compMap;}
@@ -161,8 +172,13 @@ class Circuit : public QGraphicsScene
         void mousePressEvent( QGraphicsSceneMouseEvent* event );
         void mouseReleaseEvent( QGraphicsSceneMouseEvent* event );
         void mouseMoveEvent( QGraphicsSceneMouseEvent* event );
+        bool event( QEvent* event ) override;
         void keyPressEvent( QKeyEvent* event );
         void keyReleaseEvent( QKeyEvent* event );
+        bool moveSelected( QPointF delta ); // Keyboard move; false if nothing selected
+        bool keyWiring( const QString& cmd ); // Keyboard: pick component and pin, draw wires
+        void setKeyPin( const QString& pinId );
+        void showKeyTip( Pin* pin, const QString& text );
         void dropEvent( QGraphicsSceneDragDropEvent* event );
 
     private:
@@ -181,6 +197,7 @@ class Circuit : public QGraphicsScene
         QRect        m_scenerect;
         CircuitView* m_graphicView;
         Connector*   m_newConnector;
+        QString      m_keyPin;      // Id of the pin chosen from the keyboard (an id: the pin may be deleted)
 
         int m_sceneWidth;
         int m_sceneHeight;

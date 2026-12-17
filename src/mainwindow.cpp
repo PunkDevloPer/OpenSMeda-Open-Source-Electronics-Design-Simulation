@@ -24,6 +24,7 @@
 #include <QDirIterator>
 
 #include "mainwindow.h"
+#include "netspanel.h"
 #include "circuit.h"
 #include "componentlist.h"
 #include "editorwindow.h"
@@ -185,8 +186,15 @@ void MainWindow::hideGui()
 
 void MainWindow::keyPressEvent( QKeyEvent* event)
 {
-    if( Shortcuts::match( event ) == "power" )
+    QString cmd = Shortcuts::match( event );
+    if( cmd == "power" )
         CircuitWidget::self()->powerCircOn();
+    else if( cmd == "findComp" )
+    {
+        m_sidepanel->setCurrentWidget( m_listWidget );
+        m_searchComponent->setFocus();
+        m_searchComponent->selectAll();
+    }
     else
         QMainWindow::keyPressEvent( event);
 }
@@ -371,6 +379,8 @@ void MainWindow::createWidgets()
     searchLayout->addWidget( m_searchComponent );
     connect( m_searchComponent, SIGNAL( editingFinished() ),
              this,              SLOT(   searchChanged() ) );
+    connect( m_searchComponent, &QLineEdit::returnPressed, // Keyboard: Enter goes on to the results
+             this, [this](){ searchChanged(); m_components->focusFirstMatch(); } );
 
     m_clearButton = new QPushButton( this );
     m_clearButton->setFixedSize( 24*m_fontScale, 24*m_fontScale );
@@ -436,8 +446,18 @@ void MainWindow::createWidgets()
         if( shown && Circuit::self() ) inspectSelection( Circuit::self()->selectedItems() );
         else        releaseInspected();
     });
+    // Nets of the circuit, tabbed with the components (selecting from it shows the properties
+    // below without covering it); hidden until asked for
+    QDockWidget* netsDock = new QDockWidget( tr("Nets"), this );
+    netsDock->setObjectName("NetsDock");
+    netsDock->setWidget( new NetsPanel( netsDock ) );
+    addDockWidget( Qt::LeftDockWidgetArea, netsDock );
+    tabifyDockWidget( m_sideDock, netsDock );
+    m_sideDock->raise();
+    netsDock->hide();
+
     m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_inspectorDock->toggleViewAction(),
-                               m_editorDock->toggleViewAction()} );
+                               netsDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
 
     statusBar()->setSizeGripEnabled( false );
     statusBar()->addWidget( m_circuitW->msgLabel() );

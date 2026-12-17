@@ -70,11 +70,38 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Traducción al español de las cadenas nuevas de la UI («Editor», «Panels»,
      «Properties», «No component selected», «Speed»), añadidas a mano en
      `simulide_es.ts` sin regenerar el archivo con `lupdate`. El inglés usa el texto fuente.
+   - [x] Traducciones sincronizadas (2026-12-16): `lupdate src plugins -ts
+     resources/translations/simulide_es.ts` (Qt 5.15 lupdate). Hay que incluir `plugins/`:
+     sin él, las cadenas de los plugins (p. ej. las del Z80) se marcan como desaparecidas y
+     `lrelease` las descarta. 80 cadenas nuevas; las 115 pendientes, traducidas; cero sin
+     traducir. Seis clases sin `Q_OBJECT` traducían con el contexto de su clase base y salían en
+     inglés aunque el `.ts` tuviera la traducción (`ComponentList`, `InstallItem`,
+     `manCompDialog`, `InoDebugger`, `SdccDebugger`, y `asDebugger`, que usaba «Compiler»):
+     ahora llevan `#define tr(str) simulideTr("Clase",str)` como el resto del código.
+     Comprobado en tiempo de ejecución: «Manage Shortcuts» → «Administrar Atajos»
+     (antes, en inglés). Los demás idiomas no se han sincronizado.
    - [x] Atajos configurables del lienzo (copiar, cortar, pegar, deshacer, rehacer,
      seleccionar todo, eliminar, girar, voltear, nuevo/abrir/guardar y F5): pestaña
      «Shortcuts» en Configuración, guardados en `simulide.ini` (`[shortcuts]`), mismos
      valores por defecto que upstream. Los menús muestran el atajo configurado. Los atajos
      del editor de código y los Alt+tecla de componentes (ya configurables) no cambian.
+   - [x] Colocar y mover componentes sin ratón (AGENTS §4): Ctrl+F lleva a la búsqueda de
+     componentes; Enter en la búsqueda pasa al primer resultado; Enter en un componente de la
+     lista lo coloca en el centro de la vista, seleccionado, con el foco en el lienzo; las
+     flechas mueven la selección un paso de rejilla con su paso de deshacer (sin selección
+     desplazan la vista, como antes). Los cinco atajos son configurables. Comprobado fuera de
+     pantalla con un parche temporal (no incluido) que enviaba las teclas: Resistor-1 en
+     (0,0), →→↓ a (16,8), Ctrl+Z a (16,0); búsqueda sin resultados sin efectos.
+   - [x] Cables con el teclado: Tab / Mayús+Tab recorren los componentes del lienzo en orden
+     de lectura (con el lienzo vacío, Tab sale como siempre); Ctrl+→ / Ctrl+← recorren los
+     pines libres del componente seleccionado, con el pin resaltado en azul y su nombre en
+     una etiqueta; Enter empieza el cable en ese pin y, tras elegir otro pin, lo cierra con
+     el mismo camino que el ratón (`newconnector`/`closeconnector`, un paso de deshacer);
+     Esc cancela. Cinco atajos configurables. Comprobado fuera de pantalla con un parche
+     temporal (no incluido) sobre dos resistencias sueltas: cable R1:rPin → R2:lPin,
+     solo un pin libre después, Esc sin restos, Ctrl+Z/Ctrl+Y quitan y reponen el cable.
+     Límites: no se conecta a mitad de un cable (el ratón sí, creando un nodo); con
+     componentes en el lienzo, Tab no sale de él (Ctrl+F sí).
    - [x] HiDPI revisado (2026-12-16), sin cambios de código. Con Qt 6, capturas
      `-screenshot` con `QT_QPA_PLATFORM=offscreen` y `QT_SCALE_FACTOR` 1, 1,5 y 2 (ventana
      vacía y `tests/circuits/analog/lm555_monostable_high_1096us.sim2`): lienzo, textos, cables,
@@ -104,6 +131,35 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      de estado, con explicación emergente, mientras `circuitError()` esté activo; antes
      aparecía medio segundo en gris. Comprobado fuera de pantalla con `invalid/floating_node`
      (rojo) y el divisor (verde) mediante un parche temporal que arrancaba la simulación.
+   - [x] Salir con la simulación en marcha sin cerrar la ventana (fin de sesión,
+     `-screenshot`) daba segfault: `closeEvent` no se ejecuta, y al destruir el circuito
+     `stopSim()` escribía en el panel de salida ya destruido. Ahora la simulación se para en
+     `QCoreApplication::aboutToQuit`. Comprobado con un parche temporal (no incluido) que
+     arrancaba la simulación y salía con `QCoreApplication::exit`: 4/4 fallos antes, 9/9
+     salidas limpias después (divisor, contador binario, LM555). Cerrar la ventana ya
+     funcionaba. No cubierto: salir con el depurador de firmware en marcha.
+   - [x] Auditoría del editor (AGENTS §4, P0), 2026-12-16:
+     - Uniones y cruces: el nodo de unión se rellenaba de negro fijo (`m_color`), así que en
+       el tema oscuro se veía como un anillo hueco, parecido a un terminal suelto. Ahora es
+       un punto macizo del color del cable, de radio 2 (2,3 en buses), mayor que los puntos
+       de la animación de corriente (1,6). Los cruces sin conexión no llevan marca, y un cable
+       que acaba sobre otro crea siempre un nodo. Comprobado con captura fuera de pantalla en
+       el tema oscuro; el tema claro no se ha capturado.
+     - Unidades: de 309 propiedades numéricas, las 69 sin unidad son adimensionales
+       (ganancia, filas, opacidad, índices). Sin cambios.
+     - Nombres de red: se nombran con el componente Túnel (propiedad «Id»). Al pasar el
+       ratón por un cable, una descripción emergente muestra su red («Red: MID», o «sin
+       nombre») y los pines de componente que la forman (hasta 12). Se calcula en el editor,
+       sin simular: cables, nodos y túneles del mismo nombre. Comprobado fuera de pantalla con
+       un parche temporal (no incluido) y un divisor cuyo punto medio llega al voltímetro por
+       dos túneles «MID»: los cuatro cables de esa red dan la misma lista; las otras dos
+       redes salen sin nombre con sus pines. Los buses no se describen.
+     - Lista de redes: panel «Redes» (menú de paneles, oculto por defecto, en pestaña con
+       «Componentes»): cada red con su nombre (o «(sin nombre)» y su primer pin), el número de
+       pines y los pines; pulsar una red selecciona sus cables y pulsar un pin, su componente.
+       Se recalcula al mostrarse o al entrar en él. Mismo recorrido que la descripción
+       emergente (`Circuit::netOf`/`nets`). Comprobado fuera de pantalla con un parche temporal
+       (no incluido): «MID [3]» selecciona sus cuatro cables a ambos lados de los túneles.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3

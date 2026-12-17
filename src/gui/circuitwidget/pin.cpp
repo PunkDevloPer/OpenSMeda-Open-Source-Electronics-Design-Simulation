@@ -425,11 +425,20 @@ void Pin::paint( QPainter* p, const QStyleOptionGraphicsItem*, QWidget* )
     QPen pen( QColor( *m_foreColor ), 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     //QPen pen( m_color[0], 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
 
-    if     ( m_unused  ) pen.setColor( QColor( 75, 120, 170 ));
+    if     ( m_keyFocus ) pen.setColor( QColor( 64, 160, 255 ));
+    else if( m_unused  ) pen.setColor( QColor( 75, 120, 170 ));
     else if( m_isBus   ) pen.setColor( Qt::darkGreen );
     else if( m_animate ) pen.setColor( m_color[m_pinState] );
 
     p->setPen(pen);
+    if( m_keyFocus ) // Ring on the connection point
+    {
+        QPen ring( pen.color(), 1.0 );
+        p->setPen( ring );
+        p->setBrush( Qt::NoBrush );
+        p->drawEllipse( QPointF(0, 0), 2.0, 2.0 ); // Inside the pin's bounding rect (±3)
+        p->setPen( pen );
+    }
     if( m_length > 1 ) p->drawLine( QPointF(0, 0), QPointF( m_length-0.7, 0) );
     else               p->drawLine( QPointF(-0.01, 0 ), QPointF( 0.03, 0 ) );
 

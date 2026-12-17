@@ -100,6 +100,11 @@ CircuitWidget::CircuitWidget( QWidget *parent  )
         m_lastCircDir = appPath + "./data/examples";
     }
     m_infoWidget->setRate();
+
+    // Quitting without closing the window (session end, -screenshot) skips closeEvent:
+    // stop the simulation while the widgets it updates still exist
+    connect( qApp, &QCoreApplication::aboutToQuit, this, [this](){
+        if( Simulator::self() && Simulator::self()->isRunning() ) powerCircOff(); } );
 }
 CircuitWidget::~CircuitWidget() { }
 

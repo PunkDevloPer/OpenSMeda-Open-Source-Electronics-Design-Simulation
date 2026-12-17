@@ -13,6 +13,10 @@
 #include "mainwindow.h"
 #include "thememanager.h"
 
+#include "compbase.h"
+
+#define tr(str) simulideTr("InstallItem",str) // No Q_OBJECT: tr() would use the base class context
+
 InstallItem::InstallItem( Installer* parent, QString item )
            : QWidget( (QWidget*)parent )
 {

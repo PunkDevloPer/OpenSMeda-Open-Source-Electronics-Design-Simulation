@@ -13,7 +13,7 @@
 #include "mcu.h"
 #include "codeeditor.h"
 
-#define tr(str) QCoreApplication::translate("Compiler",str)
+#define tr(str) simulideTr("asDebugger",str) // Context where lupdate puts these strings
 
 asDebugger::asDebugger( CodeEditor* parent, OutPanelText* outPane )
           : BaseDebugger( parent, outPane )

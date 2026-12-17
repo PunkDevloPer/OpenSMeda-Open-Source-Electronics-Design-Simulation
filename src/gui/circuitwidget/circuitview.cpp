@@ -129,6 +129,16 @@ void CircuitView::dragEnterEvent( QDragEnterEvent* event )
     }
 }
 
+void CircuitView::placeComponent( const QString& type, const QString& name ) // Keyboard: no drag
+{
+    QPoint pos = toGrid( mapToScene( viewport()->rect().center() ) ).toPoint();
+    Component* comp = m_circuit->createComponent( type, name, pos );
+    if( !comp ) return;
+    m_circuit->clearSelection();
+    comp->setSelected( true );
+    setFocus();
+}
+
 void CircuitView::dragMoveEvent( QDragMoveEvent* event )
 {
     event->accept();

@@ -44,6 +44,8 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
 
         void addLibraryItem( LibraryItem* item ); // Used by plugins
 
+        void focusFirstMatch(); // After a search: keyboard focus on the first component shown
+
     public slots:
         void slotItemClicked( QTreeWidgetItem* item, int );
         void slotContextMenu( const QPoint& );
@@ -53,6 +55,7 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
         void mousePressEvent( QMouseEvent* event ) override;
         void mouseMoveEvent( QMouseEvent *event ) override;
         void dropEvent( QDropEvent* event ) override;
+        void keyPressEvent( QKeyEvent* event ) override;
 
     private:
         void loadXml( QString xmlFile );
