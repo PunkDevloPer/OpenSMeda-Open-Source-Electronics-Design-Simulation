@@ -121,6 +121,8 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
      quitan desde el menú contextual y se guardan en `simulide.ini` (`favoriteComps`), fuera
      de `compList.xml`. Un favorito que ya no está instalado se conserva en la lista sin
      mostrarse. Comprobado con captura fuera de pantalla y configuración temporal.
+     Al buscar, las copias de «Favoritos» se ocultan para que cada componente salga una sola
+     vez (2026-12-16; antes, «Resistencia» aparecía dos veces). Comprobado fuera de pantalla.
    - [x] Instrumentos acoplables (AGENTS §4): «Expandir» en el osciloscopio y el analizador
      lógico abre su ventana en un dock inferior (uno por instrumento, apilados en pestañas)
      en lugar de un diálogo flotante; cerrar el dock devuelve la pantalla al lienzo, como

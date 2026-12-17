@@ -617,6 +617,7 @@ void ComponentList::search( QString filter )
             continue;
         }
         if( !cList.contains( item ) ) continue;
+        if( !filter.isEmpty() && item->parent() == m_favCategory ) continue; // Copies: found in their own category
 
         //bool hidden = treeItem->isItemHidden();
         while( treeItem )
