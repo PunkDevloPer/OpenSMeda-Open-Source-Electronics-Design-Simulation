@@ -63,6 +63,7 @@ class OscWidget : public QDialog, private Ui::OscWidget
 
     protected:
         void closeEvent( QCloseEvent* event );
+        void reject() override { if( isWindow() ) QDialog::reject(); } // Esc in the dock keeps it
         void resizeEvent( QResizeEvent* ) { plotDisplay->updateValues(); }
         void mousePressEvent( QMouseEvent* event );
         void mouseMoveEvent( QMouseEvent* event );

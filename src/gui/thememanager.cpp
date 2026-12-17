@@ -6,6 +6,10 @@
  ***( see copyright.txt file at root folder )*******************************/
 
 #include <QApplication>
+#include <QFile>
+#include <QDebug>
+#include <QMap>
+#include <QPainter>
 
 #include "thememanager.h"
 #include "mainwindow.h"
@@ -16,6 +20,42 @@
 
 ThemeManager* ThemeManager::m_pSelf = nullptr;
 
+// UI colors of each theme, used for the QPalette and for the @name@ tokens of ui.qss
+static const QMap<QString, QRgb> kDarkUi = {
+    {"panel", 0xFF1C1F24}, {"field", 0xFF24272D}, {"hover", 0xFF2A2E35}, {"pressed", 0xFF33373F},
+    {"border",0xFF2E3138}, {"text",  0xFFE4E6EB}, {"muted", 0xFF8A909A}, {"accent",  0xFF1D9E75},
+    {"onaccent", 0xFFFFFFFF} };
+static const QMap<QString, QRgb> kLightUi = {
+    {"panel", 0xFFF5F6F8}, {"field", 0xFFFFFFFF}, {"hover", 0xFFE9EBEF}, {"pressed", 0xFFDDE0E5},
+    {"border",0xFFDADDE2}, {"text",  0xFF1F2328}, {"muted", 0xFF5F6670}, {"accent",  0xFF0F6E56},
+    {"onaccent", 0xFFFFFFFF} };
+
+static QPalette makePalette( const QMap<QString, QRgb>& c )
+{
+    QPalette p;
+    p.setColor( QPalette::Window         , QColor( c["panel"] ) );
+    p.setColor( QPalette::WindowText     , QColor( c["text"] ) );
+    p.setColor( QPalette::Base           , QColor( c["field"] ) );
+    p.setColor( QPalette::AlternateBase  , QColor( c["panel"] ) );
+    p.setColor( QPalette::Text           , QColor( c["text"] ) );
+    p.setColor( QPalette::Button         , QColor( c["field"] ) );
+    p.setColor( QPalette::ButtonText     , QColor( c["text"] ) );
+    p.setColor( QPalette::Highlight      , QColor( c["accent"] ) );
+    p.setColor( QPalette::HighlightedText, QColor( c["onaccent"] ) );
+    p.setColor( QPalette::ToolTipBase    , QColor( c["field"] ) );
+    p.setColor( QPalette::ToolTipText    , QColor( c["text"] ) );
+    p.setColor( QPalette::PlaceholderText, QColor( c["muted"] ) );
+    p.setColor( QPalette::Link           , QColor( c["accent"] ) );
+    p.setColor( QPalette::Light          , QColor( c["hover"] ) );
+    p.setColor( QPalette::Midlight       , QColor( c["hover"] ) );
+    p.setColor( QPalette::Mid            , QColor( c["border"] ) );
+    p.setColor( QPalette::Dark           , QColor( c["pressed"] ) );
+    p.setColor( QPalette::Disabled, QPalette::WindowText, QColor( c["muted"] ) );
+    p.setColor( QPalette::Disabled, QPalette::Text      , QColor( c["muted"] ) );
+    p.setColor( QPalette::Disabled, QPalette::ButtonText, QColor( c["muted"] ) );
+    return p;
+}
+
 ThemeManager::ThemeManager()
 {
     m_pSelf = this;
@@ -24,65 +64,40 @@ ThemeManager::ThemeManager()
     m_lightColors.resize( 4 );
     m_colors.resize( 4 );
 
-    m_darkColors[0] = 0xFF1E1E28;  // Circuit back, Comp back
-    m_darkColors[1] = 0xFF30303A;  // Circuit fore
-    m_darkColors[2] = 0xFF000000;  // Comp back
-    m_darkColors[3] = 0xFFD0D0C5;  // Comp fore, Pin, Conn
+    m_darkColors[0] = 0xFF121418;  // Circuit back
+    m_darkColors[1] = 0xFF3A3E46;  // Circuit grid dots
+    m_darkColors[2] = 0xFF1C1F24;  // Comp back
+    m_darkColors[3] = 0xFFC9CCD3;  // Comp fore, Pin, Conn
 
-    m_lightColors[0] = 0xFFF0F0D2;
-    m_lightColors[1] = 0xFFD2D2D2;
+    m_lightColors[0] = 0xFFFFFFFF;
+    m_lightColors[1] = 0xFFC4C8CF;
     m_lightColors[2] = 0xFFFFFFFF;
-    m_lightColors[3] = 0xFF000000;
+    m_lightColors[3] = 0xFF1F2328;
 
     for( uint i=0; i<m_colors.size(); ++i )
         m_colors[i] = m_lightColors[i];
 
+    m_darkPalette  = makePalette( kDarkUi );
+    m_lightPalette = makePalette( kLightUi );
 
-    QPalette palette( QColor( 0xff2d2d2d ) );
-    //qDebug() << palette.window().color().name();
-
-    //palette.setColor( QPalette::Light          , QColor( 0xff404040 ) );
-    //palette.setColor( QPalette::Midlight       , QColor( 0xff3c3c3c ) );
-    //palette.setColor( QPalette::Mid            , QColor( 0xff1b1b1b ) );
-    //palette.setColor( QPalette::Dark           , QColor( 0xff121212 ) );
-
-    palette.setColor( QPalette::Active  , QPalette::WindowText  , QColor( 0xfff0f0f0 ) );
-    palette.setColor( QPalette::Inactive, QPalette::WindowText  , QColor( 0xffd0d0d0 ) );
-    //palette.setColor( QPalette::Disabled, QPalette::WindowText  , QColor( 0xff505050 ) );
-    palette.setColor( QPalette::Active  , QPalette::Text        , QColor( 0xfff0f0e0 ) );
-    palette.setColor( QPalette::Inactive, QPalette::Text        , QColor( 0xffd0d0c0 ) );
-    palette.setColor( QPalette::Disabled, QPalette::Text        , QColor( 0xff606060 ) );
-    //palette.setColor( QPalette::Active, QPalette::BrightText  , QColor( 0xffff0000 ) );
-    palette.setColor( QPalette::Active  , QPalette::ButtonText  , QColor( 0xfff0f0e0 ) );
-    palette.setColor( QPalette::Inactive, QPalette::ButtonText  , QColor( 0xffe0e0d0 ) );
-    palette.setColor( QPalette::Disabled, QPalette::ButtonText  , QColor( 0xff808080 ) );
-
-
-    palette.setColor( QPalette::Inactive, QPalette::Base        , QColor( 0xff25252E ) );
-    palette.setColor( QPalette::Active  , QPalette::Base        , QColor( 0xff1E1E28 ) );
-    palette.setColor( QPalette::Active  , QPalette::Window      , QColor( 0xff282828 ) );
-    palette.setColor( QPalette::Active  , QPalette::Button      , QColor( 0xff323232 ) );
-
-    //palette.setColor( QPalette::Shadow         , QColor( 0xff000000 ) );
-    //palette.setColor( QPalette::AlternateBase  , QColor( 0xff141414 ) );
-    //palette.setColor( QPalette::ToolTipBase    , QColor( 0xffffffdc ) );
-    //palette.setColor( QPalette::ToolTipText    , QColor( 0xff000000 ) );
-    //palette.setColor( QPalette::PlaceholderText, QColor( 0xffffffff ) );
-
-    //palette.setColor( QPalette::Active, QPalette::Highlight, QColor( 0xff2828ff ) );
-    //palette.setColor( QPalette::Disabled, QPalette::Window, QColor( 0xff282828 ) ); // Disabled icons
-
-    m_darkPalette = palette;
+    QFile file(":/ui.qss");
+    if( file.open( QFile::ReadOnly | QFile::Text ) ) m_styleSheet = QString::fromUtf8( file.readAll() );
+    else qDebug() << "ThemeManager Error: can't read :/ui.qss";
 }
 ThemeManager::~ThemeManager(){}
 
-void ThemeManager::setTheme( Theme theme )
+void ThemeManager::setTheme( Theme theme ) // Always applies: also sets the first theme at startup
 {
-    if( m_currentTheme == theme ) return;;
     m_currentTheme = theme;
     m_isDark = m_currentTheme == Theme::Dark;
 
+    const QMap<QString, QRgb>& ui = m_isDark ? kDarkUi : kLightUi;
+    QString styleSheet = m_styleSheet;
+    for( auto it = ui.cbegin(); it != ui.cend(); ++it )
+        styleSheet.replace( "@"+it.key()+"@", QColor( it.value() ).name() );
+
     QApplication::setPalette( m_isDark ? m_darkPalette : m_lightPalette );
+    qApp->setStyleSheet( styleSheet );
 
     ComponentList::self()->setTheme( m_isDark );
     CircuitWidget::self()->updateIcons();
@@ -103,8 +118,21 @@ uint32_t* ThemeManager::getColorPtr( uint index )
 
 QIcon ThemeManager::icon( QString iconFile )
 {
-    if( m_isDark ) return invertPixmap( QPixmap(iconFile) );
-    else           return QIcon( iconFile );
+    // Monochrome icons take the theme's icon color, rendered at 64 px for HiDPI;
+    // colored icons (simulation state) are kept as they are.
+    QImage image = QIcon( iconFile ).pixmap( 64, 64 ).toImage().convertToFormat( QImage::Format_ARGB32 );
+    if( image.isNull() ) return QIcon();      // Missing resource: no icon, nothing to tint
+    for( int y=0; y<image.height(); ++y )
+        for( int x=0; x<image.width(); ++x ){
+            QRgb pixel = image.pixel( x, y );
+            if( qAlpha( pixel ) && !qIsGray( pixel ) ) return QIcon( iconFile );
+        }
+    QPixmap pixmap = QPixmap::fromImage( image );
+    QPainter painter( &pixmap );
+    painter.setCompositionMode( QPainter::CompositionMode_SourceIn );
+    painter.fillRect( pixmap.rect(), QColor( m_isDark ? 0xFFC9CCD3 : 0xFF3B4048 ) );
+    painter.end();
+    return QIcon( pixmap );
 }
 
 QPixmap ThemeManager::invertPixmap( QPixmap pixmap )

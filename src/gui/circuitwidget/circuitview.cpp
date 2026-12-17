@@ -26,6 +26,7 @@
 #include "utils.h"
 #include "e-diode.h"
 #include "linker.h"
+#include "shortcuts.h"
 
 #define tr(str) QCoreApplication::translate("CircuitView",str)
 
@@ -124,6 +125,16 @@ void CircuitView::dragEnterEvent( QDragEnterEvent* event )
         m_enterItem->setSelected( true );
         this->setFocus();
     }
+}
+
+void CircuitView::placeComponent( const QString& type, const QString& name ) // Keyboard: no drag
+{
+    QPoint pos = toGrid( mapToScene( viewport()->rect().center() ) ).toPoint();
+    Component* comp = m_circuit->createComponent( type, name, pos );
+    if( !comp ) return;
+    m_circuit->clearSelection();
+    comp->setSelected( true );
+    setFocus();
 }
 
 void CircuitView::dragMoveEvent( QDragMoveEvent* event )
@@ -253,15 +264,15 @@ void CircuitView::contextMenuEvent( QContextMenuEvent* event )
 
         menu.addSeparator();
 
-        QAction* pasteAction = menu.addAction( ThemeManager::self()->icon(":/paste.svg"),tr("Paste")+"\tCtrl+V");
+        QAction* pasteAction = menu.addAction( ThemeManager::self()->icon(":/paste.svg"),Shortcuts::label( tr("Paste"), "paste" ));
         connect( pasteAction, &QAction::triggered,
                         this, &CircuitView::slotPaste, Qt::UniqueConnection );
 
-        QAction* undoAction = menu.addAction( ThemeManager::self()->icon(":/undo.svg"),tr("Undo")+"\tCtrl+Z");
+        QAction* undoAction = menu.addAction( ThemeManager::self()->icon(":/undo.svg"),Shortcuts::label( tr("Undo"), "undo" ));
         connect( undoAction, &QAction::triggered,
                   m_circuit, &Circuit::undo, Qt::UniqueConnection );
 
-        QAction* redoAction = menu.addAction( ThemeManager::self()->icon(":/redo.svg"),tr("Redo")+"\tCtrl+Y");
+        QAction* redoAction = menu.addAction( ThemeManager::self()->icon(":/redo.svg"),Shortcuts::label( tr("Redo"), "redo" ));
         connect( redoAction, &QAction::triggered,
                   m_circuit, &Circuit::redo, Qt::UniqueConnection );
 

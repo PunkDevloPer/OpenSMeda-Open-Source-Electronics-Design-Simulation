@@ -125,7 +125,8 @@ El motor marca `Simulator::circuitError()` cuando la tensión de un nodo queda
   Cubre Rail, Ground, fuentes fijas y salidas IoPin (puertas, pines de MCU en salida).
 
 Los cálculos no cambian (los valores medidos son idénticos bit a bit a los de antes); solo
-se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error".
+se añade el diagnóstico, que también muestra el aviso existente "Probably Circuit Error"
+(desde 2026-12-16 «Circuit Error», en rojo y fijo en la barra de estado hasta detener la simulación).
 - `AnalogTest` con `ExpectError="true"` pasa solo si el circuito produce el diagnóstico.
   El valor medido se trata como relleno y se ignora.
 - **Todo circuito del lote** falla si produce un diagnóstico que no ha declarado, o si
@@ -200,6 +201,30 @@ comportamiento.
   vez de abrir un diálogo modal, que colgaba la ejecución `-nogui`.
 - Limitación: rutas relativas a archivos externos (firmware, subcircuitos) cambian al
   guardar en otra carpeta; la suite no tiene circuitos con archivos externos.
+
+## Comparación con ngspice
+
+`tests/tools/spice_compare.py` convierte los circuitos hechos solo de Rail, Ground,
+Resistor, Capacitor y Node en una netlist SPICE, los ejecuta con `ngspice -b` y compara cada
+AnalogTest con su valor esperado y su tolerancia. Comprueba los valores de referencia con un
+simulador independiente; no ejecuta el motor. Necesita el paquete `ngspice` (Debian 13: 44.2).
+
+```bash
+python3 tests/tools/spice_compare.py tests/circuits/analog tests/circuits/resistive tests/circuits/negative
+```
+
+Resultado (2026-12-17, ngspice 44.2): 9 coinciden, 0 fallos. Los circuitos resistivos
+coinciden con diferencias de hasta ~5e-12 V; el RC de 1 ms da 3,16060304 V (37 nV sobre el
+valor esperado, error de integración de ngspice con paso de 1 µs). `negative/` debe
+discrepar y discrepa. El RC de «caracterización del motor» se informa aparte: el motor da
+3,161522 V, 0,92 mV por encima de ngspice. Se omiten, sin contarlos como aprobados, los
+circuitos con otros componentes, los inválidos a propósito (`ExpectError`) y los que tienen
+una sonda sin camino hasta masa (ngspice les daría 0 V por `gmin`, el motor da un error).
+
+Detalles de la conversión: el condensador lleva su resistencia serie de 1 µΩ por defecto y
+arranca descargado (`uic`); dos fuentes iguales en paralelo se fusionan (SPICE no admite el
+lazo); los valores se imprimen con 15 cifras y el transitorio termina en el instante de cada
+sonda, porque `.meas` redondea su resultado a 7 cifras.
 
 ## Añadir una prueba
 1. Monta el circuito en la GUI con una `TestUnit` (digital) o una `AnalogTest` (tensión

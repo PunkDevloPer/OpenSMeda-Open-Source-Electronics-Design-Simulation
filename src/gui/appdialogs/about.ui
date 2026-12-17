@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>About SimulIDE</string>
+   <string>About Vulkon</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -64,7 +64,7 @@
         <enum>Qt::PlainText</enum>
        </property>
        <property name="pixmap">
-        <pixmap>../../icons/simulide.png</pixmap>
+        <pixmap>../../icons/vulkon.png</pixmap>
        </property>
        <property name="scaledContents">
         <bool>true</bool>
@@ -210,7 +210,7 @@
         </font>
        </property>
        <property name="text">
-        <string>Website:</string>
+        <string>SimulIDE website:</string>
        </property>
        <property name="textFormat">
         <enum>Qt::PlainText</enum>
@@ -258,7 +258,7 @@
         </font>
        </property>
        <property name="text">
-        <string>Author:</string>
+        <string>SimulIDE author:</string>
        </property>
        <property name="textFormat">
         <enum>Qt::PlainText</enum>

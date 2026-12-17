@@ -162,16 +162,16 @@ void FileBrowser::contextMenuEvent( QContextMenuEvent* event )
                      
             menu.addSeparator();
         }else{
-            QAction* openWithEditor = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open in editor"));
+            QAction* openWithEditor = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open in editor"));
             connect( openWithEditor, SIGNAL( triggered()), 
                      this,           SLOT(   openInEditor()), Qt::UniqueConnection );
                      
             menu.addSeparator();
         }
-        QAction* openExternally = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open externally"));
+        QAction* openExternally = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open externally"));
         connect( openExternally, SIGNAL( triggered()),
                  this,           SLOT(   openExternally()), Qt::UniqueConnection );
-        QAction* openParentDirExternally = menu.addAction(ThemeManager::self()->icon(":/open.png"),tr("Open Parent Dir externally"));
+        QAction* openParentDirExternally = menu.addAction(ThemeManager::self()->icon(":/open.svg"),tr("Open Parent Dir externally"));
         connect( openParentDirExternally, SIGNAL( triggered()),
                  this,           SLOT(   openParentDirExternally()), Qt::UniqueConnection );
         menu.addSeparator();

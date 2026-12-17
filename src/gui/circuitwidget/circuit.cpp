@@ -11,6 +11,8 @@
 #include <QClipboard>
 #include <QMimeData>
 #include <QSettings>
+#include <QToolTip>
+#include <algorithm>
 
 #include "circuit.h"
 #include "simulator.h"
@@ -33,6 +35,11 @@
 #include "tunnel.h"
 #include "currentwidget.h"
 #include "thememanager.h"
+#include "shortcuts.h"
+#include "circuitview.h"
+#include "connector.h"
+#include "pin.h"
+#include <QSet>
 
 Circuit* Circuit::m_pSelf = nullptr;
 
@@ -84,6 +91,10 @@ Circuit::Circuit( int width, int height, CircuitView* parent )
 
     connect( &m_bckpTimer, &QTimer::timeout,
                      this, &Circuit::saveBackup );
+
+    // Queued, with this Circuit as context: runs after item deletion settles and never after ~Circuit
+    connect( this, &QGraphicsScene::selectionChanged, this,
+             [this](){ MainWindow::self()->inspectSelection( selectedItems() ); }, Qt::QueuedConnection );
 
     qDebug() << Qt::endl << "-------------------------------------------------";
     qDebug() << "                   NEW CIRCUIT                   "<<Qt::endl;
@@ -1033,6 +1044,16 @@ void Circuit::mouseMoveEvent( QGraphicsSceneMouseEvent* event )
     QGraphicsScene::mouseMoveEvent( event );
 }
 
+bool Circuit::event( QEvent* event )
+{
+    if( event->type() == QEvent::KeyPress && m_acceptKeys && !CircuitWidget::self()->isHiddenGui() )
+    {                       // QGraphicsScene::event() takes Tab for its focus chain: never reaches keyPressEvent
+        QString cmd = Shortcuts::match( static_cast<QKeyEvent*>( event ) );
+        if( ( cmd == "nextComp" || cmd == "prevComp" ) && keyWiring( cmd ) ) { event->accept(); return true; }
+    }
+    return QGraphicsScene::event( event );
+}
+
 void Circuit::keyPressEvent( QKeyEvent* event )
 {
     if( CircuitWidget::self()->isHiddenGui() ) return;
@@ -1044,15 +1065,19 @@ void Circuit::keyPressEvent( QKeyEvent* event )
     }
     int key = event->key();
 
+    if( keyWiring( Shortcuts::match( event ) ) ) return; // Also while a wire is started
+
     if( m_conStarted )
     {
-        if( key == Qt::Key_Escape ) deleteNewConnector();
+        if( key == Qt::Key_Escape ) { deleteNewConnector(); QToolTip::hideText(); }
         else QGraphicsScene::keyPressEvent( event );
         return;
     }
     if( key == Qt::Key_Escape )
     {
         Linker::stopLinking();
+        setKeyPin("");
+        QToolTip::hideText();
         return;
     }
     if( event->modifiers() & Qt::AltModifier ) // Create Component from shortcut
@@ -1071,68 +1096,53 @@ void Circuit::keyPressEvent( QKeyEvent* event )
             createComponent( compNam, compNam, sPos.toPoint() );
         }
     }
-    if( event->modifiers() & Qt::ControlModifier )
+    QString cmd = Shortcuts::match( event ); // Configurable keys, see shortcuts.cpp
+    if( cmd == "copy" )
     {
-        if( key == Qt::Key_C )
-        {
-            QRectF itemsRect = m_graphicView->selectedRect();
-            copy( itemsRect.center() );
-            clearSelection();
-        }
-        if( key == Qt::Key_X )
-        {
-            QRectF itemsRect = m_graphicView->selectedRect();
-            copy( itemsRect.center() );
-            removeItems();
-        }
-        else if( key == Qt::Key_V )
-        {
-            QPoint p = m_graphicView->rect().center();
-            paste( m_graphicView->mapToScene( p ) );
-        }
-        else if( key == Qt::Key_Z )
-        {
-            if( event->modifiers() & Qt::ShiftModifier) redo();
-            else undo();
-        }
-        else if( key == Qt::Key_Y ) redo();
-        else if( key == Qt::Key_N ) CircuitWidget::self()->newCircuit();
-        else if( key == Qt::Key_S )
-        {
-            if( event->modifiers() & Qt::ShiftModifier)
-                 CircuitWidget::self()->saveCircAs();
-            else CircuitWidget::self()->saveCirc();
-        }
-        else if( key == Qt::Key_O ) CircuitWidget::self()->openCirc();
-        else if( key == Qt::Key_A )
-        {
-            for( Component* com : m_compList ) com->setSelected( true );
-            for( Node*      nod : m_nodeList ) nod->setSelected( true );
-            for( Connector* con : m_connList ) con->setSelected( true );
-        }
-        else if( key == Qt::Key_R )
-        {
-            if ( event->modifiers() & Qt::ShiftModifier ) {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCCW();
-            } else {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCW();
-            }
-        }
-        else if( key == Qt::Key_L )
-        {
-            if ( event->modifiers() & Qt::ShiftModifier ) {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->slotV_flip();
-            } else {
-                for( Component* com : m_compList ) if( com->isSelected() ) com->slotH_flip();
-            }
-        }
-        else QGraphicsScene::keyPressEvent( event );
+        QRectF itemsRect = m_graphicView->selectedRect();
+        copy( itemsRect.center() );
+        clearSelection();
     }
-    else if( key == Qt::Key_Delete || key == Qt::Key_Backspace )
+    else if( cmd == "cut" )
+    {
+        QRectF itemsRect = m_graphicView->selectedRect();
+        copy( itemsRect.center() );
+        removeItems();
+    }
+    else if( cmd == "paste" )
+    {
+        QPoint p = m_graphicView->rect().center();
+        paste( m_graphicView->mapToScene( p ) );
+    }
+    else if( cmd == "undo" ) undo();
+    else if( cmd == "redo" || cmd == "redoAlt" ) redo();
+    else if( cmd == "new"    ) CircuitWidget::self()->newCircuit();
+    else if( cmd == "save"   ) CircuitWidget::self()->saveCirc();
+    else if( cmd == "saveAs" ) CircuitWidget::self()->saveCircAs();
+    else if( cmd == "open"   ) CircuitWidget::self()->openCirc();
+    else if( cmd == "selectAll" )
+    {
+        for( Component* com : m_compList ) com->setSelected( true );
+        for( Node*      nod : m_nodeList ) nod->setSelected( true );
+        for( Connector* con : m_connList ) con->setSelected( true );
+    }
+    else if( cmd == "rotateCW"  ) { for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCW(); }
+    else if( cmd == "rotateCCW" ) { for( Component* com : m_compList ) if( com->isSelected() ) com->rotateCCW(); }
+    else if( cmd == "flipH"     ) { for( Component* com : m_compList ) if( com->isSelected() ) com->slotH_flip(); }
+    else if( cmd == "flipV"     ) { for( Component* com : m_compList ) if( com->isSelected() ) com->slotV_flip(); }
+    else if( cmd == "delete" || cmd == "deleteAlt" )
     {
         removeItems();
         QGraphicsScene::keyPressEvent( event );
-    } else {
+    }
+    else if( cmd.startsWith("move") )
+    {
+        QPointF delta = ( cmd == "moveLeft" ) ? QPointF(-8, 0 ) : ( cmd == "moveRight" ) ? QPointF( 8, 0 )
+                      : ( cmd == "moveUp"   ) ? QPointF( 0,-8 ) : QPointF( 0, 8 );
+        if( !moveSelected( delta ) ) QGraphicsScene::keyPressEvent( event ); // Nothing selected: scroll the view
+    }
+    else if( event->modifiers() & Qt::ControlModifier ) QGraphicsScene::keyPressEvent( event ); // Not ours ("power" goes up to MainWindow)
+    else {
         if( !event->isAutoRepeat() ) // Deliver Key events ( switches )
         {
             QString keys = event->text();
@@ -1144,6 +1154,193 @@ void Circuit::keyPressEvent( QKeyEvent* event )
         }  }
         QGraphicsScene::keyPressEvent( event );
 }   }
+
+QString Circuit::pinName( Pin* pin ) // "R1:lPin"
+{
+    QString name = pin->getLabelText();
+    if( name.isEmpty() ) name = pin->pinId().mid( pin->component()->getUid().size()+1 );
+    return pin->component()->idLabel()+":"+name;
+}
+
+Circuit::Net Circuit::netOf( Connector* start )
+{
+    Net net;
+    net.cons.append( start );
+    for( int i=0; i < net.cons.size(); ++i )
+    {
+        for( Pin* pin : { net.cons[i]->startPin(), net.cons[i]->endPin() } )
+        {
+            if( !pin || net.pins.contains( pin ) ) continue;
+            Component* comp = pin->component();
+            if( !comp ) continue;
+            QList<Pin*> joined;                            // Pins on the same net as this one
+            if( comp->itemType() == "Node" ) { std::vector<Pin*> v = comp->getPins(); joined = QList<Pin*>( v.begin(), v.end() ); }
+            else if( comp->itemType() == "Tunnel" )
+            {
+                QString name = static_cast<Tunnel*>( comp )->name();
+                if( !name.isEmpty() && !net.names.contains( name ) )
+                {
+                    net.names.append( name );
+                    for( Component* c : m_compList )       // Same name: same net
+                        if( c->itemType() == "Tunnel" && static_cast<Tunnel*>( c )->name() == name )
+                            joined += c->getPins()[0];
+                }
+                joined.append( pin );
+            }
+            else joined.append( pin );
+
+            for( Pin* p : joined )
+            {
+                if( !p || net.pins.contains( p ) ) continue;
+                net.pins.append( p );
+                if( p->connector() && !net.cons.contains( p->connector() ) ) net.cons.append( p->connector() );
+            }
+        }
+    }
+    net.names.sort();
+    return net;
+}
+
+QStringList Circuit::Net::pinNames() const
+{
+    QStringList list;
+    for( Pin* pin : pins )
+    {
+        QString type = pin->component()->itemType();
+        if( type != "Node" && type != "Tunnel" ) list.append( pinName( pin ) );
+    }
+    list.sort();
+    return list;
+}
+
+QList<Circuit::Net> Circuit::nets()
+{
+    QList<Net> list;
+    QSet<Connector*> done;
+    for( Connector* con : m_connList )
+    {
+        if( done.contains( con ) || con->isBus() || !con->endPin() ) continue; // Not a wire being drawn
+        Net net = netOf( con );
+        for( Connector* c : net.cons ) done.insert( c );
+        list.append( net );
+    }
+    return list;
+}
+
+void Circuit::setKeyPin( const QString& pinId )
+{
+    if( Pin* old = getPin( m_keyPin ) ) old->setKeyFocus( false );
+    m_keyPin = pinId;
+    if( Pin* pin = getPin( m_keyPin ) ) pin->setKeyFocus( true );
+}
+
+void Circuit::showKeyTip( Pin* pin, const QString& text )
+{
+    QPoint pos = m_graphicView->mapFromScene( pin->scenePos() );
+    QToolTip::showText( m_graphicView->viewport()->mapToGlobal( pos ), text, m_graphicView );
+}
+
+bool Circuit::keyWiring( const QString& cmd )
+{
+    if( cmd == "nextComp" || cmd == "prevComp" )    // Reading order: top to bottom, left to right
+    {
+        QList<Component*> comps;
+        for( Component* comp : m_compList )
+            if( comp->isVisible() && comp->itemType() != "Node" && !comp->parentItem() ) comps.append( comp );
+        if( comps.isEmpty() ) return false;         // Tab leaves the canvas
+        std::sort( comps.begin(), comps.end(), []( Component* a, Component* b ){
+            QPointF pa = a->scenePos(), pb = b->scenePos();
+            return ( pa.y() != pb.y() ) ? pa.y() < pb.y() : pa.x() < pb.x(); } );
+
+        int index = -1;
+        for( int i=0; i<comps.size(); ++i ) if( comps[i]->isSelected() ) { index = i; break; }
+        int step = ( cmd == "nextComp" ) ? 1 : -1;
+        index = ( index < 0 ) ? ( step > 0 ? 0 : comps.size()-1 ) : ( index+step+comps.size() )%comps.size();
+
+        clearSelection();
+        comps[index]->setSelected( true );
+        m_graphicView->ensureVisible( comps[index] );
+        setKeyPin("");
+        return true;
+    }
+    if( cmd == "nextPin" || cmd == "prevPin" )
+    {
+        QList<QGraphicsItem*> selected = selectedItems();
+        if( selected.size() != 1 || selected.first()->type() != QGraphicsItem::UserType+1 ) return false;
+        Component* comp = qgraphicsitem_cast<Component*>( selected.first() );
+
+        QList<Pin*> pins;                           // Free pins, as the mouse can use them
+        for( Pin* pin : comp->getPins() )
+            if( pin && pin->isVisible() && !pin->unused() && !pin->connector() ) pins.append( pin );
+        if( pins.isEmpty() ) { QToolTip::showText( QCursor::pos(), tr("No free pins") ); return true; }
+
+        int index = -1;
+        for( int i=0; i<pins.size(); ++i ) if( pins[i]->pinId() == m_keyPin ) index = i;
+        int step = ( cmd == "nextPin" ) ? 1 : -1;
+        index = ( index < 0 ) ? ( step > 0 ? 0 : pins.size()-1 ) : ( index+step+pins.size() )%pins.size();
+
+        setKeyPin( pins[index]->pinId() );
+        showKeyTip( pins[index], pinName( pins[index] ) );
+        return true;
+    }
+    if( cmd == "wire" )
+    {
+        Pin* pin = getPin( m_keyPin );
+        if( !pin ) return false;                    // Enter goes to the components as before
+        if( pin->connector() ) { setKeyPin(""); return false; }
+
+        if( !m_conStarted )
+        {
+            newconnector( pin, true );
+            showKeyTip( pin, tr("Wire from %1: choose the other pin and press Enter (Esc cancels)").arg( pinName( pin ) ) );
+        }
+        else
+        {
+            if( pin == m_newConnector->startPin() || pin->isBus() != m_newConnector->isBus() )
+            { showKeyTip( pin, tr("Can't connect to this pin") ); return true; }
+            closeconnector( pin, true );
+            showKeyTip( pin, tr("Connected to %1").arg( pinName( pin ) ) );
+        }
+        setKeyPin("");
+        return true;
+    }
+    return false;
+}
+
+bool Circuit::moveSelected( QPointF delta ) // Same lists and Undo step as Component::mouseMoveEvent
+{
+    QList<Component*> comps;
+    QList<ConnectorLine*> lines;
+    QList<Connector*> cons;
+    for( QGraphicsItem* item : selectedItems() )
+    {
+        if( item->type() == QGraphicsItem::UserType+2 )      // ConnectorLine
+        {
+            ConnectorLine* line = qgraphicsitem_cast<ConnectorLine*>( item );
+            lines.append( line );
+            if( !cons.contains( line->connector() ) ) cons.append( line->connector() );
+        }
+        else if( item->type() == QGraphicsItem::UserType+1 ) // Component
+        {
+            Component* comp = qgraphicsitem_cast<Component*>( item );
+            comps.append( comp );
+            for( Pin* pin : comp->getPins() )                // Connectors attached to it
+                if( pin && pin->connector() && !cons.contains( pin->connector() ) ) cons.append( pin->connector() );
+        }
+    }
+    if( comps.isEmpty() && lines.isEmpty() ) return false;
+
+    beginCircuitBatch();
+    for( Component* comp : comps ) addCompChange( comp->getUid(), "Pos", comp->getPropStr("Pos") );
+    for( Connector* con  : cons  ) addCompChange( con->getUid(), "pointList", con->pListStr() );
+    saveChanges();
+
+    for( ConnectorLine* line : lines ) line->moveSimple( delta );
+    for( Component* comp : comps ) comp->move( delta );
+    for( Connector* con  : cons  ) con->isMoved();
+    update();
+    return true;
+}
 
 void Circuit::keyReleaseEvent( QKeyEvent* event )
 {
@@ -1221,17 +1418,18 @@ void Circuit::drawBackground( QPainter* painter, const QRectF &rect )
     int scnEndY = scnStrY+rect.height()+32;
     if( scnEndY > endy ) scnEndY = endy;
 
-    for( int i=4; i<endx; i+=8 ){
-        if( i > scnEndX && -i < scnStrX) break;
-        if(  i < scnEndX ) painter->drawLine( i, scnStrY, i, scnEndY );
-        if( -i > scnStrX ) painter->drawLine(-i, scnStrY,-i, scnEndY );
-    }
-    for( int i=4; i<endy; i+=8 ){
-        if( i > scnEndY && -i < scnStrY) break;
-        if( i < scnEndY ) painter->drawLine( scnStrX, i, scnEndX, i);
-        if(-i > scnStrY ) painter->drawLine( scnStrX,-i, scnEndX,-i);
-    }
-    QPen pen( QColor( 60, 60, 70 ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
+    // Dot grid at the same snap points as the old line grid: x,y = 4 + 8*n (and negatives)
+    QPen dotPen( QColor( *m_foreground ), 1.5, Qt::SolidLine, Qt::RoundCap );
+    dotPen.setCosmetic( true ); // Same dot size at any zoom
+    painter->setPen( dotPen );
+    auto firstGrid = []( int v ){ int r = ((v-4)%8+8)%8; return r ? v+8-r : v; }; // First 4+8n >= v
+    QVector<QPointF> dots;
+    for( int x = firstGrid( scnStrX ); x <= scnEndX; x += 8 )
+        for( int y = firstGrid( scnStrY ); y <= scnEndY; y += 8 )
+            dots.append( QPointF( x, y ) );
+    painter->drawPoints( dots.data(), dots.size() );
+
+    QPen pen( QColor( *m_foreground ), 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
     painter->setPen( pen );
     painter->setBrush( Qt::transparent );
     painter->drawRect( m_scenerect );

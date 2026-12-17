@@ -332,6 +332,27 @@ void ConnectorLine::contextMenuEvent( QGraphicsSceneContextMenuEvent* event )
        menu.exec(event->screenPos());
 }   }
 
+namespace {
+QString netText( Connector* start ) // Tooltip: net name(s) and the component pins on it
+{
+    Circuit::Net net = Circuit::self()->netOf( start );
+    QStringList compPins = net.pinNames();
+    const int maxShown = 12;
+    if( compPins.size() > maxShown )
+        compPins = compPins.mid( 0, maxShown ) << QCoreApplication::translate("ConnectorLine", "... (%1 more)").arg( compPins.size()-maxShown );
+
+    QString name = net.names.isEmpty() ? QCoreApplication::translate("ConnectorLine", "unnamed (add a Tunnel to name it)")
+                                       : net.names.join(", ");
+    return QCoreApplication::translate("ConnectorLine", "Net: %1").arg( name )+"\n"+compPins.join("\n");
+}
+}
+
+void ConnectorLine::hoverEnterEvent( QGraphicsSceneHoverEvent* event )
+{
+    if( !m_isBus ) setToolTip( netText( m_pConnector ) ); // Computed on demand: nets change while editing
+    QGraphicsItem::hoverEnterEvent( event );
+}
+
 void ConnectorLine::hoverMoveEvent( QGraphicsSceneHoverEvent* event )
 {
     m_mousePos = event->screenPos();

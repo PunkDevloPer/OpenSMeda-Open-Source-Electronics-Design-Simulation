@@ -18,3 +18,7 @@ plugins/*/build/
 # CMake build folder
 build_cmake/
 build_qt6/
+
+# In-tree qmake build (only SimulIDE_Build.pro is tracked)
+build_XX/*
+!build_XX/SimulIDE_Build.pro

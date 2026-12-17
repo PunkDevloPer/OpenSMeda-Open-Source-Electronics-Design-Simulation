@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
     
+        <file alias="ui.qss">../src/gui/theme/ui.qss</file>
         <file alias="Ubuntu-R.ttf">../resources/fonts/Ubuntu-R.ttf</file>
         <file alias="Ubuntu-B.ttf">../resources/fonts/Ubuntu-B.ttf</file>
         <file alias="UbuntuMono-B.ttf">../resources/fonts/UbuntuMono-B.ttf</file>
@@ -41,76 +42,76 @@
         <file alias="codeeditor/syntax/xml.syntax">../resources/data/codeeditor/syntax/xml.syntax</file>
         <file alias="codeeditor/syntax/z80asm.syntax">../resources/data/codeeditor/syntax/z80asm.syntax</file>
 
-        <file alias="simulide.png">../resources/icons/simulide.png</file>
+        <file alias="vulkon.png">../resources/icons/vulkon.png</file>
 
         <file alias="null.png">../src/icons/components/null.png</file>
         <file alias="null_ico.png">../src/icons/components/null_ico.png</file>
         <file alias="null-0.png">../src/icons/components/null-0.png</file>
-        <file alias="new.svg">../src/icons/mainwindow/new.svg</file>
-        <file alias="open.svg">../src/icons/mainwindow/open.svg</file>
-        <file alias="save.svg">../src/icons/mainwindow/save.svg</file>
-        <file alias="saveas.svg">../src/icons/mainwindow/saveas.svg</file>
-        <file alias="help.svg">../src/icons/mainwindow/help.svg</file>
-        <file alias="about.svg">../src/icons/mainwindow/about.svg</file>
-        <file alias="config.svg">../src/icons/mainwindow/config.svg</file>
-        <file alias="files.svg">../src/icons/mainwindow/files.svg</file>
-        <file alias="complib.svg">../src/icons/mainwindow/complib.svg</file>
+        <file alias="new.svg">../resources/icons/tabler/file-plus.svg</file>
+        <file alias="open.svg">../resources/icons/tabler/folder-open.svg</file>
+        <file alias="save.svg">../resources/icons/tabler/device-floppy.svg</file>
+        <file alias="saveas.svg">../resources/icons/tabler/file-export.svg</file>
+        <file alias="help.svg">../resources/icons/tabler/help-circle.svg</file>
+        <file alias="about.svg">../resources/icons/tabler/info-circle.svg</file>
+        <file alias="config.svg">../resources/icons/tabler/settings.svg</file>
+        <file alias="files.svg">../resources/icons/tabler/folder.svg</file>
+        <file alias="complib.svg">../resources/icons/tabler/books.svg</file>
 
-        <file alias="cut.svg">../src/icons/mainwindow/cut.svg</file>
-        <file alias="copy.svg">../src/icons/mainwindow/copy.svg</file>
-        <file alias="paste.svg">../src/icons/mainwindow/paste.svg</file>
-        <file alias="list.svg">../src/icons/mainwindow/list.svg</file>
+        <file alias="cut.svg">../resources/icons/tabler/cut.svg</file>
+        <file alias="copy.svg">../resources/icons/tabler/copy.svg</file>
+        <file alias="paste.svg">../resources/icons/tabler/clipboard.svg</file>
+        <file alias="list.svg">../resources/icons/tabler/layout-sidebar.svg</file>
         
-        <file alias="cdup.png">../src/icons/mainwindow/cdup.png</file>
-        <file alias="undo.svg">../src/icons/mainwindow/rotateccw.svg</file>
-        <file alias="redo.svg">../src/icons/mainwindow/rotatecw.svg</file>
-        <file alias="find.svg">../src/icons/mainwindow/find.svg</file>
-        <file alias="upload.svg">../src/icons/mainwindow/upload.svg</file>
+        <file alias="cdup.png">../resources/icons/tabler/arrow-up.svg</file>
+        <file alias="undo.svg">../resources/icons/tabler/arrow-back-up.svg</file>
+        <file alias="redo.svg">../resources/icons/tabler/arrow-forward-up.svg</file>
+        <file alias="find.svg">../resources/icons/tabler/search.svg</file>
+        <file alias="upload.svg">../resources/icons/tabler/upload.svg</file>
         
-        <file alias="verify.svg">../src/icons/mainwindow/verify.svg</file>
-        <file alias="setroot.png">../src/icons/mainwindow/verify.png</file>
+        <file alias="verify.svg">../resources/icons/tabler/circle-check.svg</file>
+        <file alias="setroot.png">../resources/icons/tabler/home.svg</file>
         
-        <file alias="step.svg">../src/icons/mainwindow/step.svg</file>
-        <file alias="debug.svg">../src/icons/mainwindow/debug.svg</file>
+        <file alias="step.svg">../resources/icons/tabler/player-track-next.svg</file>
+        <file alias="debug.svg">../resources/icons/tabler/bug.svg</file>
         <file alias="brkpoint.png">../src/icons/mainwindow/brkpoint.png</file>
-        <file alias="runtobk.png">../src/icons/mainwindow/runtobk.png</file>
-        <file alias="pause.svg">../src/icons/mainwindow/pause.svg</file>
-        <file alias="reset.svg">../src/icons/mainwindow/reset.svg</file>
-        <file alias="stop.svg">../src/icons/mainwindow/stop.svg</file>
+        <file alias="runtobk.png">../resources/icons/tabler/arrow-bar-to-right.svg</file>
+        <file alias="pause.svg">../resources/icons/tabler/player-pause.svg</file>
+        <file alias="reset.svg">../resources/icons/tabler/refresh.svg</file>
+        <file alias="stop.svg">../resources/icons/tabler/player-stop.svg</file>
         
-        <file alias="poweroff.png">../src/icons/mainwindow/poweroff.png</file>
-        <file alias="poweron.png">../src/icons/mainwindow/poweron.png</file>
-        <file alias="powerdeb.png">../src/icons/mainwindow/powerdeb.png</file>
-        <file alias="pausesim.png">../src/icons/mainwindow/pausesim.png</file>
-        <file alias="simpaused.png">../src/icons/mainwindow/simpaused.png</file>
+        <file alias="poweroff.png">../resources/icons/tabler/sim-start.svg</file>
+        <file alias="poweron.png">../resources/icons/tabler/sim-stop.svg</file>
+        <file alias="powerdeb.png">../resources/icons/tabler/sim-debug.svg</file>
+        <file alias="pausesim.png">../resources/icons/tabler/sim-pause.svg</file>
+        <file alias="simpaused.png">../resources/icons/tabler/sim-resume.svg</file>
         
-        <file alias="remove.svg">../src/icons/mainwindow/remove.svg</file>
-        <file alias="properties.svg">../src/icons/mainwindow/properties.svg</file>
-        <file alias="rotatecw.svg">../src/icons/mainwindow/rotatecw.svg</file>
-        <file alias="rotateccw.svg">../src/icons/mainwindow/rotateccw.svg</file>
-        <file alias="rotate180.svg">../src/icons/mainwindow/rotate180.svg</file>
-        <file alias="hflip.svg">../src/icons/mainwindow/hflip.svg</file>
-        <file alias="vflip.svg">../src/icons/mainwindow/vflip.svg</file>
-        <file alias="load.svg">../src/icons/mainwindow/load.svg</file>
-        <file alias="lastfiles.svg">../src/icons/mainwindow/lastfiles.svg</file>
-        <file alias="reload.svg">../src/icons/mainwindow/reload.svg</file>
-        <file alias="terminal.svg">../src/icons/mainwindow/terminal.svg</file>
+        <file alias="remove.svg">../resources/icons/tabler/x.svg</file>
+        <file alias="properties.svg">../resources/icons/tabler/adjustments.svg</file>
+        <file alias="rotatecw.svg">../resources/icons/tabler/rotate-clockwise.svg</file>
+        <file alias="rotateccw.svg">../resources/icons/tabler/rotate.svg</file>
+        <file alias="rotate180.svg">../resources/icons/tabler/rotate-360.svg</file>
+        <file alias="hflip.svg">../resources/icons/tabler/flip-vertical.svg</file>
+        <file alias="vflip.svg">../resources/icons/tabler/flip-horizontal.svg</file>
+        <file alias="load.svg">../resources/icons/tabler/file-import.svg</file>
+        <file alias="lastfiles.svg">../resources/icons/tabler/history.svg</file>
+        <file alias="reload.svg">../resources/icons/tabler/reload.svg</file>
+        <file alias="terminal.svg">../resources/icons/tabler/terminal-2.svg</file>
         <file alias="closeterminal.png">../src/icons/mainwindow/closeterminal.png</file>
-        <file alias="saveimage.svg">../src/icons/mainwindow/saveimage.svg</file>
+        <file alias="saveimage.svg">../resources/icons/tabler/photo.svg</file>
         
-        <file alias="rename.svg">../src/icons/mainwindow/rename.svg</file>
-        <file alias="invert.png">../src/icons/mainwindow/invert.png</file>
+        <file alias="rename.svg">../resources/icons/tabler/pencil.svg</file>
+        <file alias="invert.svg">../resources/icons/tabler/arrows-exchange.svg</file>
         <file alias="unuse.png">../src/icons/mainwindow/unuse.png</file>
         
-        <file alias="breakpoint.png">../src/icons/mainwindow/breakpoint.png</file>
-        <file alias="nobreakpoint.png">../src/icons/mainwindow/nobreakpoint.png</file>
+        <file alias="breakpoint.svg">../resources/icons/tabler/circle-dot.svg</file>
+        <file alias="nobreakpoint.svg">../resources/icons/tabler/circle-off.svg</file>
         
-        <file alias="attach.png">../src/icons/mainwindow/attach.png</file>
-        <file alias="detach.png">../src/icons/mainwindow/detach.png</file>
+        <file alias="attach.svg">../resources/icons/tabler/link.svg</file>
+        <file alias="detach.svg">../resources/icons/tabler/unlink.svg</file>
         
-        <file alias="zoomfit.svg">../src/icons/mainwindow/zoomfit.svg</file>
-        <file alias="zoomsel.svg">../src/icons/mainwindow/zoomsel.svg</file>
-        <file alias="zoomone.svg">../src/icons/mainwindow/zoomone.svg</file>
+        <file alias="zoomfit.svg">../resources/icons/tabler/zoom-scan.svg</file>
+        <file alias="zoomsel.svg">../resources/icons/tabler/zoom-in-area.svg</file>
+        <file alias="zoomone.svg">../resources/icons/tabler/zoom-reset.svg</file>
 
         <file alias="link.png">../src/icons/mainwindow/link.png</file>
         <file alias="expose.png">../src/icons/mainwindow/expose.png</file>
@@ -130,7 +131,7 @@
         <file alias="ldr.png">../src/icons/components/ldr.png</file>
         <file alias="voltage.png">../src/icons/components/voltage.png</file>
         <file alias="rail.png">../src/icons/components/rail.png</file>
-        <file alias="ic2.png">../src/icons/components/ic2.png</file>
+        <file alias="ic2.png">../resources/icons/tabler/cpu.svg</file>
         <file alias="ic3.png">../src/icons/components/ic3.png</file>
         <file alias="ic_comp.png">../src/icons/components/ic_comp.png</file>
         <file alias="ic2_comp.png">../src/icons/components/ic2_comp.png</file>

@@ -341,7 +341,7 @@ void IoPin::contextMenuEvent( QGraphicsSceneContextMenuEvent* event )
 {
     QMenu* menu = new QMenu();
 
-    QAction* editAction = menu->addAction( ThemeManager::self()->icon(":/invert.png"),QObject::tr("Invert Pin"));
+    QAction* editAction = menu->addAction( ThemeManager::self()->icon(":/invert.svg"),QObject::tr("Invert Pin"));
     QObject::connect( editAction, &QAction::triggered,
                      [=](){ setUserInverted( !m_inverted ); } );
 

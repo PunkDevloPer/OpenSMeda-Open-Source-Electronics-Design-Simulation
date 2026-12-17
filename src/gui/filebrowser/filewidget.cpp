@@ -115,7 +115,7 @@ void FileWidget::addEntry( QString name, QString path, bool force )
     font.setPixelSize( 11*MainWindow::self()->fontScale() );
     font.setWeight( QFont::DemiBold );
     item->setFont( font );
-    item->setIcon( ThemeManager::self()->icon(":/open.png") );
+    item->setIcon( ThemeManager::self()->icon(":/open.svg") );
 }
 
 void FileWidget::addBookMark( QString path )

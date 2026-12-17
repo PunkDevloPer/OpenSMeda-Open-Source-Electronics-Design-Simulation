@@ -41,6 +41,7 @@ class PropDialog : public QDialog, private Ui::PropDialog
 
     protected:
         void showEvent( QShowEvent* event ) override;
+        void reject() override;
 
     private:
         CompBase* m_component;

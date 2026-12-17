@@ -11,6 +11,10 @@
 #include "mainwindow.h"
 #include "thememanager.h"
 
+#include "compbase.h"
+
+#define tr(str) simulideTr("manCompDialog",str) // No Q_OBJECT: tr() would use the base class context
+
 manCompDialog::manCompDialog( QWidget* parent )
              : QDialog( parent )
 {
@@ -71,7 +75,8 @@ void manCompDialog::initialize( TreeItem* treeItem )
     {
         QList<QTreeWidgetItem*> itemList = ComponentList::self()->findItems("",Qt::MatchStartsWith);
 
-        for( QTreeWidgetItem* item : itemList ) addItem( (TreeItem*)item );
+        for( QTreeWidgetItem* item : itemList )   // Favorites are copies, rebuilt at any change
+            if( item != ComponentList::self()->favCategory() ) addItem( (TreeItem*)item );
 
         //addInstallItem("PIC; 14 bit microcontrollers.; PIC.zip; 2507102250", 0 );
         //checkForUpdates();

@@ -1,4 +1,6 @@
-# OpenSMeda
+<p align="center"><img src="resources/icons/vulkon_logo.png" alt="Vulkon" width="320"></p>
+
+# Vulkon
 
 ### Open Source Electronics Design & Simulation
 
@@ -10,7 +12,7 @@
 
 ## Acerca del proyecto
 
-**OpenSMeda** es una plataforma libre y de código abierto
+**Vulkon** (antes OpenSMeda) es una plataforma libre y de código abierto
 para el diseño electrónico y la simulación de circuitos,
 orientada al rendimiento, la extensibilidad y la facilidad de uso.
 
@@ -60,7 +62,7 @@ Funcionalidades heredadas de SimulIDE:
 
 - [ ] Auditar la arquitectura original de SimulIDE.
 - [ ] Establecer una compilación reproducible en Linux.
-- [ ] Implementar la identidad visual de OpenSMeda.
+- [x] Implementar la identidad visual de Vulkon (logo e icono).
 - [ ] Documentar el motor de simulación.
 - [ ] Establecer pruebas automatizadas.
 - [ ] Mejorar la organización del código.
@@ -170,7 +172,7 @@ Funcionalidades heredadas de SimulIDE:
 
 ### Dependencias
 
-Actualmente, OpenSMeda conserva las dependencias originales
+Actualmente, Vulkon conserva las dependencias originales
 de SimulIDE hasta completar y validar la migración a Qt 6.
 
 - Compilador C++.
@@ -249,7 +251,7 @@ cuando esté disponible.
 
 ## Estado del proyecto
 
-OpenSMeda se encuentra actualmente en una etapa temprana
+Vulkon se encuentra actualmente en una etapa temprana
 de desarrollo.
 
 Las características actuales proceden de SimulIDE.
@@ -261,7 +263,7 @@ prioridad sobre la cantidad de funcionalidades.
 
 ## Créditos y reconocimientos
 
-OpenSMeda es un fork independiente de
+Vulkon es un fork independiente de
 [SimulIDE](https://github.com/Arcachofo/SimulIDE-dev),
 desarrollado originalmente por Santiago González Rodríguez.
 
@@ -270,14 +272,14 @@ de copyright, las licencias y los créditos de sus colaboradores.
 
 - [Repositorio original de SimulIDE](https://github.com/Arcachofo/SimulIDE-dev)
 - [Sitio web oficial de SimulIDE](https://simulide.com/)
-- [Modificaciones de OpenSMeda](MODIFICATIONS.md)
+- [Modificaciones de Vulkon](MODIFICATIONS.md)
 
-OpenSMeda es un proyecto independiente y no está afiliado
+Vulkon es un proyecto independiente y no está afiliado
 oficialmente con el equipo original de SimulIDE.
 
 ## Licencia
 
-OpenSMeda es software libre distribuido bajo los términos
+Vulkon es software libre distribuido bajo los términos
 de la licencia GNU Affero General Public License v3.0
 (AGPL-3.0), respetando las licencias y avisos del código
 original y de sus dependencias.
@@ -287,6 +289,6 @@ el texto completo de la licencia.
 
 ---
 
-**OpenSMeda — Open Source Electronics Design & Simulation**
+**Vulkon — Open Source Electronics Design & Simulation**
 
 Desarrollado para la comunidad, por la comunidad.

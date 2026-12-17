@@ -21,7 +21,23 @@ Leyenda: **[V]** verificado leyendo el código · **[H]** hipótesis pendiente d
 | `build_XX/` | — | `SimulIDE_Build.pro` → incluye `SimulIDE.pri` | Build |
 
 Punto de entrada: `src/main.cpp` → `QApplication` + `MainWindow`. Argumentos: `-nogui`,
-`-test <carpeta>` (test por lotes), o ruta a `.sim1/.sim2`.
+`-test <carpeta>` (test por lotes), `-screenshot <png>` (guarda la ventana a 1440×900 y
+sale; funciona con `QT_QPA_PLATFORM=offscreen`), o ruta a `.sim1/.sim2`.
+
+Tema: `ThemeManager` define los colores de cada modo (oscuro por defecto, clave
+`uiTheme` en `simulide.ini`), la paleta Qt y los colores del lienzo, y aplica
+`src/gui/theme/ui.qss` sustituyendo sus marcadores `@nombre@`. Las formas son las mismas
+en los dos modos.
+
+Ventana (`MainWindow`, desde 2026-12-13): `CircuitWidget` es el widget central; el panel
+lateral (`QTabWidget`: componentes, bibliotecas, archivos) y `EditorWindow` van en
+`QDockWidget` (`ComponentsDock`, `EditorDock`, `PropertiesDock`). El cambio de selección
+de `Circuit` (en cola) llama a `MainWindow::inspectSelection()`, que abre las propiedades
+del único componente seleccionado; `Component::slotProperties()` incrusta su `PropDialog`
+en el dock mediante `showInInspector()` o, con el dock cerrado, lo muestra como ventana. La disposición se guarda en
+`simulide.ini` (`windowState`, versión 1). `-nogui` oculta los paneles y no guarda nada.
+`Simulator::self()` vale nulo tras destruirse el simulador; los objetos que pueden
+sobrevivirle al cerrar (`eElement`, `Updatable`, `Socket`) lo comprueban [V].
 
 ## 2. Motor de simulación [V]
 

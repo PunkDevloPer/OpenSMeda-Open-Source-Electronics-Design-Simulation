@@ -366,10 +366,10 @@ void DynamicMemory::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* m
     QAction* loadAction = menu->addAction( m_theme->icon(":/load.svg"),tr("Load data") );
     QObject::connect( loadAction, &QAction::triggered, [=](){ loadData(); } );
 
-    QAction* saveAction = menu->addAction( m_theme->icon(":/save.png"), tr("Save data") );
+    QAction* saveAction = menu->addAction( m_theme->icon(":/save.svg"), tr("Save data") );
     QObject::connect( saveAction, &QAction::triggered, [=](){ saveData(); } );
 
-    QAction* showEepAction = menu->addAction( m_theme->icon(":/save.png"), tr("Show Memory Table") );
+    QAction* showEepAction = menu->addAction( m_theme->icon(":/save.svg"), tr("Show Memory Table") );
     QObject::connect( showEepAction, &QAction::triggered, [=](){ slotShowTable(); } );
 
     menu->addSeparator();

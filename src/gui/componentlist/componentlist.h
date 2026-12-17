@@ -31,6 +31,8 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
 
         void search( QString filter );
 
+        TreeItem* favCategory() { return m_favCategory; }
+
         void setShortcut( QString s, QString c ) { m_shortCuts[s] = c; }
         QString getComponent( QString shortcut ) { return m_shortCuts.value( shortcut ); }
 
@@ -42,6 +44,8 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
 
         void addLibraryItem( LibraryItem* item ); // Used by plugins
 
+        void focusFirstMatch(); // After a search: keyboard focus on the first component shown
+
     public slots:
         void slotItemClicked( QTreeWidgetItem* item, int );
         void slotContextMenu( const QPoint& );
@@ -51,6 +55,7 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
         void mousePressEvent( QMouseEvent* event ) override;
         void mouseMoveEvent( QMouseEvent *event ) override;
         void dropEvent( QDropEvent* event ) override;
+        void keyPressEvent( QKeyEvent* event ) override;
 
     private:
         void loadXml( QString xmlFile );
@@ -65,7 +70,11 @@ class MAINMODULE_EXPORT ComponentList : public QTreeWidget
         TreeItem* getCategory( QString category );
         TreeItem* addCategory( QString nameTr, QString name, QString parent, QString icon );
 
+        void updtFavorites();
+
         TreeItem* m_clickedItem;
+        TreeItem* m_favCategory;
+        QStringList m_favorites;
 
         QString getIcon( QString folder, QString name );
 

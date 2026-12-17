@@ -21,6 +21,8 @@
 #include "stringprop.h"
 #include "enumval.h"
 
+#define tr(str) simulideTr("InoDebugger",str) // No Q_OBJECT: tr() would use the base class context
+
 InoDebugger::InoDebugger( CodeEditor* parent, OutPanelText* outPane )
            : AvrGccDebugger( parent, outPane )
 {

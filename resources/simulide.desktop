@@ -1,9 +1,9 @@
 [Desktop Entry]
-Name=SimulIDE
-GenericName=SimulIDE
+Name=Vulkon
+GenericName=Electronic Circuit Simulator
 Comment=Electronic Circuit Simulator Software
 Exec=simulide %F
-Icon=simulide.png
+Icon=vulkon
 Terminal=false
 Type=Application
 Categories=Education;Electronics;

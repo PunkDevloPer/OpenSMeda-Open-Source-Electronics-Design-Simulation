@@ -41,5 +41,7 @@ class ThemeManager
         QPalette m_darkPalette;
         QPalette m_lightPalette;
 
+        QString m_styleSheet; // ui.qss with @name@ color tokens
+
  static ThemeManager* m_pSelf;
 };

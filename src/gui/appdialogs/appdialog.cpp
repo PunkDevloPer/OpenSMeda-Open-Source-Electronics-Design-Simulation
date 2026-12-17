@@ -15,6 +15,7 @@
 #include "componentlist.h"
 #include "analogclock.h"
 #include "thememanager.h"
+#include "shortcuts.h"
 
 AppDialog::AppDialog( QWidget* parent )
          : QDialog( parent )
@@ -36,6 +37,8 @@ AppDialog::AppDialog( QWidget* parent )
     fontScale->setFixedWidth( 80*m_scale );
     userPath->setText( MainWindow::self()->userPath() );
     autoUpdate->setChecked( MainWindow::self()->autoupdate() );
+
+    tabList->addTab( Shortcuts::createEditor( tabList ), tr("Shortcuts") );
 
     // Circuit Settings
     drawGrid->setChecked( Circuit::self()->drawGrid() );

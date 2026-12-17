@@ -52,6 +52,10 @@ class CircuitWidget : public QWidget
         void simDebugMessage( QString msg ) { m_outPane.appendLine( msg.remove("\"") ); }
 
         QSplitter* splitter() { return m_mainSplitter; }
+
+        void addPanelMenu( const QList<QAction*>& actions );
+        void updtShortcutLabels(); // Menu texts show the configured keys
+        QLabel* msgLabel() { return m_msgLabel; } // Simulation state, shown in the status bar
         QSplitter* panelSplitter() { return m_panelSplitter; }
         
     public slots:
@@ -114,9 +118,12 @@ class CircuitWidget : public QWidget
 
         QToolButton* m_fileButton;
         QToolButton* m_infoButton;
+        QToolButton* m_panelButton = nullptr;
+        QAction*     m_infoButtonAct;
         
         QMenu m_fileMenu;
         QMenu m_infoMenu;
+        QMenu m_panelMenu;
         
         QString m_curCirc;
         QString m_lastCircDir;

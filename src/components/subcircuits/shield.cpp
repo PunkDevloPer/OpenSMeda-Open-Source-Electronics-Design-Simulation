@@ -126,7 +126,7 @@ void ShieldSubc::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu
 
     if( m_parentBoard )
     {
-        QAction* detachAction = menu->addAction( m_theme->icon(":/detach.png"),tr("Detach") );
+        QAction* detachAction = menu->addAction( m_theme->icon(":/detach.svg"),tr("Detach") );
         QObject::connect( detachAction, &QAction::triggered, [=](){ slotDetach(); } );
 
         addMainCompsMenu( menu ); // My main comps
@@ -135,7 +135,7 @@ void ShieldSubc::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu
         menu->addSection( m_parentBoard->idLabel()+" (parent)" ); // Parent section
         m_parentBoard->contextMenu( event, menu );
     }else{
-        QAction* attachAction = menu->addAction( m_theme->icon(":/attach.png"),tr("Attach") );
+        QAction* attachAction = menu->addAction( m_theme->icon(":/attach.svg"),tr("Attach") );
         QObject::connect( attachAction, &QAction::triggered, [=](){ slotAttach(); } );
         SubCircuit::contextMenu( event, menu );
     }

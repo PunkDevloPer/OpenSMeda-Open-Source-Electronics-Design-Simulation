@@ -12,7 +12,9 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <QMessageBox>
-#include <QSplitter>
+#include <QDockWidget>
+#include <QStatusBar>
+#include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QTextStream>
@@ -22,6 +24,7 @@
 #include <QDirIterator>
 
 #include "mainwindow.h"
+#include "netspanel.h"
 #include "circuit.h"
 #include "componentlist.h"
 #include "editorwindow.h"
@@ -29,6 +32,10 @@
 #include "filewidget.h"
 #include "installer.h"
 #include "thememanager.h"
+#include "infowidget.h"
+#include "component.h"
+#include "propdialog.h"
+#include "shortcuts.h"
 #include "utils.h"
 
 MainWindow* MainWindow::m_pSelf = nullptr;
@@ -36,14 +43,14 @@ MainWindow* MainWindow::m_pSelf = nullptr;
 MainWindow::MainWindow()
           : QMainWindow()
 {
-    setWindowIcon( QIcon(":/simulide.png") );
+    setWindowIcon( QIcon(":/vulkon.png") );
 
     m_pSelf   = this;
     m_circuitW = nullptr;
     m_autoBck = 15;
     m_state = "■";
     m_revision = QString( REVNO ).remove("R").toInt();
-    m_version = "SimulIDE_"+QString( APP_VERSION )+"-"+QString( REVNO );
+    m_version = "Vulkon "+QString( APP_VERSION )+"-"+QString( REVNO );
 
     this->setWindowTitle( m_version );
 
@@ -118,18 +125,76 @@ MainWindow::MainWindow()
 }
 MainWindow::~MainWindow(){ }
 
+// Version of the saved dock layout: a layout saved by an older version is ignored
+static const int kDockStateVersion = 1;
+
+namespace {
+// Expanded instrument window (oscilloscope, logic analyzer) docked in the main window
+class InstrumentDock : public QDockWidget
+{
+    public:
+        using QDockWidget::QDockWidget;
+        ~InstrumentDock() override { if( widget() ) widget()->setParent( nullptr ); } // Owned by its instrument
+
+    protected:
+        void closeEvent( QCloseEvent* event ) override
+        {
+            if( widget() ) widget()->close(); // The instrument takes its display back to the canvas
+            QDockWidget::closeEvent( event );
+        }
+};
+}
+
+void MainWindow::showInstrument( QWidget* widget, const QString& title )
+{
+    QDockWidget* dock = qobject_cast<QDockWidget*>( widget->parentWidget() );
+    if( !dock )
+    {
+        QDockWidget* shown = nullptr;     // Stack it with the instruments already shown
+        for( QDockWidget* d : findChildren<QDockWidget*>() )
+            if( d->objectName().startsWith("Instrument:") && d->isVisible() ) shown = d;
+
+        dock = new InstrumentDock( title, this );
+        dock->setObjectName("Instrument:"+title );
+        dock->setWidget( widget );    // The dialog becomes a plain child widget
+        connect( widget, &QObject::destroyed, dock, &QObject::deleteLater );
+        addDockWidget( Qt::BottomDockWidgetArea, dock );
+        if( shown ) tabifyDockWidget( shown, dock );
+        else resizeDocks( {dock}, {int(300*m_fontScale)}, Qt::Vertical ); // Leave room for the circuit
+    }
+    dock->setWindowTitle( title );
+    widget->show();
+    dock->show();
+    dock->raise();
+}
+
+void MainWindow::hideInstrument( QWidget* widget )
+{
+    widget->hide();
+    if( QDockWidget* dock = qobject_cast<QDockWidget*>( widget->parentWidget() ) ) dock->hide();
+}
+
 void MainWindow::hideGui()
 {
-    m_sidepanel->hide();
-    m_editor->hide();
+    m_sideDock->hide();
+    m_editorDock->hide();
+    m_inspectorDock->hide();
+    statusBar()->hide();
     m_circuitW->hideGui();
     Circuit::self()->setAutoBck( -1 );
 }
 
 void MainWindow::keyPressEvent( QKeyEvent* event)
 {
-    if( event->key() == Qt::Key_F5 )
+    QString cmd = Shortcuts::match( event );
+    if( cmd == "power" )
         CircuitWidget::self()->powerCircOn();
+    else if( cmd == "findComp" )
+    {
+        m_sidepanel->setCurrentWidget( m_listWidget );
+        m_searchComponent->setFocus();
+        m_searchComponent->selectAll();
+    }
     else
         QMainWindow::keyPressEvent( event);
 }
@@ -145,11 +210,53 @@ void MainWindow::closeEvent( QCloseEvent *event )
     event->accept();
 }
 
+void MainWindow::inspectSelection( const QList<QGraphicsItem*>& items )
+{
+    if( !m_inspectorDock || m_inspectorDock->isHidden() ) return;
+
+    // Only a single selected component is inspected
+    if( items.size() == 1 && items.first()->type() == QGraphicsItem::UserType+1 )
+        qgraphicsitem_cast<Component*>( items.first() )->slotProperties(); // Ends in showInInspector()
+    else releaseInspected();
+}
+
+bool MainWindow::showInInspector( PropDialog* dialog )
+{
+    if( !m_inspectorDock || m_inspectorDock->isHidden() )
+    {
+        if( dialog == m_inspected ) releaseInspected(); // Show it as a window again
+        return false;
+    }
+    if( dialog != m_inspected )
+    {
+        releaseInspected();
+        m_inspected = dialog;
+        m_inspectedFlags = dialog->windowFlags();
+        dialog->setWindowFlags( Qt::Widget );
+        static_cast<QVBoxLayout*>( m_inspectorDock->widget()->layout() )->insertWidget( 0, dialog );
+    }
+    m_inspectorEmpty->hide();
+    dialog->show();
+    dialog->adjustWidgets();
+    m_inspectorDock->raise(); // In case it is tabified
+    return true;
+}
+
+void MainWindow::releaseInspected() // Give the dialog back to its component as a hidden window
+{
+    if( m_inspected )
+    {
+        m_inspected->hide();
+        m_inspected->setParent( CircuitWidget::self(), m_inspectedFlags );
+    }
+    m_inspected = nullptr;
+    m_inspectorEmpty->show();
+}
+
 void MainWindow::readSettings()
 {
     restoreGeometry( m_settings->value("geometry" ).toByteArray());
-    restoreState(    m_settings->value("windowState" ).toByteArray());
-    m_mainSplitter->restoreState( m_settings->value("Centralsplitter/geometry").toByteArray());
+    restoreState(    m_settings->value("windowState" ).toByteArray(), kDockStateVersion );
     CircuitWidget::self()->splitter()->restoreState( m_settings->value("Circsplitter/geometry").toByteArray());
 
     m_autoBck = 15;
@@ -160,8 +267,8 @@ void MainWindow::readSettings()
     // "autoUpdt"=1 on every exit, so it does not reflect a choice.
     m_autoUpdt = m_settings->value("netUpdateCheck", 0 ).toInt();
 
-    Theme theme = Theme::Light;
-    if ( m_settings->contains("theme") ) theme = (Theme)m_settings->value("theme").toInt();
+    // Dark by default. New key: upstream saved "theme" on every exit, so it is no choice.
+    Theme theme = (Theme)m_settings->value("uiTheme", (int)Theme::Dark ).toInt();
     ThemeManager::self()->setTheme( theme );
 }
 
@@ -172,10 +279,9 @@ void MainWindow::writeSettings()
     m_settings->setValue("fontName",  m_fontName );
     m_settings->setValue("fontScale", m_fontScale );
     m_settings->setValue("geometry",  saveGeometry() );
-    m_settings->setValue("windowState", saveState() );
-    m_settings->setValue("Centralsplitter/geometry", m_mainSplitter->saveState() );
+    m_settings->setValue("windowState", saveState( kDockStateVersion ) );
     m_settings->setValue("Circsplitter/geometry", CircuitWidget::self()->splitter()->saveState() );
-    m_settings->setValue( "theme", (int)ThemeManager::self()->theme() );
+    m_settings->setValue( "uiTheme", (int)ThemeManager::self()->theme() );
 
     m_installer->writeSettings();
     ComponentList::self()->writeSettings();
@@ -250,22 +356,11 @@ void MainWindow::setState( QString state )
 
 void MainWindow::createWidgets()
 {
-    QWidget *centralWidget = new QWidget( this );
-    setCentralWidget(centralWidget);
-
-    QGridLayout *baseWidgetLayout = new QGridLayout( centralWidget );
-    baseWidgetLayout->setSpacing( 0 );
-    baseWidgetLayout->setContentsMargins(0, 0, 0, 0);
-
-    m_mainSplitter = new QSplitter( this );
-    m_mainSplitter->setOrientation( Qt::Horizontal );
-
     m_sidepanel = new QTabWidget( this );
     m_sidepanel->setTabPosition( QTabWidget::North );
     m_sidepanel->setIconSize( QSize( 20*m_fontScale, 20*m_fontScale ) );
     //QString fontSize = QString::number( int(11*m_fontScale) );
     //m_sidepanel->tabBar()->setStyleSheet("QTabBar { font-size:"+fontSize+"px; }");
-    m_mainSplitter->addWidget( m_sidepanel );
 
     m_listWidget = new QWidget( this );
     QVBoxLayout* listLayout = new QVBoxLayout( m_listWidget );
@@ -284,6 +379,8 @@ void MainWindow::createWidgets()
     searchLayout->addWidget( m_searchComponent );
     connect( m_searchComponent, SIGNAL( editingFinished() ),
              this,              SLOT(   searchChanged() ) );
+    connect( m_searchComponent, &QLineEdit::returnPressed, // Keyboard: Enter goes on to the results
+             this, [this](){ searchChanged(); m_components->focusFirstMatch(); } );
 
     m_clearButton = new QPushButton( this );
     m_clearButton->setFixedSize( 24*m_fontScale, 24*m_fontScale );
@@ -311,14 +408,61 @@ void MainWindow::createWidgets()
     m_sidepanel->setTabToolTip( 1, tr("Libraries") );
     m_sidepanel->setTabToolTip( 2, tr("Files") );
 
-    m_mainSplitter->addWidget( m_circuitW );
+    // Circuit in the center; side panel and editor in docks the user can move, float,
+    // close and reopen from the "Panels" toolbar menu. objectNames key the saved layout.
+    setCentralWidget( m_circuitW );
+
+    m_sideDock = new QDockWidget( tr("Components"), this );
+    m_sideDock->setObjectName("ComponentsDock");
+    m_sideDock->setWidget( m_sidepanel );
+    m_sidepanel->setMinimumWidth( 200*m_fontScale ); // Readable component names
+    addDockWidget( Qt::LeftDockWidgetArea, m_sideDock );
 
     m_editor = new EditorWindow( this );
-    m_mainSplitter->addWidget( m_editor );
+    m_editorDock = new QDockWidget( tr("Editor"), this );
+    m_editorDock->setObjectName("EditorDock");
+    m_editorDock->setWidget( m_editor );
+    addDockWidget( Qt::RightDockWidgetArea, m_editorDock );
 
-    baseWidgetLayout->addWidget( m_mainSplitter, 0, 0 );
+    // Properties of the selected component, below the components panel
+    QWidget* inspector = new QWidget( this );
+    QVBoxLayout* inspectorLayout = new QVBoxLayout( inspector );
+    m_inspectorEmpty = new QLabel( tr("No component selected"), inspector );
+    m_inspectorEmpty->setAlignment( Qt::AlignCenter );
+    m_inspectorEmpty->setEnabled( false );
+    inspectorLayout->addWidget( m_inspectorEmpty );
+    inspectorLayout->addStretch();
 
-    m_mainSplitter->setSizes( {150, 350, 500} );
+    m_inspectorDock = new QDockWidget( tr("Properties"), this );
+    m_inspectorDock->setObjectName("PropertiesDock");
+    m_inspectorDock->setWidget( inspector );
+    addDockWidget( Qt::LeftDockWidgetArea, m_inspectorDock );
+    splitDockWidget( m_sideDock, m_inspectorDock, Qt::Vertical );
+
+    resizeDocks( {m_sideDock, m_editorDock}, {int(250*m_fontScale), int(500*m_fontScale)}, Qt::Horizontal );
+    resizeDocks( {m_sideDock, m_inspectorDock}, {600, 400}, Qt::Vertical );
+
+    connect( m_inspectorDock->toggleViewAction(), &QAction::toggled, this, [this]( bool shown ){
+        if( shown && Circuit::self() ) inspectSelection( Circuit::self()->selectedItems() );
+        else        releaseInspected();
+    });
+    // Nets of the circuit, tabbed with the components (selecting from it shows the properties
+    // below without covering it); hidden until asked for
+    QDockWidget* netsDock = new QDockWidget( tr("Nets"), this );
+    netsDock->setObjectName("NetsDock");
+    netsDock->setWidget( new NetsPanel( netsDock ) );
+    addDockWidget( Qt::LeftDockWidgetArea, netsDock );
+    tabifyDockWidget( m_sideDock, netsDock );
+    m_sideDock->raise();
+    netsDock->hide();
+
+    m_circuitW->addPanelMenu( {m_sideDock->toggleViewAction(), m_inspectorDock->toggleViewAction(),
+                               netsDock->toggleViewAction(), m_editorDock->toggleViewAction()} );
+
+    statusBar()->setSizeGripEnabled( false );
+    statusBar()->addWidget( m_circuitW->msgLabel() );
+    statusBar()->addWidget( InfoWidget::self()->statusTime() );
+    statusBar()->addWidget( InfoWidget::self()->statusSpeed() );
 
     this->showMaximized();
 }

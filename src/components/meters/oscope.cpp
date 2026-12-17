@@ -11,6 +11,7 @@
 #include "connector.h"
 #include "circuitwidget.h"
 #include "circuit.h"
+#include "mainwindow.h"
 #include "simulator.h"
 #include "itemlibrary.h"
 #include "oscopechannel.h"
@@ -179,12 +180,11 @@ void Oscope::expand( bool e )
     if( e ){
         m_display->setMaximumSize( 9999, 9999 );
         m_oscWidget->getLayout()->addWidget( m_display );
-        m_oscWidget->setWindowTitle( idLabel() );
-        m_oscWidget->show();
+        MainWindow::self()->showInstrument( m_oscWidget, idLabel() );
         m_screenSizeX = 0;
     }else{
         m_screenSizeX = m_baSizeX+2*4;
-        m_oscWidget->hide();
+        MainWindow::self()->hideInstrument( m_oscWidget );
         m_dataWidget->getLayout()->addWidget( m_display );
         m_display->setMaximumSize( m_screenSizeX, m_screenSizeY );
     }

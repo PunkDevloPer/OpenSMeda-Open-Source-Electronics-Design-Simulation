@@ -40,6 +40,9 @@ InfoWidget::InfoWidget( QWidget* parent )
     mainMcuName->setFont( font );
 
     overLoadVal->setVisible( false );
+
+    m_statusTime  = new QLabel( this ); // Reparented by the status bar
+    m_statusSpeed = new QLabel( this );
 }
 
 void InfoWidget::setTargetSpeed( double s )
@@ -84,6 +87,7 @@ void InfoWidget::setRate( double rate, double simLoad, double guiLoad, int fps )
     {
         if( rate == -1 ) realSpeed->setText( "  "+tr("Speed: Debugger") );
         else             realSpeed->setText( "  "+tr("Circuit ERROR!!!") );
+        m_statusSpeed->setText( realSpeed->text().trimmed() );
     }else{
         //if( (load > 150) || (load < 0) ) load = 0;
         double speed = rate/100;
@@ -114,6 +118,7 @@ void InfoWidget::setRate( double rate, double simLoad, double guiLoad, int fps )
         QString FPS = QString::number( fps );
 
         realSpeed->setText( "  "+Srate+" %" );
+        m_statusSpeed->setText( tr("Speed")+" "+QString::number( speed,'f', 1 )+" %" );
         simLoadVal->setText( "  "+Sload+" %    ");
         guiLoadVal->setText( "  "+Gload+" %    ");
         fpsVal->setText( "  "+FPS );
@@ -154,4 +159,5 @@ void InfoWidget::setCircTime( uint64_t tStep )
 
     simTime->setText( strH+":"+strM+":"+strS+" s  "
                      +strMS+" ms  "+strUS+" µs  "+strNS+" ns  "+strPS+" ps " );
+    m_statusTime->setText( "t = "+simTime->text().trimmed() );
 }

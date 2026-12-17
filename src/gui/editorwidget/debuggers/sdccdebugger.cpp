@@ -16,6 +16,10 @@
 
 #include "gputilsdebug.h"
 
+#include "compbase.h"
+
+#define tr(str) simulideTr("SdccDebugger",str) // No Q_OBJECT: tr() would use the base class context
+
 SdccDebugger::SdccDebugger( CodeEditor* parent, OutPanelText* outPane )
             : cDebugger( parent, outPane )
 {

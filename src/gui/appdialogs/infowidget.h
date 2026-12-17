@@ -25,7 +25,13 @@ class InfoWidget : public QWidget, private Ui::infoWidget
         void setTargetSpeed( double s );
         void updtMcu();
 
+        // Compact copies of simulated time and real speed for the main window status bar
+        QLabel* statusTime()  { return m_statusTime; }
+        QLabel* statusSpeed() { return m_statusSpeed; }
+
     private:
+        QLabel* m_statusTime;
+        QLabel* m_statusSpeed;
 
  static InfoWidget* m_pSelf;
 };

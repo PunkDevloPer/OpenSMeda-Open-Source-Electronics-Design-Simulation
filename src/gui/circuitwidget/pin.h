@@ -49,6 +49,8 @@ class MAINMODULE_EXPORT Pin : public QGraphicsItem, public ePin, public Updatabl
         QString pinId() { return m_id; }
         
         bool unused() { return m_unused; }
+
+        void setKeyFocus( bool f ) { m_keyFocus = f; update(); } // Chosen from the keyboard
         void setUnused( bool unused );
 
         int length() { return m_length; }
@@ -132,6 +134,7 @@ class MAINMODULE_EXPORT Pin : public QGraphicsItem, public ePin, public Updatabl
         bool m_unused;
         bool m_animate;
         bool m_warning;
+        bool m_keyFocus = false;
 
         double  m_opCount;
 

@@ -480,7 +480,7 @@ void SdCard::contextMenu( QGraphicsSceneContextMenuEvent* event, QMenu* menu )
         QAction* explorerAction = menu->addAction( m_theme->icon(":/files.svg"), tr("Open SD Explorer") );
         QObject::connect( explorerAction, &QAction::triggered, [=](){ openExplorer(); } );
 
-        QAction* loadAction = menu->addAction( m_theme->icon(":/detach.png"),tr("Eject SD card") );
+        QAction* loadAction = menu->addAction( m_theme->icon(":/detach.svg"),tr("Eject SD card") );
         QObject::connect( loadAction, &QAction::triggered, [=](){ removeCard(); } );
     }
     else
