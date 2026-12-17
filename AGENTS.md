@@ -4,7 +4,7 @@
 
 Desarrollar un entorno EDA libre, modular y nativo de Linux que permita diseñar esquemáticos, simular circuitos analógicos y digitales, ejecutar firmware de microcontroladores y medir señales con instrumentos virtuales. A largo plazo, incorporar un flujo de diseño de PCB interoperable con KiCad.
 
-El proyecto parte de SimulIDE, no de un clon de código o interfaz de Proteus. La experiencia debe ser fluida, profesional y visualmente propia. El nombre definitivo está pendiente; no inventar una marca definitiva ni asumir que se poseen derechos sobre marcas ajenas.
+El proyecto parte de SimulIDE, no de un clon de código o interfaz de Proteus. La experiencia debe ser fluida, profesional y visualmente propia. El nombre definitivo es Vulkon (decisión del propietario, 2026-12-17; antes OpenSMEDA); no inventar otras marcas ni asumir que se poseen derechos sobre marcas ajenas.
 
 - Plataforma prioritaria: Debian 13 (x86_64). Windows como objetivo posterior; no sacrificar portabilidad innecesariamente.
 - Software libre desde el primer día, con licencia AGPL-3.0 respetando la variante exacta de los avisos upstream.

@@ -20,5 +20,5 @@ AboutDialog::AboutDialog( QWidget* parent )
 
     version->setText( QString( APP_VERSION )+" at Rev "+QString( REVNO ) );
     compiled->setText( QString( BUILDDATE )+" (dd-MM-yy)" );
-    icon->setPixmap( QPixmap(":/simulide.png") );
+    icon->setPixmap( QPixmap(":/vulkon.png") );
 }

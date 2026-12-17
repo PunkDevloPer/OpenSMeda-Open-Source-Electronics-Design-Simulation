@@ -52,19 +52,16 @@
         <translation>Versión:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="32"/>
         <source>About SimulIDE</source>
-        <translation>Sobre SimulIDE</translation>
+        <translation type="vanished">Sobre SimulIDE</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="213"/>
         <source>Website:</source>
-        <translation>Sitio web:</translation>
+        <translation type="vanished">Sitio web:</translation>
     </message>
     <message>
-        <location filename="../../src/gui/appdialogs/about.ui" line="261"/>
         <source>Author:</source>
-        <translation>Autor:</translation>
+        <translation type="vanished">Autor:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="318"/>
@@ -90,6 +87,21 @@
         <location filename="../../src/gui/appdialogs/about.ui" line="619"/>
         <source>Pt. Brasil:       </source>
         <translation>Pt. Brasil:       </translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="32"/>
+        <source>About Vulkon</source>
+        <translation>Acerca de Vulkon</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="213"/>
+        <source>SimulIDE website:</source>
+        <translation>Web de SimulIDE:</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/appdialogs/about.ui" line="261"/>
+        <source>SimulIDE author:</source>
+        <translation>Autor de SimulIDE:</translation>
     </message>
     <message>
         <location filename="../../src/gui/appdialogs/about.ui" line="661"/>
