@@ -23,8 +23,11 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [x] Corriente y diferencia de tensión (amperímetro y voltímetro, `meters/`);
      tolerancia relativa en las redes resistivas.
    - [x] Digital secuencial: reloj, duty de generador, biestable D, contador de 4 bits.
-   - Siguiente: extraer las llamadas a widgets de `Simulator` tras una interfaz
-     (`SimObserver` o similar) para poder ejecutar el motor en un test Qt Test sin GUI.
+   - [descartado] Extraer las llamadas a widgets de `Simulator` tras una interfaz para
+     ejecutar el motor en un test sin GUI. No se refactoriza (decisión del propietario,
+     2026-12-16): `Simulator` llama a la GUI en 9 sitios, pero `Circuit::self()` aparece en
+     91 archivos y `CircuitWidget::self()` en 36 componentes. Las pruebas siguen ejecutando
+     el binario completo (`tests/run_circuit_tests.sh`).
 2. Pruebas de referencia de AGENTS §7 con tolerancias razonadas (RC: tolerancia derivada
    del error de backward Euler con el paso configurado, no relajada a mano).
 3. Hacer visibles los errores silenciosos ya identificados (sin cambiar la matemática):
