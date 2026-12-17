@@ -168,6 +168,11 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
    - [ ] Logo e icono de la aplicación (`simulide.png`): pendiente del nombre definitivo.
 
 ## F2 / F3
+- [x] Comparación con ngspice, primer paso (2026-12-17): `tests/tools/spice_compare.py`
+  ejecuta en ngspice 44.2 los circuitos de referencia de componentes básicos y los compara
+  con sus valores esperados: 9 de 9 coinciden (ver `tests/circuits/README.md`). No cambia el
+  motor. Siguiente: componentes que falten (interruptor, fuente de corriente, medidores) y,
+  aparte, el contrato del backend SPICE de AGENTS §4.
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
 
 ## Riesgos registrados
