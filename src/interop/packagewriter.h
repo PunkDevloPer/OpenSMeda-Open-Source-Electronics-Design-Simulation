@@ -14,7 +14,7 @@
 class QDir;
 
 // Model shared by the library importers and the writer of SimulIDE .package files:
-// pins and a box for the body, no electrical model (docs/adr/0005-kicad-symbol-import.md).
+// pins and a box for the body, no electrical model (docs/adr/0006-kicad-symbol-import.md).
 // Only QtCore: usable without the main window.
 namespace Interop
 {

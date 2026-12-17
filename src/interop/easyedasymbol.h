@@ -10,7 +10,7 @@
 #include "packagewriter.h"
 
 // Imports an EasyEDA Standard symbol (.json, schematic library document) as one SimulIDE
-// .package file (see docs/adr/0005-kicad-symbol-import.md).
+// .package file (see docs/adr/0006-kicad-symbol-import.md).
 namespace EasyedaSymbol
 {
     Interop::Report importSymbol( const QString& jsonFile, const QString& outDir );

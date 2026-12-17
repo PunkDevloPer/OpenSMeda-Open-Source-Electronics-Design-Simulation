@@ -10,7 +10,7 @@
 #include "packagewriter.h"
 
 // Imports an Eagle library (.lbr, XML, Eagle 6+) as SimulIDE .package files: one per
-// device set, or per gate when it has several (see docs/adr/0005-kicad-symbol-import.md).
+// device set, or per gate when it has several (see docs/adr/0006-kicad-symbol-import.md).
 namespace EagleLibrary
 {
     Interop::Report importLibrary( const QString& libFile, const QString& outDir );

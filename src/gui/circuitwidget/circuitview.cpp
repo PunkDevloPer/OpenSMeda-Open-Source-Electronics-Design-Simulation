@@ -326,7 +326,7 @@ void CircuitView::zoomOne()
 
 void CircuitView::importCirc() { Circuit::self()->importCircuit(); }
 
-void CircuitView::importSymbols() // KiCad, Eagle or EasyEDA symbols -> .package files without electrical model (ADR 0005)
+void CircuitView::importSymbols() // KiCad, Eagle or EasyEDA symbols -> .package files without electrical model (ADR 0006)
 {
     QSettings* settings = MainWindow::self()->settings();
     QString lib = QFileDialog::getOpenFileName( this, tr("Import Symbol Library"), settings->value("importSymDir").toString()

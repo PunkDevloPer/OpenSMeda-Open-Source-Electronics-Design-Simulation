@@ -1,4 +1,4 @@
-# ADR 0005 — Importar símbolos de KiCad, Eagle y EasyEDA como paquetes sin simulación
+# ADR 0006 — Importar símbolos de KiCad, Eagle y EasyEDA como paquetes sin simulación
 
 - Estado: aceptado (2026-12-16)
 - Fecha: 2026-12-16

@@ -165,7 +165,7 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
 ## F2 / F3
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
 
-Adelantado por decisión del propietario (2026-12-16, ADR 0005, rama `eda-import`):
+Adelantado por decisión del propietario (2026-12-16, ADR 0006, rama `eda-import`):
 - [x] Importar bibliotecas de símbolos de KiCad (`.kicad_sym`, KiCad 6+) como `.package`
   sin modelo eléctrico: menú contextual del lienzo «Import KiCad Symbols...» y
   `simulide -importsym <lib> <carpeta>`. Prueba `tests/run_interop_tests.sh` (biblioteca
