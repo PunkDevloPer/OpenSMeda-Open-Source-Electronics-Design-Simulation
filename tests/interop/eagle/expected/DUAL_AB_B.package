@@ -1,0 +1,7 @@
+<!-- Imported from Eagle library test_library, device set DUAL/AB. Pins and body box only: no electrical model, it does not simulate. -->
+
+<packageB name="DUAL/AB_B" width="4" height="2" background="" type="None" logic_symbol="false" >
+
+    <pin type="" xpos="-16" ypos="8" angle="180" length="24" space="0" id="A" label="A" />
+    
+</packageB>

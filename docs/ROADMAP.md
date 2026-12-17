@@ -180,6 +180,25 @@ Fases según `AGENTS.md` §6. Son hitos, no fechas.
   aparte, el contrato del backend SPICE de AGENTS §4.
 Según AGENTS.md (ngspice como adaptador separado, MCU adicionales, KiCad, API/MCP).
 
+Adelantado por decisión del propietario (2026-12-16, ADR 0006, rama `eda-import`):
+- [x] Importar bibliotecas de símbolos de KiCad (`.kicad_sym`, KiCad 6+) como `.package`
+  sin modelo eléctrico: menú contextual del lienzo «Import KiCad Symbols...» y
+  `simulide -importsym <lib> <carpeta>`. Prueba `tests/run_interop_tests.sh` (biblioteca
+  escrita para el proyecto, salida revisada a mano, sin sobrescritura, entrada rota).
+  Comprobado con dos bibliotecas reales de KiCad 9 y su dibujo en SimulIDE fuera de
+  pantalla. Límites: el cuerpo es una caja (triángulos y arcos no se dibujan); sin
+  estilo De Morgan; los campos `Sim.*` (SPICE) no se leen todavía.
+- [x] Eagle (`.lbr`, XML): un paquete por *device set* (o por puerta), números de pin
+  desde los pads del primer dispositivo, cuerpo con los cables y rectángulos de la capa 94.
+  Mismo menú, ahora «Import Symbol Library...», y la misma opción `-importsym`. Prueba con
+  dos bibliotecas escritas para el proyecto (13/13 en `run_interop_tests.sh`). No probado
+  con bibliotecas reales de Eagle (no hay ninguna en esta máquina).
+- [x] EasyEDA Standard (`.json`, un símbolo por archivo): dirección de los pines desde su
+  trazo, cuerpo con `R`/`PL`/`PG`. Prueba con dos símbolos escritos para el proyecto
+  (18/18 en `run_interop_tests.sh`). No probado con símbolos reales exportados de EasyEDA.
+- [ ] EasyEDA Pro (`.esym`) y componentes `LIB~` dentro de esquemáticos de EasyEDA.
+- [ ] Guardar los campos `Sim.*` para el adaptador ngspice.
+
 ## Riesgos registrados
 - Motor acoplado a UI y singletons → cualquier refactor sin harness es ciego.
 - `-Ofast` está anulado por el `-O2` de qmake; si se elimina ese `-O2`, entraría fast-math y ocultaría NaN/Inf.

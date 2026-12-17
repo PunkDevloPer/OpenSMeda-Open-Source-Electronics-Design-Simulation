@@ -1,0 +1,15 @@
+<!-- Imported from Eagle library test_library, device set CHIP. Pins and body box only: no electrical model, it does not simulate. -->
+
+<packageB name="CHIP" width="6" height="4" background="" type="None" logic_symbol="false" >
+
+    <pin type="" xpos="-8" ypos="8" angle="180" length="8" space="0" id="1" label="IN" />
+    <pin type="inv" xpos="-8" ypos="24" angle="180" length="8" space="0" id="2" label="!RESET" />
+    <pin type="" xpos="48" ypos="8" angle="0" length="16" space="0" id="3" label="OUT" />
+    <pin type="nc" xpos="40" ypos="24" angle="0" length="8" space="0" id="NC" label="NC" />
+    <pin type="" xpos="16" ypos="-8" angle="90" length="8" space="0" id="8" label="VCC" />
+    <pin type="" xpos="8" ypos="40" angle="270" length="8" space="0" id="4" label="GND" />
+    <pin type="" xpos="24" ypos="40" angle="270" length="8" space="0" id="6" label="GND" />
+    <pin type="" xpos="16" ypos="16" angle="180" length="1" space="0" id="R!E!SET" label="RESET" />
+    <pin type="" xpos="56" ypos="16" angle="0" length="8" space="0" id="7" label="M" />
+    
+</packageB>

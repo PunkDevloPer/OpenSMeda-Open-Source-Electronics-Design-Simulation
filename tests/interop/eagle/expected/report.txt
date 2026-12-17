@@ -1,0 +1,6 @@
+written: OUT/CHIP.package
+written: OUT/DUAL_AB_A.package
+written: OUT/DUAL_AB_B.package
+warning: CHIP: 2 devices, pads taken from the first one
+warning: CHIP: pin GND@1 has pads 4 5, only 4 used
+warning: DUAL/AB_C: symbol MISSING not found, skipped

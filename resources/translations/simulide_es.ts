@@ -955,32 +955,67 @@
 <context>
     <name>CircuitView</name>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="267"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="269"/>
         <source>Paste</source>
         <translation>Pegar</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="271"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="273"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="275"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="277"/>
         <source>Redo</source>
         <translation>Rehacer</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="281"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="283"/>
         <source>Import Circuit</source>
         <translation>Importar Circuito</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="285"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="287"/>
+        <source>Import Symbol Library...</source>
+        <translation>Importar biblioteca de símbolos...</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="291"/>
         <source>Save Circuit as Image</source>
         <translation>Grabar Circuito como Imagen</translation>
     </message>
     <message>
-        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="330"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="332"/>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="347"/>
+        <source>Import Symbol Library</source>
+        <translation>Importar biblioteca de símbolos</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="333"/>
+        <source>Symbol libraries (*.kicad_sym *.lbr *.json);;KiCad (*.kicad_sym);;Eagle (*.lbr);;EasyEDA (*.json);;All files (*)</source>
+        <translation>Bibliotecas de símbolos (*.kicad_sym *.lbr *.json);;KiCad (*.kicad_sym);;Eagle (*.lbr);;EasyEDA (*.json);;Todos los archivos (*)</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="338"/>
+        <source>Folder for the packages</source>
+        <translation>Carpeta para los paquetes</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="354"/>
+        <source>Packages written: %1
+Folder: %2</source>
+        <translation>Paquetes escritos: %1
+Carpeta: %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="355"/>
+        <source>They have pins and a body box only: no electrical model, they do not simulate.
+Drop a .package file on the circuit to place it.</source>
+        <translation>Solo tienen pines y una caja como cuerpo: sin modelo eléctrico, no simulan.
+Suelta un archivo .package en el circuito para colocarlo.</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/circuitwidget/circuitview.cpp" line="369"/>
         <source>Save as Image</source>
         <translation>Grabar Como Imagen</translation>
     </message>

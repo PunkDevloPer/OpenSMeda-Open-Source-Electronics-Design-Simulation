@@ -1,0 +1,9 @@
+written: OUT/BOX4.package
+written: OUT/BOX4_DERIVED.package
+written: OUT/DUAL__Q__A.package
+written: OUT/DUAL__Q__B.package
+warning: BOX4: 2 hidden pins included
+warning: BOX4_DERIVED: 2 hidden pins included
+warning: DUAL "Q": alternate body style (De Morgan) ignored
+warning: ORPHAN: parent symbol not found, skipped
+warning: EMPTY: no pins, skipped

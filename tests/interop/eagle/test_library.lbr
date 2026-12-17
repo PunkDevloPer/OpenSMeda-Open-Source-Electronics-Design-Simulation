@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+<drawing>
+<layers>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+</layers>
+<library>
+<packages>
+<package name="DIP8">
+<wire x1="-5" y1="-3" x2="5" y2="-3" width="0.2" layer="21"/>
+<pad name="1" x="-3.81" y="-3.81" drill="0.8"/>
+</package>
+</packages>
+<symbols>
+<symbol name="LOGIC">
+<wire x1="-5.08" y1="5.08" x2="5.08" y2="5.08" width="0.254" layer="94"/>
+<wire x1="5.08" y1="5.08" x2="5.08" y2="-5.08" width="0.254" layer="94"/>
+<wire x1="5.08" y1="-5.08" x2="-5.08" y2="-5.08" width="0.254" layer="94"/>
+<wire x1="-5.08" y1="-5.08" x2="-5.08" y2="5.08" width="0.254" layer="94"/>
+<wire x1="-20" y1="20" x2="20" y2="20" width="0.254" layer="95"/>
+<pin name="IN" x="-7.62" y="2.54" length="short"/>
+<pin name="!RESET" x="-7.62" y="-2.54" length="short" function="dot"/>
+<pin name="OUT" x="10.16" y="2.54" length="middle" rot="R180"/>
+<pin name="NC" x="7.62" y="-2.54" length="short" direction="nc" rot="R180"/>
+<pin name="VCC" x="0" y="7.62" length="short" direction="pwr" rot="R270"/>
+<pin name="GND@1" x="-2.54" y="-7.62" length="short" direction="pwr" rot="R90"/>
+<pin name="GND@2" x="2.54" y="-7.62" length="short" direction="pwr" rot="R90"/>
+<pin name="R!E!SET" x="0" y="0" length="point"/>
+<pin name="M" x="12.7" y="0" length="short" rot="MR0"/>
+</symbol>
+<symbol name="HALF">
+<rectangle x1="-2.54" y1="-5.08" x2="2.54" y2="5.08" layer="94" rot="R90"/>
+<pin name="A" x="-10.16" y="0"/>
+</symbol>
+</symbols>
+<devicesets>
+<deviceset name="CHIP" prefix="U">
+<gates>
+<gate name="G$1" symbol="LOGIC" x="0" y="0"/>
+</gates>
+<devices>
+<device name="DIP" package="DIP8">
+<connects>
+<connect gate="G$1" pin="IN" pad="1"/>
+<connect gate="G$1" pin="!RESET" pad="2"/>
+<connect gate="G$1" pin="OUT" pad="3"/>
+<connect gate="G$1" pin="VCC" pad="8"/>
+<connect gate="G$1" pin="GND@1" pad="4 5"/>
+<connect gate="G$1" pin="GND@2" pad="6"/>
+<connect gate="G$1" pin="M" pad="7"/>
+</connects>
+</device>
+<device name="SMD" package="DIP8">
+<connects>
+<connect gate="G$1" pin="IN" pad="9"/>
+</connects>
+</device>
+</devices>
+</deviceset>
+<deviceset name="DUAL/AB" prefix="U">
+<gates>
+<gate name="A" symbol="HALF" x="0" y="0"/>
+<gate name="B" symbol="HALF" x="0" y="10"/>
+<gate name="C" symbol="MISSING" x="0" y="20"/>
+</gates>
+<devices>
+<device name="">
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
+</drawing>
+</eagle>
